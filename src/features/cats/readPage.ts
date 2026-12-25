@@ -65,8 +65,8 @@ function findWalls(layer: HTMLElement, page: DOMRect) {
 			})
 	}
 
-	for (const element of document.querySelectorAll("a, button, img, input, textarea, [role='img']"))
-		if (!layer.contains(element)) _add(element.getClientRects(), element.matches("img, [role='img']"))
+	for (const element of document.querySelectorAll("a, button, canvas, img, input, textarea, [role='img']"))
+		if (!layer.contains(element)) _add(element.getClientRects(), element.matches("canvas, img, [role='img']"))
 
 	const range = document.createRange()
 	const texts = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)

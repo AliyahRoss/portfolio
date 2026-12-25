@@ -1,0 +1,36 @@
+/* Whoever places the board can set --note-gap, to keep the text clear of the traces. */
+.board {
+	display: grid;
+	gap: var(--note-gap, var(--space-2));
+	grid-template-columns: minmax(0, 1fr);
+	justify-items: center;
+}
+
+.stage {
+	aspect-ratio: 424 / 300;
+	position: relative;
+	width: 100%;
+}
+
+.stage canvas {
+	border-radius: var(--radius-medium);
+	height: 100%;
+	inset: 0;
+	position: absolute;
+	touch-action: pan-y;
+	width: 100%;
+}
+
+.picture {
+	object-fit: contain;
+}
+
+/* Room for three lines, so the page doesn't move when the text changes */
+.note {
+	font-size: var(--size-small);
+	font-weight: var(--weight-medium);
+	line-height: 1.4;
+	max-width: 226px;
+	min-height: 4.2em;
+	text-align: center;
+}

@@ -11,6 +11,17 @@
 	z-index: 2;
 }
 
+/* On top of the traces. The gap keeps the text below the place where they turn outward. */
+.model {
+	--note-gap: 66px;
+
+	left: -42px;
+	position: absolute;
+	top: 616px;
+	width: 424px;
+	z-index: 1;
+}
+
 /* Everything above the chip. The traces expect the chip to start here. */
 .introduction {
 	height: 275px;
@@ -88,6 +99,14 @@
 	.introduction {
 		height: auto;
 		padding-bottom: 84px;
+	}
+
+	.model {
+		--note-gap: var(--space-2);
+
+		padding: 28px 0 var(--space-5);
+		position: static;
+		width: 100%;
 	}
 
 	.bus {

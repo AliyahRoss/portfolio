@@ -11,6 +11,7 @@ import { TitleBlock } from "@/components/custom/layout/TitleBlock/TitleBlock"
 import { photos } from "@/content/photos"
 import { catText } from "@/content/placeholder"
 import { projects } from "@/content/projects/projects"
+import { Board } from "@/features/board/Board"
 import { site } from "@/shared/site"
 import styles from "./page.module.css"
 
@@ -35,6 +36,7 @@ export default function HomePage() {
 				<Heading level={1} size="display">{site.name}</Heading>
 				<div className={styles.projects}>
 					<CircuitBoard
+						model={<Board />}
 						photo={<Photo {...photos.portrait} isFirstOnPage position="50% 12%" ratio="1" sizes="340px" />}
 						projects={mainProjects}
 					>

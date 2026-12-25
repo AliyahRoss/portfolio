@@ -17,6 +17,8 @@ import styles from "./CircuitBoard.module.css"
 // *********************************************************************************************************************
 type CircuitBoardProps = {
 	children: ReactNode
+	/** Something that sits on the traces under the chip. */
+	model: ReactNode
 	photo: ReactNode
 	projects: readonly ProjectBlockProps[]
 }
@@ -25,13 +27,13 @@ type CircuitBoardProps = {
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
 /**
- * The main part of the home page: my photo in a chip, with traces to four projects. On small screens the blocks stack
- * under the chip.
+ * The main part of the home page: my photo in a chip, with a model below it and traces to four projects. On small
+ * screens everything stacks under the chip.
  *
- * @param props - The introduction above the chip, the photo inside it and the projects around it
+ * @param props - The introduction above the chip, the photo inside it, the model below it and the projects around it
  * @returns The board
  */
-export function CircuitBoard({ children, photo, projects }: CircuitBoardProps) {
+export function CircuitBoard({ children, model, photo, projects }: CircuitBoardProps) {
 	const { length, pins } = planDownWires()
 
 	return (
@@ -44,6 +46,7 @@ export function CircuitBoard({ children, photo, projects }: CircuitBoardProps) {
 						{pins.map((x) => <Trace key={x} points={[[x, 0], [x, length]]} />)}
 					</Wiring>
 				</div>
+				<div className={styles.model}>{model}</div>
 			</div>
 			{places.map((place) => <BlockWires key={place} place={place} />)}
 			{projects.slice(0, places.length).map(({ diagram, name, slug, summary, tools }, index) => (
