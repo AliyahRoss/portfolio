@@ -19,6 +19,7 @@ type TitleBlockProps = {
 // *********************************************************************************************************************
 /**
  * The bottom of every page: contact links in a box, like the title block in the corner of an engineering drawing.
+ *
  * @param props - The contact details, the name of this page and the heading
  * @returns The footer
  */
@@ -37,6 +38,7 @@ export function TitleBlock({ details, sheet, title = "Get in touch" }: TitleBloc
 				<div className={styles.cells}>
 					<p className={styles.cell}>Drawing: {sheet}</p>
 					<p className={styles.cell}>{details.location}</p>
+					<p className={styles.cell}>Cats not drawn to scale</p>
 				</div>
 			</div>
 		</footer>
