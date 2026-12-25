@@ -1,0 +1,35 @@
+.field {
+	display: grid;
+	gap: var(--space-1);
+}
+
+.label {
+	font-weight: var(--weight-strong);
+}
+
+.hint {
+	color: var(--text-muted);
+	font-size: var(--size-small);
+}
+
+.input {
+	background: var(--page);
+	border: 1.5px solid var(--field-edge);
+	border-radius: var(--radius-small);
+	min-height: 48px;
+	padding: 10px var(--space-3);
+	width: 100%;
+}
+
+textarea.input {
+	resize: vertical;
+}
+
+.input[aria-invalid="true"] {
+	border-width: 3px;
+}
+
+.error {
+	color: var(--heading);
+	font-weight: var(--weight-strong);
+}

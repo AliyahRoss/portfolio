@@ -1,0 +1,23 @@
+.content,
+.stack {
+	display: grid;
+	gap: var(--space-5);
+}
+
+.content > *,
+.stack > * {
+	min-width: 0;
+}
+
+.grid {
+	display: grid;
+	gap: var(--space-5);
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+}
+
+.row {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-4);
+}

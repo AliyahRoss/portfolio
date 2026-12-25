@@ -19,7 +19,7 @@ npm install
 npm run dev
 ```
 
-Then open http://localhost:3000.
+Then open http://localhost:3000. The design system is at http://localhost:3000/design-system.
 
 | Command | What it does |
 |---|---|
@@ -45,6 +45,7 @@ portfolio/
 │   │   ├── about/
 │   │   ├── api/              contact, github, today
 │   │   ├── contact/
+│   │   ├── design-system/    every color and core component on one page
 │   │   ├── projects/
 │   │   │   └── [slug]/       one page design, shared by every project
 │   │   └── resume/
@@ -61,6 +62,7 @@ portfolio/
 │   │   └── custom/           pieces made for this site, built from core
 │   │       ├── about/        Certificate, PostCard
 │   │       ├── circuit/      Bus, Chip, Plug, Trace, Via
+│   │       ├── designSystem/ ColorSwatch, FilterExample, Specimen, ToastExample
 │   │       ├── diagrams/     I2cTiming, Pipeline, RadioSchedule, TaskTimeline
 │   │       ├── home/         AboutSummary, ProjectBlock, SmallProject
 │   │       ├── layout/       Sheet, SiteHeader, ThemeToggle, TitleBlock

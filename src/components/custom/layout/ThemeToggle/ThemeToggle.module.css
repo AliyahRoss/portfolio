@@ -1,0 +1,8 @@
+.toLight,
+:global([data-theme="dark"]) .toDark {
+	display: none;
+}
+
+:global([data-theme="dark"]) .toLight {
+	display: inline;
+}

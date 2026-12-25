@@ -1,0 +1,27 @@
+.heading {
+	color: var(--heading);
+	font-weight: var(--weight-bold);
+	letter-spacing: -0.025em;
+	line-height: 1.15;
+	text-wrap: balance;
+}
+
+.card {
+	font-size: var(--size-card);
+}
+
+.display {
+	font-size: var(--size-display);
+	letter-spacing: -0.05em;
+	line-height: 0.95;
+}
+
+.section {
+	font-size: var(--size-section);
+}
+
+.title {
+	font-size: var(--size-title);
+	letter-spacing: -0.045em;
+	line-height: 0.98;
+}

@@ -1,0 +1,51 @@
+.button {
+	align-items: center;
+	border: var(--line-thick) solid transparent;
+	cursor: pointer;
+	display: inline-flex;
+	justify-content: center;
+	line-height: 1.2;
+	text-decoration: none;
+	transition: background-color var(--time-quick), border-color var(--time-quick), color var(--time-quick);
+}
+
+.button:disabled {
+	cursor: not-allowed;
+	opacity: 0.55;
+}
+
+.medium {
+	border-radius: var(--radius-medium);
+	font-weight: var(--weight-strong);
+	min-height: 48px;
+	padding: var(--space-2) 22px;
+}
+
+.small {
+	border-radius: var(--radius-small);
+	font-weight: var(--weight-medium);
+	min-height: var(--touch-target);
+	padding: var(--space-2) var(--space-4);
+}
+
+.primary,
+.secondary[aria-pressed="true"] {
+	background: var(--action);
+	border-color: var(--action);
+	color: var(--action-text);
+}
+
+.secondary {
+	background: var(--card);
+	border-color: var(--edge);
+	color: var(--text);
+}
+
+.primary:hover:enabled,
+a.primary:hover {
+	background: color-mix(in srgb, var(--action) 86%, var(--text));
+}
+
+.secondary:hover {
+	border-color: var(--action);
+}

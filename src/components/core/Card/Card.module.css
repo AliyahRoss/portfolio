@@ -1,0 +1,19 @@
+.card {
+	background: var(--card);
+	border: var(--line-thick) solid var(--edge);
+	border-radius: var(--radius-small);
+	min-width: 0;
+	position: relative;
+}
+
+.large {
+	padding: clamp(20px, 4.4vw, 56px);
+}
+
+.medium {
+	padding: clamp(18px, 2.4vw, 32px);
+}
+
+.small {
+	padding: var(--space-4);
+}

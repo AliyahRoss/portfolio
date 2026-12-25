@@ -1,0 +1,22 @@
+.frame,
+.placeholder {
+	border-radius: var(--radius-small);
+	overflow: hidden;
+	position: relative;
+	width: 100%;
+}
+
+.image {
+	object-fit: cover;
+}
+
+.placeholder {
+	align-items: center;
+	background: var(--page);
+	border: 1.5px dashed var(--field-edge);
+	color: var(--text);
+	display: flex;
+	justify-content: center;
+	padding: var(--space-4);
+	text-align: center;
+}
