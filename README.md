@@ -33,6 +33,17 @@ Then open http://localhost:3000. The design system is at http://localhost:3000/d
 
 The same checks run on GitHub after every push.
 
+## Contact form
+
+The form sends email through [Resend](https://resend.com). To try it for real, make a file called `.env.local` with a key
+in it. Git ignores this file.
+
+```
+RESEND_API_KEY=your-key
+```
+
+Without a key the site works as usual, and the form says the message couldn't be sent.
+
 ## Structure
 
 ```
@@ -65,6 +76,7 @@ portfolio/
 │   │   └── custom/           pieces made for this site, built from core
 │   │       ├── about/        Certificate, PostCard, WiredPost
 │   │       ├── circuit/      Bus, Chip, MetalGradient, Plug, Rail, Trace, Via, Wiring
+│   │       ├── contact/      ContactList
 │   │       ├── designSystem/ ColorSwatch, FilterExample, Specimen, ToastExample
 │   │       ├── diagrams/     Diagram, Drawing, I2cTiming, Pipeline, PipelineExplorer, RadioSchedule, TaskTimeline
 │   │       ├── home/         AboutSummary, CircuitBoard, ProjectBlock, SmallProject, SmallProjects

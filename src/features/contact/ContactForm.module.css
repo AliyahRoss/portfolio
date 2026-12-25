@@ -1,0 +1,21 @@
+.form {
+	display: grid;
+	gap: 18px;
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.actions {
+	display: grid;
+	gap: var(--space-3);
+	justify-items: start;
+	overflow-wrap: anywhere;
+}
+
+/* Only programs find this text box. It isn't display: none, because some of them check for that. */
+.trap {
+	clip-path: inset(50%);
+	height: 1px;
+	overflow: hidden;
+	position: absolute;
+	width: 1px;
+}

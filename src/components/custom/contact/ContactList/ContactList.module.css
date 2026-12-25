@@ -1,0 +1,15 @@
+.contact {
+	display: grid;
+	gap: var(--space-3);
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.item {
+	border-top: var(--line-thin) solid var(--divider);
+	overflow-wrap: anywhere;
+	padding: 10px 0 6px;
+}
+
+.label {
+	color: var(--text-muted);
+}

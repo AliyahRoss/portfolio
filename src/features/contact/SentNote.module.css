@@ -1,0 +1,9 @@
+.note {
+	display: grid;
+	gap: var(--space-4);
+	justify-items: start;
+}
+
+.note:focus {
+	outline: none;
+}
