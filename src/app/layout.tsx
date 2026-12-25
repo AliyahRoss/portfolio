@@ -3,6 +3,10 @@
 // *********************************************************************************************************************
 import type { Metadata } from "next"
 import { Archivo } from "next/font/google"
+import { SkipLink } from "@/components/core/SkipLink/SkipLink"
+import { Sheet } from "@/components/custom/layout/Sheet/Sheet"
+import { SiteHeader } from "@/components/custom/layout/SiteHeader/SiteHeader"
+import { navigation } from "@/shared/navigation"
 import { site } from "@/shared/site"
 import { themeScript } from "@/shared/theme"
 import "@/styles/tokens.css"
@@ -23,8 +27,8 @@ export const metadata: Metadata = {
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
 /**
- * Wraps every page of the site.
- * @param props - The page to show
+ * Wraps every page of the site in the drawing sheet, with the header on top.
+ * @param props - The page to show, which ends with its own title block
  * @returns The HTML document around the page
  */
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -34,7 +38,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 			<head>
 				<script dangerouslySetInnerHTML={{ __html: themeScript }} />
 			</head>
-			<body>{children}</body>
+			<body>
+				<SkipLink targetID="content" />
+				<Sheet>
+					<SiteHeader name={site.name} pages={navigation} />
+					{children}
+				</Sheet>
+			</body>
 		</html>
 	)
 }

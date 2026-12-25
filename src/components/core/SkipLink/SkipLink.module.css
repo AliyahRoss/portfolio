@@ -1,0 +1,15 @@
+.link {
+	background: var(--action);
+	border-radius: var(--radius-small);
+	color: var(--action-text);
+	font-weight: var(--weight-strong);
+	left: var(--space-4);
+	padding: var(--space-3) var(--space-4);
+	position: fixed;
+	top: var(--space-4);
+	z-index: 100;
+}
+
+.link:not(:focus) {
+	clip-path: inset(50%);
+}

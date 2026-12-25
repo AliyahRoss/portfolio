@@ -1,0 +1,18 @@
+.link {
+	align-items: center;
+	border-block: 3px solid transparent;
+	color: inherit;
+	display: inline-flex;
+	font-weight: var(--weight-medium);
+	min-height: var(--touch-target);
+	text-decoration: none;
+}
+
+.link:hover {
+	border-bottom-color: var(--divider);
+}
+
+.link[aria-current] {
+	border-bottom-color: var(--trace);
+	font-weight: var(--weight-bold);
+}

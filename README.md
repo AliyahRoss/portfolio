@@ -45,7 +45,7 @@ portfolio/
 │   │   ├── about/
 │   │   ├── api/              contact, github, today
 │   │   ├── contact/
-│   │   ├── design-system/    every color and core component on one page
+│   │   ├── design-system/    every color and shared part on one page
 │   │   ├── projects/
 │   │   │   └── [slug]/       one page design, shared by every project
 │   │   └── resume/
@@ -57,15 +57,16 @@ portfolio/
 │   │   │   ├── FilterBar/
 │   │   │   ├── Heading/
 │   │   │   ├── Photo/
+│   │   │   ├── SkipLink/
 │   │   │   ├── TextLink/
 │   │   │   └── Toast/
 │   │   └── custom/           pieces made for this site, built from core
 │   │       ├── about/        Certificate, PostCard
-│   │       ├── circuit/      Bus, Chip, Plug, Trace, Via
+│   │       ├── circuit/      Bus, Chip, MetalGradient, Plug, Trace, Via, Wiring
 │   │       ├── designSystem/ ColorSwatch, FilterExample, Specimen, ToastExample
 │   │       ├── diagrams/     I2cTiming, Pipeline, RadioSchedule, TaskTimeline
 │   │       ├── home/         AboutSummary, ProjectBlock, SmallProject
-│   │       ├── layout/       Sheet, SiteHeader, ThemeToggle, TitleBlock
+│   │       ├── layout/       NavLink, Sheet, SiteHeader, ThemeToggle, TitleBlock
 │   │       ├── projects/     PhotoGrid, ProjectRow, SpecList
 │   │       └── resume/       ResumeSection
 │   ├── content/

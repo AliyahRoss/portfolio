@@ -2,6 +2,7 @@
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
 import { Heading } from "@/components/core/Heading/Heading"
+import { TitleBlock } from "@/components/custom/layout/TitleBlock/TitleBlock"
 import { site } from "@/shared/site"
 import styles from "./page.module.css"
 
@@ -14,9 +15,12 @@ import styles from "./page.module.css"
  */
 export default function HomePage() {
 	return (
-		<main className={styles.page}>
-			<Heading level={1} size="display">{site.name}</Heading>
-			<p>{site.role}. This site is being built.</p>
-		</main>
+		<>
+			<main className={styles.page} id="content">
+				<Heading level={1} size="display">{site.name}</Heading>
+				<p>{site.role}. This site is being built.</p>
+			</main>
+			<TitleBlock details={site} sheet="Home" />
+		</>
 	)
 }

@@ -1,0 +1,8 @@
+.page {
+	align-content: start;
+	display: grid;
+	gap: var(--space-5);
+	justify-items: center;
+	padding: var(--space-8) var(--space-4) 0;
+	text-align: center;
+}

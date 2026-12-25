@@ -2,17 +2,25 @@
 	display: grid;
 	gap: var(--space-6);
 	grid-template-columns: minmax(0, 1fr);
-	margin: 0 auto;
+	justify-self: center;
 	max-width: var(--width-page);
-	padding: var(--space-7) var(--space-4) var(--space-8);
+	padding: var(--space-7) var(--space-4) 0;
+	width: 100%;
 }
 
-.header {
+.across {
 	align-items: center;
-	display: flex;
-	flex-wrap: wrap;
-	gap: var(--space-4);
-	justify-content: space-between;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 90px minmax(0, 1fr);
+}
+
+.down {
+	display: grid;
+	justify-items: center;
+}
+
+.down > div {
+	width: 100%;
 }
 
 .lead {
