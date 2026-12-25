@@ -31,8 +31,10 @@
 	--grid: light-dark(rgb(62 114 160 / 10%), rgb(126 189 235 / 5%));
 	--heading: light-dark(var(--dark-wine), var(--white));
 	--page: light-dark(var(--platinum), var(--night-wine));
+	--signal: light-dark(var(--dark-wine), #e3aaa5);
 	--text: light-dark(var(--espresso), var(--platinum));
 	--text-muted: light-dark(var(--burnt-rose), var(--blush));
+	--tint: light-dark(#deebf6, var(--espresso));
 
 	/* Circuit parts */
 	--chip: light-dark(var(--espresso), var(--ink-wine));
@@ -45,6 +47,7 @@
 	--solder: light-dark(#b9cde0, #2f4f6b);
 	--trace: light-dark(var(--cerulean), #a45a55);
 	--trace-active: light-dark(var(--dark-wine), var(--maya-blue));
+	--trace-width: 2.5px;
 
 	/* Type */
 	--font: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;

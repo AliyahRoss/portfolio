@@ -1,0 +1,17 @@
+.clock,
+.data {
+	fill: none;
+	stroke-width: 2px;
+}
+
+.clock {
+	stroke: var(--signal);
+}
+
+.data {
+	stroke: var(--accent);
+}
+
+.separator {
+	stroke: var(--divider);
+}

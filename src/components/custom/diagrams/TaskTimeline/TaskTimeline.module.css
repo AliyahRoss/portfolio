@@ -1,0 +1,16 @@
+.line {
+	stroke: var(--divider);
+	stroke-width: 1.5px;
+}
+
+.High {
+	fill: var(--signal);
+}
+
+.Medium {
+	fill: var(--accent);
+}
+
+.Low {
+	fill: var(--text-muted);
+}

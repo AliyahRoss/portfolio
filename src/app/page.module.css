@@ -1,8 +1,32 @@
 .page {
-	align-content: start;
 	display: grid;
-	gap: var(--space-5);
-	justify-items: center;
-	padding: var(--space-7) var(--space-4);
+	gap: var(--space-8);
+	grid-template-columns: minmax(0, 1fr);
+	justify-self: center;
+	max-width: var(--width-frame);
+	padding: 44px var(--space-5) 0;
+	width: 100%;
+}
+
+.page > h1 {
 	text-align: center;
+}
+
+.introduction {
+	display: grid;
+	gap: 20px;
+	justify-items: center;
+	text-align: center;
+}
+
+.lead {
+	font-size: var(--size-lead);
+	line-height: 1.42;
+}
+
+@media (max-width: 700px) {
+	.page {
+		gap: var(--space-6);
+		padding-inline: var(--space-4);
+	}
 }

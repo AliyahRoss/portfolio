@@ -1,0 +1,23 @@
+.stage {
+	fill: var(--tint);
+}
+
+.stage,
+.wire {
+	stroke: var(--text);
+	stroke-width: 1.5px;
+}
+
+.name {
+	font-weight: var(--weight-strong);
+}
+
+.forward {
+	fill: none;
+	stroke: var(--accent);
+	stroke-width: 2px;
+}
+
+.arrow {
+	fill: var(--accent);
+}

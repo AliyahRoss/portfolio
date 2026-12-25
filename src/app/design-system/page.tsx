@@ -15,6 +15,7 @@ import { Plug } from "@/components/custom/circuit/Plug/Plug"
 import { Trace } from "@/components/custom/circuit/Trace/Trace"
 import { Via } from "@/components/custom/circuit/Via/Via"
 import { Wiring } from "@/components/custom/circuit/Wiring/Wiring"
+import { Diagram } from "@/components/custom/diagrams/Diagram/Diagram"
 import { ColorSwatch } from "@/components/custom/designSystem/ColorSwatch/ColorSwatch"
 import { FilterExample } from "@/components/custom/designSystem/FilterExample/FilterExample"
 import { Specimen } from "@/components/custom/designSystem/Specimen/Specimen"
@@ -35,7 +36,9 @@ const circuitColors = [
 	{ name: "metal", use: "Pins and contacts" },
 	{ name: "metal-dark", use: "Shaded side of metal" },
 	{ name: "metal-light", use: "Shine on metal" },
+	{ name: "signal", use: "Second color in drawings" },
 	{ name: "solder", use: "Pads under the pins" },
+	{ name: "tint", use: "Boxes in drawings" },
 	{ name: "trace", use: "Lines between parts" },
 	{ name: "trace-active", use: "Lines being pointed at" }
 ]
@@ -132,6 +135,12 @@ export default function DesignSystemPage() {
 					<Chip>
 						<Photo {...photos.portrait} position="50% 12%" ratio="1" sizes="340px" />
 					</Chip>
+				</Specimen>
+				<Specimen layout="grid" title="Drawings">
+					<Diagram kind="pipeline" />
+					<Diagram kind="i2cTiming" />
+					<Diagram kind="taskTimeline" />
+					<Diagram kind="radioSchedule" />
 				</Specimen>
 				<Specimen title="Traces, vias and plugs">
 					<Wiring height={150} width={270}>

@@ -3,7 +3,9 @@
 // *********************************************************************************************************************
 import { useId, type ReactNode } from "react"
 import { MetalGradient } from "@/components/custom/circuit/MetalGradient/MetalGradient"
-import { chipPins, chipSize } from "./chipLayout"
+import { Trace } from "@/components/custom/circuit/Trace/Trace"
+import { Via } from "@/components/custom/circuit/Via/Via"
+import { chipPins, chipSize, chipTestPoints } from "./chipLayout"
 import styles from "./Chip.module.css"
 
 // *********************************************************************************************************************
@@ -16,6 +18,7 @@ const quarterTurns = [0, 90, 180, 270]
 // *********************************************************************************************************************
 type ChipProps = {
 	children: ReactNode
+	hasTestPoints?: boolean
 }
 
 // *********************************************************************************************************************
@@ -24,10 +27,10 @@ type ChipProps = {
 /**
  * A square computer chip with metal pins on every side and something in the middle, like a photo.
  *
- * @param props - What goes in the middle
+ * @param props - What goes in the middle, and whether to add test points on top
  * @returns The chip
  */
-export function Chip({ children }: ChipProps) {
+export function Chip({ children, hasTestPoints = false }: ChipProps) {
 	const id = useId()
 	const bodyID = `${id}-body`
 	const pinID = `${id}-pin`
@@ -42,6 +45,12 @@ export function Chip({ children }: ChipProps) {
 						<stop className={styles.low} offset="1" />
 					</linearGradient>
 				</defs>
+				{hasTestPoints && chipTestPoints.map(({ x, y }) => (
+					<g key={x}>
+						<Trace points={[[x, 6], [x, y + 6]]} />
+						<Via x={x} y={y} />
+					</g>
+				))}
 				{quarterTurns.map((angle) => (
 					<g key={angle} transform={`rotate(${angle} ${chipSize / 2} ${chipSize / 2})`}>
 						{chipPins.map((x) => (

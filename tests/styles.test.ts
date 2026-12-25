@@ -19,8 +19,11 @@ const textPairs = [
 	["heading", "card"],
 	["text-muted", "page"],
 	["text-muted", "card"],
+	["text", "tint"],
 	["accent", "card"],
-	["action-text", "action"]
+	["action-text", "accent"],
+	["action-text", "action"],
+	["action-text", "signal"]
 ] as const
 
 const tokens = readTokens()

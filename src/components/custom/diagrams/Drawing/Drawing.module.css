@@ -1,0 +1,8 @@
+.drawing {
+	display: block;
+	fill: var(--text);
+	font-size: 14px;
+	height: auto;
+	max-width: 480px;
+	width: 100%;
+}

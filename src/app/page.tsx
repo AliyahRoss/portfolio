@@ -1,8 +1,13 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
+import { ButtonLink } from "@/components/core/Button/ButtonLink"
 import { Heading } from "@/components/core/Heading/Heading"
+import { Photo } from "@/components/core/Photo/Photo"
+import { CircuitBoard } from "@/components/custom/home/CircuitBoard/CircuitBoard"
 import { TitleBlock } from "@/components/custom/layout/TitleBlock/TitleBlock"
+import { photos } from "@/content/photos"
+import { projects } from "@/content/projects/projects"
 import { site } from "@/shared/site"
 import styles from "./page.module.css"
 
@@ -10,7 +15,7 @@ import styles from "./page.module.css"
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
 /**
- * The home page. A placeholder until the circuit board is built.
+ * The home page: my name, and a circuit board that leads to my main projects.
  *
  * @returns The page
  */
@@ -19,7 +24,15 @@ export default function HomePage() {
 		<>
 			<main className={styles.page} id="content">
 				<Heading level={1} size="display">{site.name}</Heading>
-				<p>{site.role}. This site is being built.</p>
+				<CircuitBoard
+					photo={<Photo {...photos.portrait} isFirstOnPage position="50% 12%" ratio="1" sizes="340px" />}
+					projects={projects}
+				>
+					<div className={styles.introduction}>
+						<p className={styles.lead}>{site.description}</p>
+						<ButtonLink href="/resume">Read my résumé</ButtonLink>
+					</div>
+				</CircuitBoard>
 			</main>
 			<TitleBlock details={site} sheet="Home" />
 		</>

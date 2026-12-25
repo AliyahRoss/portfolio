@@ -1,0 +1,17 @@
+.beacon {
+	fill: var(--signal);
+}
+
+.turn {
+	fill: var(--accent);
+}
+
+.name {
+	fill: var(--action-text);
+	font-weight: var(--weight-strong);
+}
+
+.time {
+	stroke: var(--text);
+	stroke-width: 2px;
+}

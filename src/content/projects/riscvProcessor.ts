@@ -26,7 +26,8 @@ export const riscvProcessor: Project = {
 		]
 	},
 	diagram: "pipeline",
-	name: "Five-stage RISC-V processor",
+	// The hidden character after the dash keeps RISC-V on one line
+	name: "Five-stage RISC-\u2060V processor",
 	slug: "risc-v-processor",
 	summary: catText(2),
 	tools: ["SystemVerilog", "Xilinx FPGA", "Vivado"]

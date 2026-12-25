@@ -65,8 +65,8 @@ portfolio/
 │   │       ├── about/        Certificate, PostCard
 │   │       ├── circuit/      Bus, Chip, MetalGradient, Plug, Trace, Via, Wiring
 │   │       ├── designSystem/ ColorSwatch, FilterExample, Specimen, ToastExample
-│   │       ├── diagrams/     I2cTiming, Pipeline, RadioSchedule, TaskTimeline
-│   │       ├── home/         AboutSummary, ProjectBlock, SmallProject
+│   │       ├── diagrams/     Diagram, Drawing, I2cTiming, Pipeline, RadioSchedule, TaskTimeline
+│   │       ├── home/         AboutSummary, CircuitBoard, ProjectBlock, SmallProject
 │   │       ├── layout/       NavLink, Sheet, SiteHeader, ThemeToggle, TitleBlock
 │   │       ├── projects/     PhotoGrid, ProjectRow, SpecList
 │   │       └── resume/       ResumeSection
