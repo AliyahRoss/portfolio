@@ -75,7 +75,7 @@ portfolio/
 │   │   │   └── Toast/
 │   │   └── custom/           pieces made for this site, built from core
 │   │       ├── about/        Certificate, Post
-│   │       ├── circuit/      Trace, Via, Wiring
+│   │       ├── circuit/      PhotoChip, Trace, Via, Wiring
 │   │       ├── contact/      ContactList
 │   │       ├── designSystem/ ColorSwatch, FilterExample, Specimen, ToastExample
 │   │       ├── diagrams/     Diagram, Drawing, I2cTiming, LinkedList, LogicGates, NoiseFilter, PetFeeder, Pipeline, PipelineExplorer, RadioSchedule, TaskTimeline

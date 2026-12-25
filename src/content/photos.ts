@@ -17,5 +17,8 @@ export const photos = {
 		alt: "Smiling in a blue cap and gown, holding a University of Texas at Arlington diploma cover",
 		src: "/photos/graduation-diploma.jpg"
 	},
-	portrait: { alt: "Smiling, with curly dark red hair and tortoiseshell glasses", src: "/photos/portrait.jpg" }
+	portrait: {
+		alt: "My photo set into a white and gold computer chip. I have curly dark red hair and tortoiseshell glasses",
+		src: "/photos/portrait-chip.webp"
+	}
 } as const satisfies Record<string, PhotoInfo>

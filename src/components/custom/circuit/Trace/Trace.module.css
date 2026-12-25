@@ -2,4 +2,5 @@
 	fill: none;
 	stroke: var(--accent);
 	stroke-width: var(--line);
+	vector-effect: non-scaling-stroke;
 }

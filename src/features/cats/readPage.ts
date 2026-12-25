@@ -46,7 +46,8 @@ function findPerches(page: DOMRect): Perch[] {
 }
 
 /**
- * Finds everything a cat must not cover: each line of text, and every button, link, field, photo and diagram.
+ * Finds everything a cat must not cover: each line of text, and every button, link, field, photo and diagram. Pictures
+ * with a data-see-through attribute have empty space around them, so cats can sit inside those.
  *
  * @param layer - The layer the cats are in, which doesn't count
  * @param page - The position of the page
@@ -66,7 +67,7 @@ function findWalls(layer: HTMLElement, page: DOMRect) {
 	}
 
 	for (const element of document.querySelectorAll("a, button, canvas, img, input, textarea, [role='img']"))
-		if (!layer.contains(element)) _add(element.getClientRects(), element.matches("canvas, img, [role='img']"))
+		if (!layer.contains(element) && !element.matches("[data-see-through]")) _add(element.getClientRects(), element.matches("canvas, img, [role='img']"))
 
 	const range = document.createRange()
 	const texts = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)

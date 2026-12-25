@@ -3,6 +3,7 @@
 // *********************************************************************************************************************
 import { ButtonLink } from "@/components/core/Button/ButtonLink"
 import { Photo } from "@/components/core/Photo/Photo"
+import { PhotoChip } from "@/components/custom/circuit/PhotoChip/PhotoChip"
 import { AboutSummary } from "@/components/custom/home/AboutSummary/AboutSummary"
 import { Hero } from "@/components/custom/home/Hero/Hero"
 import { ProjectGrid } from "@/components/custom/home/ProjectGrid/ProjectGrid"
@@ -30,9 +31,7 @@ const smallProjects = projects.filter(({ details }) => !details)
  * @returns The page
  */
 export default function HomePage() {
-	const portrait = (
-		<Photo {...photos.portrait} isFirstOnPage position="50% 12%" ratio="1" sizes="(max-width: 800px) 100vw, 500px" />
-	)
+	const portrait = <PhotoChip {...photos.portrait} sizes="(max-width: 800px) 100vw, 560px" />
 
 	return (
 		<>

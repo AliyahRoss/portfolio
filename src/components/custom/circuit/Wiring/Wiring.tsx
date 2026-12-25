@@ -2,6 +2,7 @@
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
 import type { ReactNode } from "react"
+import { joinNames } from "@/shared/classNames"
 import styles from "./Wiring.module.css"
 
 // *********************************************************************************************************************
@@ -10,6 +11,8 @@ import styles from "./Wiring.module.css"
 type WiringProps = {
 	children: ReactNode
 	height: number
+	/** Grows and shrinks with the space it's in. */
+	isFluid?: boolean
 	width: number
 }
 
@@ -22,9 +25,15 @@ type WiringProps = {
  * @param props - The parts to draw and the size of the area, in pixels
  * @returns The drawing
  */
-export function Wiring({ children, height, width }: WiringProps) {
+export function Wiring({ children, height, isFluid = false, width }: WiringProps) {
 	return (
-		<svg aria-hidden="true" className={styles.wiring} height={height} viewBox={`0 0 ${width} ${height}`} width={width}>
+		<svg
+			aria-hidden="true"
+			className={joinNames(styles.wiring, isFluid && styles.fluid)}
+			height={height}
+			viewBox={`0 0 ${width} ${height}`}
+			width={width}
+		>
 			{children}
 		</svg>
 	)

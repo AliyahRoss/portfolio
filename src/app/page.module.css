@@ -4,7 +4,7 @@
 	grid-template-columns: minmax(0, 1fr);
 	justify-self: center;
 	max-width: calc(var(--width-page) + 2 * var(--space-6));
-	padding: 36px var(--space-6) 0;
+	padding: 52px var(--space-6) 0;
 	width: 100%;
 }
 

@@ -1,0 +1,28 @@
+.chip {
+	position: relative;
+}
+
+.picture {
+	display: block;
+	height: auto;
+	position: relative;
+	width: 100%;
+}
+
+/* The far edge of the ceramic, where the cats sit */
+.edge {
+	left: 11%;
+	position: absolute;
+	top: 5%;
+	width: 78%;
+}
+
+/* From the tips of the legs down to the next part of the page */
+.traces {
+	height: calc(1% + var(--space-below, 0px));
+	left: 0;
+	overflow: hidden;
+	position: absolute;
+	top: 99%;
+	width: 100%;
+}
