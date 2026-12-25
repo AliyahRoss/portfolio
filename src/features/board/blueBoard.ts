@@ -25,6 +25,9 @@ const lightWires: readonly (readonly Spot[])[] = [
 	[[21, 1, -14], [33, 1, -14], [33, 1, 9]]
 ]
 
+/** The other blocks of holes: the left side, the back, and how many columns and rows. */
+const sideHoles = [[-20, 0, 18, 3], [-33, -33, 3, 10], [25, -33, 3, 10]] as const
+
 // *********************************************************************************************************************
 // Types ***************************************************************************************************************
 // *********************************************************************************************************************
@@ -45,8 +48,11 @@ export type Light = {
 export function createBlueBoard() {
 	const group = new Group()
 	const face = createVoxelMesh(createFace(), "whole")
+	const solder = createVoxelMesh(createSolder(), "whole")
 	face.position.y = -1
-	group.add(face, createSlab("whole", [89, 1, 76], [0, -1.5, 1.5], boardColors.blueEdge))
+	// Sticks out a little below the board
+	solder.position.y = -2.2
+	group.add(face, solder, createSlab("whole", [89, 1, 76], [0, -1.5, 1.5], boardColors.blueEdge))
 
 	const lights = lightColors.map(({ glow, off }, index) => {
 		const x = Number(blocks[index + 2]) + 3
@@ -79,15 +85,7 @@ function createFace() {
 		return boardColors.blue
 	})
 
-	const _addHoles = (left: number, back: number, columns: number, rows: number) => {
-		for (let column = 0; column < columns; column++)
-			for (let row = 0; row < rows; row++)
-				addVoxel(face, [left + column * 2, 0, back + row * 2], boardColors.copper)
-	}
-	for (const x of blocks) _addHoles(x, 9, 5, 14)
-	_addHoles(-20, 0, 18, 3)
-	_addHoles(-33, -33, 3, 10)
-	_addHoles(25, -33, 3, 10)
+	for (const spot of findHoles()) addVoxel(face, spot, boardColors.copper)
 	return face
 }
 
@@ -128,7 +126,18 @@ function createResistor(x: number) {
 	fillBox(legs, [x, 0, 9], [x, 1, 10], boardColors.silver)
 	fillBox(legs, [x, 0, 16], [x, 1, 17], boardColors.silver)
 	fillBox(legs, [x + 3, 0, 20], [x + 3, 1, 20], boardColors.silver)
-	return [createVoxelMesh(body, "leds"), createVoxelMesh(legs, "leds")]
+	return [createVoxelMesh(body, "resistors"), createVoxelMesh(legs, "resistors")]
+}
+
+/**
+ * Creates the solder on the back of the board, one drop for each hole.
+ *
+ * @returns The cubes
+ */
+function createSolder() {
+	const solder: Voxels = new Map()
+	for (const spot of findHoles()) addVoxel(solder, spot, boardColors.silver)
+	return solder
 }
 
 /**
@@ -164,6 +173,20 @@ function fillDisk(voxels: Voxels, y: number, radius: number, color: string) {
 	for (let x = -2; x <= 2; x++)
 		for (let z = -2; z <= 2; z++)
 			if (Math.hypot(x, z) <= radius) addVoxel(voxels, [x, y, z], color)
+}
+
+/**
+ * Lists every hole in the board, block by block.
+ *
+ * @returns The place of each hole
+ */
+function findHoles() {
+	const holes: Spot[] = []
+	const areas = [...blocks.map((left) => [left, 9, 5, 14] as const), ...sideHoles]
+	for (const [left, back, columns, rows] of areas)
+		for (let column = 0; column < columns; column++)
+			for (let row = 0; row < rows; row++) holes.push([left + column * 2, 0, back + row * 2])
+	return holes
 }
 
 /**

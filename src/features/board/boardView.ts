@@ -2,6 +2,7 @@
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
 import {
+	Box3,
 	Color,
 	DirectionalLight,
 	HemisphereLight,
@@ -13,12 +14,14 @@ import {
 	Raycaster,
 	Scene,
 	Vector2,
+	Vector3,
 	WebGLRenderer,
 	type BufferGeometry,
 	type Material,
 	type Object3D
 } from "three"
 import { createBlueBoard } from "./blueBoard"
+import { aimCamera, fitDistance, middle, type Look } from "./boardCamera"
 import { boardColors } from "./boardColors"
 import type { PushButton } from "./pushButton"
 import { createRedBoard } from "./redBoard"
@@ -27,9 +30,6 @@ import { createRedBoard } from "./redBoard"
 // Types ***************************************************************************************************************
 // *********************************************************************************************************************
 export type BoardView = ReturnType<typeof createBoardView>
-
-/** Which way the board is turned, in radians. */
-export type Turn = { pitch: number, yaw: number }
 
 // *********************************************************************************************************************
 // Exports *************************************************************************************************************
@@ -48,10 +48,11 @@ export function createBoardView(canvas: HTMLCanvasElement) {
 	const blueBoard = createBlueBoard()
 	const redBoard = createRedBoard()
 	const camera = new PerspectiveCamera(26, 1, 1, 1500)
+	const center = new Vector3(...middle)
 	const highlight = new Color(boardColors.outline)
 	const ray = new Raycaster()
 	const scene = new Scene()
-	scene.add(new HemisphereLight("#ffffff", "#8a7a80", 2.26), createSun(), blueBoard.group, redBoard.group)
+	scene.add(new HemisphereLight("#ffffff", "#8a7a80", 2.26), createSun(), createGlow(), blueBoard.group, redBoard.group)
 
 	const meshes: Mesh<BufferGeometry, Material>[] = []
 	scene.traverse((item) => {
@@ -68,19 +69,21 @@ export function createBoardView(canvas: HTMLCanvasElement) {
 			}
 			renderer.dispose()
 		},
-		draw: ({ pitch, yaw }: Turn) => {
+		draw: (look: Look) => {
 			const { clientHeight, clientWidth } = canvas
 			if (!clientHeight || !clientWidth) return
 			renderer.setPixelRatio(Math.min(devicePixelRatio, 2))
 			renderer.setSize(clientWidth, clientHeight, false)
 			camera.aspect = clientWidth / clientHeight
-			camera.updateProjectionMatrix()
-			// Far enough away for the whole board to fit, whichever way it's turned
-			const reach = Math.max(101, 138 / camera.aspect)
-			const distance = reach / (2 * Math.tan(camera.fov * Math.PI / 360))
-			const across = Math.cos(pitch) * distance
-			camera.position.set(Math.sin(yaw) * across, Math.sin(pitch) * distance, Math.cos(yaw) * across - 4)
-			camera.lookAt(0, -2, -2)
+			// Draws only the part of the zoomed picture that shows, so it stays sharp
+			const { x, y, zoom } = look
+			const [height, width] = [clientHeight, clientWidth]
+			camera.setViewOffset(width * zoom, height * zoom, width * x, height * y, width, height)
+			const { from, up } = aimCamera(look)
+			const distance = fitDistance(look, camera.aspect, Math.tan(camera.fov * Math.PI / 360) * 0.96)
+			camera.position.set(...from).multiplyScalar(distance).add(center)
+			camera.up.set(...up)
+			camera.lookAt(center)
 			renderer.render(scene, camera)
 		},
 		// Finds the part of the board at a place on the screen
@@ -99,6 +102,11 @@ export function createBoardView(canvas: HTMLCanvasElement) {
 				if (isBulb || !(material instanceof MeshLambertMaterial)) continue
 				material.emissive.copy(highlight).multiplyScalar(strength)
 			}
+		},
+		// Finds where a part is on the canvas, from 0 to 1 across and down
+		locate: (part: Object3D | string) => {
+			const found = typeof part === "string" ? meshes.find(({ name }) => name === part) : part
+			return measureSpot(found || scene, camera)
 		},
 		redSwitches: redBoard.switches,
 		setLights: (lights: readonly boolean[]) => {
@@ -126,6 +134,17 @@ export function findButton(buttons: readonly PushButton[], mesh: Object3D) {
 // Internal functions **************************************************************************************************
 // *********************************************************************************************************************
 /**
+ * Creates a soft light from below, for the back of the board.
+ *
+ * @returns The light
+ */
+function createGlow() {
+	const glow = new DirectionalLight("#dfeaff", 1.6)
+	glow.position.set(30, -120, 40)
+	return glow
+}
+
+/**
  * Creates the main light, which also makes the shadows.
  *
  * @returns The light
@@ -139,4 +158,16 @@ function createSun() {
 	sun.shadow.normalBias = 0.3
 	Object.assign(sun.shadow.camera, { bottom: -80, far: 320, left: -80, right: 80, top: 80 })
 	return sun
+}
+
+/**
+ * Finds where the middle of something is on the canvas.
+ *
+ * @param item - The mesh, or whatever it is
+ * @param camera - The camera
+ * @returns The place, from 0 to 1 across and down
+ */
+function measureSpot(item: Object3D, camera: PerspectiveCamera) {
+	const { x, y } = new Box3().setFromObject(item).getCenter(new Vector3()).project(camera)
+	return { x: (x + 1) / 2, y: (1 - y) / 2 }
 }

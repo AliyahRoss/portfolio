@@ -10,7 +10,7 @@ import {
 	MeshBasicMaterial,
 	MeshLambertMaterial
 } from "three"
-import type { partNotes } from "./boardProgram"
+import type { boardParts } from "./boardParts"
 
 // *********************************************************************************************************************
 // Constants ***********************************************************************************************************
@@ -22,7 +22,7 @@ const neighbors: readonly Spot[] = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0]
 // Types ***************************************************************************************************************
 // *********************************************************************************************************************
 /** The name of a mesh says which part of the board it belongs to. */
-export type Part = keyof typeof partNotes | "buttons" | "switches"
+export type Part = keyof typeof boardParts | "buttons" | "switches"
 
 export type Spot = readonly [x: number, y: number, z: number]
 

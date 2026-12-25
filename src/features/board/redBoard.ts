@@ -57,10 +57,10 @@ export function createRedBoard() {
 	]
 	const group = new Group()
 	group.add(
-		createVoxelMesh(createFace(), "whole"),
-		createSlab("whole", [43, 1, 51], [0, -0.5, 0], boardColors.redEdge),
+		createVoxelMesh(createFace(), "launchpad"),
+		createSlab("launchpad", [43, 1, 51], [0, -0.5, 0], boardColors.redEdge),
 		createVoxelMesh(createPins(), "pins"),
-		createVoxelMesh(createSmallParts(), "whole"),
+		createVoxelMesh(createSmallParts(), "launchpad"),
 		createVoxelMesh(createPorts(), "usb"),
 		createLamp("usb", [2, 1.4, 1.4], [-4, 1.6, -18], boardColors.powerLight),
 		debug,

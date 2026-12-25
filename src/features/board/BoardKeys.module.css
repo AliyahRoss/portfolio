@@ -1,0 +1,15 @@
+/* Tall enough for the buttons, so nothing moves when they appear */
+.keys {
+	min-height: 256px;
+}
+
+.label {
+	font-weight: var(--weight-strong);
+	padding: 20px 0 var(--space-2);
+}
+
+.row {
+	display: grid;
+	gap: var(--space-2);
+	grid-template-columns: repeat(3, 60px);
+}

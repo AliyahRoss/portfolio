@@ -11,8 +11,8 @@ describe("the buttons", () => {
 	test("stop the blinking and switch their own light", () => {
 		const state = pressButton(firstState, 3)
 		expect(state).toMatchObject({ isBlinking: false, lights: [false, false, true, false] })
-		expect(state.note).toBe("Button 3: light on.")
-		expect(pressButton(state, 3)).toMatchObject({ lights: [false, false, false, false], note: "Button 3: light off." })
+		expect(state.note).toBe("Its light is on.")
+		expect(pressButton(state, 3)).toMatchObject({ lights: [false, false, false, false], note: "Its light is off." })
 	})
 
 	test("leave the other lights alone", () => {

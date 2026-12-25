@@ -12,12 +12,14 @@ import type { BoardEvents } from "./startBoard"
  *
  * @param stage - The element to fill
  * @param events - What to do when something happens
+ * @returns What the buttons beside the board can do with it, unless the visitor already left
  */
 export async function loadBoard(stage: HTMLElement, events: BoardEvents) {
 	await waitForPage()
 	await waitUntilNear(stage, events.signal)
 	const { startBoard } = await import("./startBoard")
-	if (!events.signal.aborted) startBoard(stage, events)
+	if (events.signal.aborted) return null
+	return startBoard(stage, events)
 }
 
 // *********************************************************************************************************************

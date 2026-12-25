@@ -1,17 +1,6 @@
 // *********************************************************************************************************************
 // Constants ***********************************************************************************************************
 // *********************************************************************************************************************
-/** What each part of the board says when it's pressed. */
-export const partNotes = {
-	debug: "Loads programs, and lets a computer pause the processor.",
-	leds: "A blinking light is the quickest proof that a task is alive.",
-	pins: "These pins carry signals down to the blue board.",
-	processor: "The processor that runs my operating system.",
-	usb: "Power, programs and text all share this port.",
-	whole: "The board I wired. Drag to turn it, or press its buttons.",
-	wires: "Signal wires, plus one black wire for ground."
-} as const
-
 const allOff = [false, false, false, false] as const
 const allOn = [true, true, true, true] as const
 
@@ -25,6 +14,7 @@ export type BoardState = {
 	isBlinking: boolean
 	/** Green, yellow, orange and red. */
 	lights: readonly boolean[]
+	/** What just happened. */
 	note: string
 }
 
@@ -36,7 +26,7 @@ export const firstState: BoardState = {
 	beat: 1,
 	isBlinking: true,
 	lights: [true, false, false, false],
-	note: partNotes.whole
+	note: ""
 }
 
 /**
@@ -61,12 +51,16 @@ export function blink(state: BoardState): BoardState {
  */
 export function pressButton(state: BoardState, button: number): BoardState {
 	const stopped = { ...state, isBlinking: false }
-	if (button === 5) return { ...stopped, lights: allOn, note: "All lights on." }
-	if (button === 6) return { ...stopped, lights: allOff, note: "All lights off." }
-	const before = state.isBlinking ? allOff : state.lights
-	const lights = before.map((isOn, index) => isOn !== (index === button - 1))
-	const mood = lights[button - 1] ? "on" : "off"
-	return { ...stopped, lights, note: `Button ${button}: light ${mood}.` }
+	switch (button) {
+		case 5: return { ...stopped, lights: allOn, note: "All lights on." }
+		case 6: return { ...stopped, lights: allOff, note: "All lights off." }
+		default: {
+			const before = state.isBlinking ? allOff : state.lights
+			const lights = before.map((isOn, index) => isOn !== (index === button - 1))
+			const mood = lights[button - 1] ? "on" : "off"
+			return { ...stopped, lights, note: `Its light is ${mood}.` }
+		}
+	}
 }
 
 /**
@@ -75,5 +69,5 @@ export function pressButton(state: BoardState, button: number): BoardState {
  * @returns The board after the reset
  */
 export function reset(): BoardState {
-	return { ...firstState, lights: allOff, note: "Reset. Everything starts over." }
+	return { ...firstState, lights: allOff, note: "Everything starts over." }
 }

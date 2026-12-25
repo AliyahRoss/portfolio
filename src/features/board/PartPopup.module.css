@@ -1,0 +1,45 @@
+/* --x and --y are where the part is. The popup stays inside the stage, and drags go through it to the board. */
+.popup {
+	background: var(--platinum);
+	border-radius: var(--radius-medium);
+	color: var(--espresso);
+	left: clamp(132px, var(--x), calc(100% - 132px));
+	line-height: 1.4;
+	padding: 14px 44px 14px var(--space-4);
+	pointer-events: none;
+	position: absolute;
+	transform: translateX(-50%);
+	width: 264px;
+	z-index: 2;
+}
+
+.above {
+	bottom: calc(100% - var(--y) + 18px);
+}
+
+.below {
+	top: calc(var(--y) + 18px);
+}
+
+.name {
+	font-weight: var(--weight-bold);
+}
+
+.close {
+	background: none;
+	border: 0;
+	cursor: pointer;
+	font-size: var(--size-card);
+	height: var(--touch-target);
+	line-height: 1;
+	pointer-events: auto;
+	position: absolute;
+	right: 0;
+	top: 0;
+	width: var(--touch-target);
+}
+
+.close:focus-visible {
+	outline-color: currentcolor;
+	outline-offset: -6px;
+}
