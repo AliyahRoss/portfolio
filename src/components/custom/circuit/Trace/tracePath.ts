@@ -8,6 +8,7 @@ export type Point = readonly [x: number, y: number]
 // *********************************************************************************************************************
 /**
  * Turns a list of points into a line with rounded corners.
+ *
  * @param points - Every corner of the line, including both ends
  * @param radius - How round the corners are. Short stretches get tighter corners so the line never doubles back.
  * @returns The path, for the d attribute of an SVG path
@@ -36,6 +37,7 @@ export function tracePath(points: readonly Point[], radius: number) {
 // *********************************************************************************************************************
 /**
  * Finds the point a set distance along a straight line.
+ *
  * @param from - Where the line starts
  * @param to - Where the line goes
  * @param distance - How far to move
@@ -50,6 +52,7 @@ function moveToward(from: Point, to: Point, distance: number): Point {
 
 /**
  * Finds how much of a stretch one corner may use. A stretch between two corners is shared by both.
+ *
  * @param from - Where the stretch starts
  * @param to - Where the stretch ends
  * @param isAtEnd - Whether the stretch is the first or last one

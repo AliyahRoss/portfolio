@@ -14,6 +14,7 @@ type ButtonProps = ButtonLook & Omit<ComponentProps<"button">, "className" | "st
 // *********************************************************************************************************************
 /**
  * A button that does something on the page. To go to another page, use ButtonLink.
+ *
  * @param props - The look, plus anything a normal button takes
  * @returns The button
  */

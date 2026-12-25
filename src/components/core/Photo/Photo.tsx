@@ -21,6 +21,7 @@ type PhotoProps = {
 // *********************************************************************************************************************
 /**
  * A photo cropped to a set shape. Without a photo, it holds the space and shows what goes there.
+ *
  * @param props - The photo, its description and its shape
  * @returns The photo or its placeholder
  */

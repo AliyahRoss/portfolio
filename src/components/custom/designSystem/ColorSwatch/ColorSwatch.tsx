@@ -16,6 +16,7 @@ type ColorSwatchProps = {
 // *********************************************************************************************************************
 /**
  * Shows one color with its variable name and what it's for.
+ *
  * @param props - The variable name, without the dashes, and its use
  * @returns The swatch
  */

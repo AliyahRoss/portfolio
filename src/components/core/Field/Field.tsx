@@ -25,6 +25,7 @@ type FieldProps = {
 // *********************************************************************************************************************
 /**
  * A labeled text box, with an optional hint and error message.
+ *
  * @param props - The label, name and settings of the text box
  * @returns The field
  */

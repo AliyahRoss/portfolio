@@ -11,6 +11,7 @@ import styles from "./page.module.css"
 // *********************************************************************************************************************
 /**
  * The home page. A placeholder until the circuit board is built.
+ *
  * @returns The page
  */
 export default function HomePage() {

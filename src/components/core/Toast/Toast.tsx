@@ -24,6 +24,7 @@ type ToastProps = {
 // *********************************************************************************************************************
 /**
  * A short message at the bottom of the screen that leaves by itself. An empty message hides it.
+ *
  * @param props - The message, and what to do when it closes
  * @returns The toast
  */

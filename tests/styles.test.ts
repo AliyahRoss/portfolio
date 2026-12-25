@@ -54,6 +54,7 @@ describe("component styles", () => {
 // *********************************************************************************************************************
 /**
  * Measures how easily two colors can be told apart, from 1 to 21. Body text needs at least 4.5.
+ *
  * @param first - A hex color
  * @param second - The other hex color
  * @returns The contrast ratio
@@ -65,6 +66,7 @@ function contrast(first: string, second: string) {
 
 /**
  * Measures how bright a color looks.
+ *
  * @param hex - The color, like #72231e
  * @returns The brightness, from 0 to 1
  */
@@ -79,6 +81,7 @@ function luminance(hex: string) {
 
 /**
  * Reads every variable in tokens.css.
+ *
  * @returns The value of each variable, by name
  */
 function readTokens() {
@@ -88,6 +91,7 @@ function readTokens() {
 
 /**
  * Follows a variable to its final hex color.
+ *
  * @param name - The variable name, without the dashes
  * @param mode - Light or dark
  * @returns The hex color

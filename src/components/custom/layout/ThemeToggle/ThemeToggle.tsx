@@ -14,6 +14,7 @@ import styles from "./ThemeToggle.module.css"
 /**
  * Switches between light and dark mode. Both labels are in the page and CSS shows the right one,
  * so the button is correct before any JavaScript runs.
+ *
  * @returns The button
  */
 export function ThemeToggle() {

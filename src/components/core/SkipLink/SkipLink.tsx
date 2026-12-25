@@ -15,6 +15,7 @@ type SkipLinkProps = {
 // *********************************************************************************************************************
 /**
  * Lets keyboard users jump past the menu. It only shows when it has focus.
+ *
  * @param props - The ID of the element to jump to
  * @returns The link
  */

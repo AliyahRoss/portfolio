@@ -20,6 +20,7 @@ type NavLinkProps = {
 // *********************************************************************************************************************
 /**
  * A menu link that marks itself when the visitor is on its page, or on a page inside it.
+ *
  * @param props - Where the link goes and what it says
  * @returns The link
  */
@@ -32,6 +33,7 @@ export function NavLink({ href, label }: NavLinkProps) {
 // *********************************************************************************************************************
 /**
  * Works out how a link relates to the page being shown.
+ *
  * @param href - Where the link goes
  * @param pathname - The page being shown
  * @returns "page" for the same page, true for a page inside it, otherwise undefined

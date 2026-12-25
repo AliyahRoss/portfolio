@@ -18,6 +18,7 @@ type CardProps = {
 // *********************************************************************************************************************
 /**
  * A bordered box that groups related things.
+ *
  * @param props - The content, how much space goes around it, and which HTML element to use
  * @returns The card
  */

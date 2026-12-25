@@ -24,6 +24,7 @@ export type Theme = "dark" | "light"
 // *********************************************************************************************************************
 /**
  * Follows the visitor's system when it switches between light and dark, unless they picked a theme themselves.
+ *
  * @returns A function that stops following
  */
 export function followSystemTheme() {
@@ -53,6 +54,7 @@ export function toggleTheme() {
 // *********************************************************************************************************************
 /**
  * Reads the theme the visitor picked earlier.
+ *
  * @returns The saved theme, or null if there is none
  */
 function readSavedTheme() {
@@ -65,6 +67,7 @@ function readSavedTheme() {
 
 /**
  * Shows a theme on the whole page.
+ *
  * @param theme - The theme to show
  */
 function showTheme(theme: Theme) {

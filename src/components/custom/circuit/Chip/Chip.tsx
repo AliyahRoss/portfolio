@@ -23,6 +23,7 @@ type ChipProps = {
 // *********************************************************************************************************************
 /**
  * A square computer chip with metal pins on every side and something in the middle, like a photo.
+ *
  * @param props - What goes in the middle
  * @returns The chip
  */

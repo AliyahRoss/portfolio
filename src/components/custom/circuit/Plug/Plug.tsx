@@ -25,6 +25,7 @@ type PlugProps = {
 // *********************************************************************************************************************
 /**
  * A connector where traces meet a card, with one metal contact for each trace. Use it inside Wiring.
+ *
  * @param props - Where each contact goes along the plug, where the middle of the plug sits, and which way it stands
  * @returns The plug
  */

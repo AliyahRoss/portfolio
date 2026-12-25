@@ -34,6 +34,7 @@ test("still works when the browser blocks storage", () => {
 // *********************************************************************************************************************
 /**
  * Runs the script with a pretend browser.
+ *
  * @param getItem - What storage does when it's read
  * @param systemIsDark - Whether the visitor's system is in dark mode
  * @returns The theme the page ends up with

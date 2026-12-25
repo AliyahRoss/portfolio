@@ -16,6 +16,7 @@ const options = ["All", "FPGA", "Testing", "Embedded", "Software"] as const
 // *********************************************************************************************************************
 /**
  * A working filter bar for the design system page.
+ *
  * @returns The filter bar
  */
 export function FilterExample() {

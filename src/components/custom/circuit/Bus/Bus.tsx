@@ -25,6 +25,7 @@ type BusProps = {
 // *********************************************************************************************************************
 /**
  * A group of straight traces with a plug at each end, for joining two cards.
+ *
  * @param props - How many traces, which way they run, and how far apart the cards are
  * @returns The bus
  */
@@ -48,6 +49,7 @@ export function Bus({ count, direction, length }: BusProps) {
 // *********************************************************************************************************************
 /**
  * Finds the two ends of one trace in the bus.
+ *
  * @param lane - How far the trace is from the edge of the bus
  * @param length - How long the trace is
  * @param isAcross - Whether it runs across instead of down

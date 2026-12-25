@@ -62,6 +62,7 @@ const spaces = [1, 2, 3, 4, 5, 6, 7, 8, 9]
 // *********************************************************************************************************************
 /**
  * Shows every color, text size, core component and circuit part in one place.
+ *
  * @returns The page
  */
 export default function DesignSystemPage() {

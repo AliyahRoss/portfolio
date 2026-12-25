@@ -20,6 +20,7 @@ type SpecimenProps = {
 // *********************************************************************************************************************
 /**
  * One labeled part of the design system page.
+ *
  * @param props - The title, the examples and how to arrange them
  * @returns The section
  */

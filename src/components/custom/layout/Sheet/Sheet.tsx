@@ -16,6 +16,7 @@ type SheetProps = {
 // *********************************************************************************************************************
 /**
  * The drawing sheet around every page: grid paper with a border, like an engineering drawing.
+ *
  * @param props - The header, page and title block
  * @returns The sheet
  */

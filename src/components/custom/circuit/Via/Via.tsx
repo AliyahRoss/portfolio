@@ -16,6 +16,7 @@ type ViaProps = {
 // *********************************************************************************************************************
 /**
  * The metal ring where a trace goes through the board. Use it inside Wiring.
+ *
  * @param props - The center of the ring
  * @returns The via
  */

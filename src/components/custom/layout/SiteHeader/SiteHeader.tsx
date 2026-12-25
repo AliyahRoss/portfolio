@@ -19,6 +19,7 @@ type SiteHeaderProps = {
 // *********************************************************************************************************************
 /**
  * The top of every page: the name, the main menu and the light or dark button.
+ *
  * @param props - The name and the pages in the menu
  * @returns The header
  */

@@ -15,6 +15,7 @@ type ButtonLinkProps = ButtonLook & Omit<ComponentProps<typeof Link>, "className
 // *********************************************************************************************************************
 /**
  * A link that looks like a button.
+ *
  * @param props - The look, plus anything a normal link takes
  * @returns The link
  */

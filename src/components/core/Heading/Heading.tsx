@@ -18,6 +18,7 @@ type HeadingProps = {
 // *********************************************************************************************************************
 /**
  * A heading. The level is for the page outline and the size is for looks, so each can change alone.
+ *
  * @param props - The text, level and size
  * @returns The heading
  */

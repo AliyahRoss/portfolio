@@ -21,6 +21,7 @@ export const metadata: Metadata = { title: "Page not found" }
 // *********************************************************************************************************************
 /**
  * Shows when a page doesn't exist: a trace with a gap in it.
+ *
  * @returns The page
  */
 export default function NotFoundPage() {

@@ -19,6 +19,7 @@ type FilterBarProps<Option extends string> = {
 // *********************************************************************************************************************
 /**
  * A row of buttons where one is always selected.
+ *
  * @param props - The options, the selected one, and what to do when it changes
  * @returns The filter bar
  */

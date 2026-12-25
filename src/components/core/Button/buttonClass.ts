@@ -16,6 +16,7 @@ export type ButtonLook = {
 // *********************************************************************************************************************
 /**
  * Picks the styles that a button and a link that looks like a button share.
+ *
  * @param look - The size and variant
  * @returns The class names
  */

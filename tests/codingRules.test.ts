@@ -69,6 +69,7 @@ describe("coding rules", () => {
 // *********************************************************************************************************************
 /**
  * Checks a piece of code as if it were a file in the given folder.
+ *
  * @param code - The code to check
  * @param folder - The folder inside src
  * @returns The names of the rules it breaks

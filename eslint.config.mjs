@@ -11,7 +11,7 @@ export default defineConfig([
 	...nextTypeScript,
 	formatting,
 	language,
-	documentation,
+	...documentation,
 	...boundaries,
 	globalIgnores([".next/**", "coverage/**", "next-env.d.ts"])
 ])

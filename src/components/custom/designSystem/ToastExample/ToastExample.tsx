@@ -12,6 +12,7 @@ import { Toast } from "@/components/core/Toast/Toast"
 // *********************************************************************************************************************
 /**
  * A button that shows a toast, for the design system page.
+ *
  * @returns The button and its toast
  */
 export function ToastExample() {

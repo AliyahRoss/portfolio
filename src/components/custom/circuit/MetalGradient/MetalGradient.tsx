@@ -16,6 +16,7 @@ type MetalGradientProps = {
 // *********************************************************************************************************************
 /**
  * The shine on metal parts, from top to bottom. Contacts are round, so they're dark at both edges.
+ *
  * @param props - The ID that other shapes use to find it, and the kind of part
  * @returns The gradient
  */

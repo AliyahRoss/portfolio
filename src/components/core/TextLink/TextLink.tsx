@@ -17,6 +17,7 @@ type TextLinkProps = Omit<ComponentProps<typeof Link>, "className" | "style"> & 
 // *********************************************************************************************************************
 /**
  * An underlined link. Standalone links sit outside a sentence and get a taller touch area.
+ *
  * @param props - Whether it stands alone, plus anything a normal link takes
  * @returns The link
  */

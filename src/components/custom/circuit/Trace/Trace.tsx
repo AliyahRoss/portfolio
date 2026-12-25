@@ -18,6 +18,7 @@ type TraceProps = {
 // *********************************************************************************************************************
 /**
  * A copper line on the board. Use it inside Wiring.
+ *
  * @param props - The corners of the line, how round they are, and whether to highlight it
  * @returns The trace
  */

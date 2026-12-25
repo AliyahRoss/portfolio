@@ -28,6 +28,7 @@ export const metadata: Metadata = {
 // *********************************************************************************************************************
 /**
  * Wraps every page of the site in the drawing sheet, with the header on top.
+ *
  * @param props - The page to show, which ends with its own title block
  * @returns The HTML document around the page
  */
