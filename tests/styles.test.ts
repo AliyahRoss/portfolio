@@ -7,6 +7,7 @@ import { describe, expect, test } from "vitest"
 // *********************************************************************************************************************
 // Constants ***********************************************************************************************************
 // *********************************************************************************************************************
+const componentFiles = globSync("src/components/**/*.tsx")
 const componentStyles = globSync("src/components/**/*.module.css")
 const coreStyles = globSync("src/components/core/**/*.module.css")
 
@@ -37,6 +38,10 @@ describe("colors", () => {
 describe("component styles", () => {
 	test.each(componentStyles)("%s uses color variables", (path) => {
 		expect(readFileSync(path, "utf8")).not.toMatch(/#[\da-f]{3,8}\b|rgba?\(|hsla?\(/i)
+	})
+
+	test.each(componentFiles)("%s sets no color codes", (path) => {
+		expect(readFileSync(path, "utf8")).not.toMatch(/["'`]#[\da-f]{3,8}["'`]/i)
 	})
 
 	test.each(coreStyles)("%s sets no margin", (path) => {

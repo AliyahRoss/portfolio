@@ -28,6 +28,7 @@
 	--divider: light-dark(var(--mist), var(--cocoa));
 	--edge: light-dark(var(--cerulean), var(--burnt-rose));
 	--field-edge: light-dark(var(--burnt-rose), var(--blush));
+	--grid: light-dark(rgb(62 114 160 / 10%), rgb(126 189 235 / 5%));
 	--heading: light-dark(var(--dark-wine), var(--white));
 	--page: light-dark(var(--platinum), var(--night-wine));
 	--text: light-dark(var(--espresso), var(--platinum));
@@ -35,9 +36,13 @@
 
 	/* Circuit parts */
 	--chip: light-dark(var(--espresso), var(--ink-wine));
+	--chip-high: light-dark(#74302b, #3a1713);
+	--chip-low: light-dark(#451512, #0d0403);
+	--chip-rim: light-dark(#9a5a54, var(--cocoa));
 	--metal: light-dark(#6f9fc7, var(--maya-blue));
 	--metal-dark: light-dark(#345f87, var(--cerulean));
 	--metal-light: light-dark(#eaf4fc, #e4f3fd);
+	--solder: light-dark(#b9cde0, #2f4f6b);
 	--trace: light-dark(var(--cerulean), #a45a55);
 	--trace-active: light-dark(var(--dark-wine), var(--maya-blue));
 
@@ -67,11 +72,13 @@
 	--space-9: 112px;
 
 	/* Shape */
+	--grid-size: 28px;
 	--line-thick: 2px;
 	--line-thin: 1px;
 	--radius-medium: 6px;
 	--radius-small: 4px;
 	--touch-target: 44px;
+	--width-frame: 1320px;
 	--width-page: 1240px;
 
 	/* Timing */

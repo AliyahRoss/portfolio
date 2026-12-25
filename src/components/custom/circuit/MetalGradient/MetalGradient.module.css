@@ -1,0 +1,13 @@
+.metal,
+.pin {
+	stop-color: var(--metal);
+}
+
+.shine {
+	stop-color: var(--metal-light);
+}
+
+.contact,
+.shade {
+	stop-color: var(--metal-dark);
+}

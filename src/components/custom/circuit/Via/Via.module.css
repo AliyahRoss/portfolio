@@ -1,0 +1,13 @@
+.ring {
+	fill: var(--metal);
+}
+
+.shine {
+	fill: none;
+	stroke: var(--metal-light);
+	stroke-width: 1.2px;
+}
+
+.hole {
+	fill: var(--page);
+}
