@@ -1,0 +1,24 @@
+.box,
+.part {
+	fill: none;
+	stroke: var(--text);
+	stroke-width: 1.5px;
+}
+
+.box {
+	fill: var(--tint);
+}
+
+.food {
+	fill: var(--accent);
+}
+
+.name {
+	font-weight: var(--weight-strong);
+}
+
+.signal {
+	fill: none;
+	stroke: var(--accent);
+	stroke-width: 1.5px;
+}

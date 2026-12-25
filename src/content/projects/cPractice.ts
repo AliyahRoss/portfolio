@@ -10,6 +10,8 @@ import type { Project } from "./projectType"
 // *********************************************************************************************************************
 export const cPractice: Project = {
 	areas: ["Software"],
+	color: "espresso",
+	diagram: "linkedList",
 	link: { href: site.github, label: "See the code on GitHub" },
 	name: "C practice",
 	slug: "c-practice",

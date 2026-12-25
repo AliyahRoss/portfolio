@@ -9,6 +9,8 @@ import type { Project } from "./projectType"
 // *********************************************************************************************************************
 export const digitalLogicLabs: Project = {
 	areas: ["FPGA"],
+	color: "navy",
+	diagram: "logicGates",
 	name: "Digital logic labs",
 	slug: "digital-logic-labs",
 	summary: catText(2),

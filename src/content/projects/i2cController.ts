@@ -9,6 +9,7 @@ import type { Project } from "./projectType"
 // *********************************************************************************************************************
 export const i2cController: Project = {
 	areas: ["FPGA", "Testing"],
+	color: "cerulean",
 	details: {
 		photos: [],
 		sections: [

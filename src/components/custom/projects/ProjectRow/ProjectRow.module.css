@@ -1,26 +1,60 @@
+/* The traces are as tall as the space between two rows */
 .row {
 	align-items: center;
 	display: grid;
-	gap: var(--space-2) var(--space-6);
-	grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) 240px;
-	padding: 0 var(--space-3);
+	gap: 22px 88px;
+	grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+	padding-bottom: 84px;
+	position: relative;
 }
 
-.tools {
-	font-weight: var(--weight-strong);
+.row:nth-child(even) {
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
 }
 
-.areas {
-	color: var(--text-muted);
+.row:nth-child(even) .card {
+	order: 1;
+}
+
+.row:last-child {
+	padding-bottom: 0;
+}
+
+.text {
+	display: grid;
+	gap: 10px;
+	justify-items: start;
+	max-width: 440px;
+}
+
+.traces {
+	bottom: 0;
+	left: calc(50% - 88px);
+	position: absolute;
+}
+
+.row:nth-child(even) .traces {
+	left: auto;
+	right: calc(50% - 88px);
+	transform: scaleX(-1);
+}
+
+.row:last-child .traces {
+	display: none;
 }
 
 @media (max-width: 800px) {
-	.row {
+	.row,
+	.row:nth-child(even) {
 		grid-template-columns: minmax(0, 1fr);
-		padding: 0;
+		padding-bottom: 64px;
 	}
 
-	.row > svg {
-		max-width: 360px;
+	.row:nth-child(even) .card {
+		order: 0;
+	}
+
+	.traces {
+		display: none;
 	}
 }

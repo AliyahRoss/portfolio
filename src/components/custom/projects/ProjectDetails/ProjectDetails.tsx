@@ -2,9 +2,8 @@
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
 import type { ReactNode } from "react"
-import { Card } from "@/components/core/Card/Card"
-import { Bus } from "@/components/custom/circuit/Bus/Bus"
-import { WiredColumns } from "@/components/custom/layout/WiredColumns/WiredColumns"
+import { Columns } from "@/components/custom/layout/Columns/Columns"
+import { Panel, type PanelColor } from "@/components/custom/layout/Panel/Panel"
 import styles from "./ProjectDetails.module.css"
 
 // *********************************************************************************************************************
@@ -12,6 +11,7 @@ import styles from "./ProjectDetails.module.css"
 // *********************************************************************************************************************
 type ProjectDetailsProps = {
 	children: ReactNode
+	color: PanelColor
 	drawing: ReactNode
 	photos?: ReactNode
 	specs: ReactNode
@@ -21,29 +21,19 @@ type ProjectDetailsProps = {
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
 /**
- * The cards on a project's page, joined by traces: the drawing, the story beside the specs, then the photos.
+ * The main part of a project's page: the drawing in the project's color, the story beside the specs, then the photos.
  *
- * @param props - What goes in each card. The story is the main content.
- * @returns The cards
+ * @param props - What goes in each part, and the color. The story is the main content.
+ * @returns The parts
  */
-export function ProjectDetails({ children, drawing, photos, specs }: ProjectDetailsProps) {
+export function ProjectDetails({ children, color, drawing, photos, specs }: ProjectDetailsProps) {
 	return (
-		<div>
-			<Card>{drawing}</Card>
-			<div className={styles.down}>
-				<Bus count={6} direction="down" length={112} />
-			</div>
-			<WiredColumns side={<Card>{specs}</Card>}>
-				<Card>{children}</Card>
-			</WiredColumns>
-			{photos && (
-				<>
-					<div className={styles.down}>
-						<Bus count={6} direction="down" length={112} />
-					</div>
-					<Card>{photos}</Card>
-				</>
-			)}
+		<div className={styles.details}>
+			<Panel color={color}>
+				<div className={styles.drawing}>{drawing}</div>
+			</Panel>
+			<Columns side={specs}>{children}</Columns>
+			{photos}
 		</div>
 	)
 }

@@ -3,9 +3,8 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
-import { useState, type ReactNode } from "react"
+import { Fragment, useState, type ReactNode } from "react"
 import { FilterBar } from "@/components/core/FilterBar/FilterBar"
-import { ListRail, RowWires } from "./ListWires"
 import styles from "./ProjectList.module.css"
 
 // *********************************************************************************************************************
@@ -26,7 +25,7 @@ type ProjectListProps = {
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
 /**
- * Every project in one list, with buttons that narrow it down. The rows plug into traces along the left side.
+ * Every project, one row at a time, with a filter that narrows them down.
  *
  * @param props - The page's heading, the areas to filter by and a row for each project
  * @returns The heading, filter and list
@@ -46,14 +45,8 @@ export function ProjectList({ areas, children, projects }: ProjectListProps) {
 					selected={selected}
 				/>
 			</div>
-			<ListRail />
-			<ul className={styles.list}>
-				{shown.map(({ row, slug }) => (
-					<li className={styles.item} key={slug}>
-						<RowWires />
-						{row}
-					</li>
-				))}
+			<ul>
+				{shown.map(({ row, slug }) => <Fragment key={slug}>{row}</Fragment>)}
 			</ul>
 		</div>
 	)

@@ -1,0 +1,14 @@
+.gate,
+.wire {
+	fill: none;
+	stroke: var(--text);
+	stroke-width: 1.5px;
+}
+
+.wire {
+	stroke: var(--accent);
+}
+
+.output {
+	fill: var(--accent);
+}

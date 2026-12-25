@@ -9,6 +9,8 @@ import type { Project } from "./projectType"
 // *********************************************************************************************************************
 export const petFeeder: Project = {
 	areas: ["Embedded"],
+	color: "cerulean",
+	diagram: "petFeeder",
 	name: "Automatic pet feeder",
 	slug: "automatic-pet-feeder",
 	summary: catText(2),

@@ -9,6 +9,7 @@ import type { Project } from "./projectType"
 // *********************************************************************************************************************
 export const riscvProcessor: Project = {
 	areas: ["FPGA"],
+	color: "wine",
 	details: {
 		photos: [],
 		pipelineNotes: {

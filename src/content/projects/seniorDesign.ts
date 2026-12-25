@@ -9,6 +9,7 @@ import type { Project } from "./projectType"
 // *********************************************************************************************************************
 export const seniorDesign: Project = {
 	areas: ["Embedded", "Testing"],
+	color: "navy",
 	details: {
 		photos: [],
 		sections: [

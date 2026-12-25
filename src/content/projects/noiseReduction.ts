@@ -9,6 +9,8 @@ import type { Project } from "./projectType"
 // *********************************************************************************************************************
 export const noiseReduction: Project = {
 	areas: ["Software"],
+	color: "wine",
+	diagram: "noiseFilter",
 	name: "Audio noise reduction",
 	slug: "audio-noise-reduction",
 	summary: catText(2),

@@ -9,6 +9,7 @@ import type { Project } from "./projectType"
 // *********************************************************************************************************************
 export const operatingSystem: Project = {
 	areas: ["Embedded"],
+	color: "espresso",
 	details: {
 		photos: [],
 		sections: [

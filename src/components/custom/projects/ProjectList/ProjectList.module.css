@@ -1,86 +1,9 @@
+/* Leaves room for a cat above the first row */
 .top {
-	align-items: flex-end;
+	align-items: end;
 	display: flex;
 	flex-wrap: wrap;
-	gap: var(--space-5) 40px;
+	gap: var(--space-4) 40px;
 	justify-content: space-between;
-	padding-bottom: 40px;
-}
-
-.list {
-	display: grid;
-	gap: 18px;
-	padding-left: 104px;
-}
-
-.item {
-	min-width: 0;
-	position: relative;
-}
-
-/* On small screens these get narrower, and only the right part of the drawing shows */
-.rail,
-.start,
-.tap {
-	clip-path: inset(-20px -20px -20px 0);
-	display: flex;
-	justify-content: flex-end;
-}
-
-.rail,
-.start {
-	width: 64px;
-}
-
-.start {
-	margin-left: -8px;
-}
-
-.rail {
-	bottom: 0;
-	left: -112px;
-	position: absolute;
-	top: -18px;
-}
-
-.item:first-child .rail {
-	top: 0;
-}
-
-/* The traces stop at the last row's plug */
-.item:last-child .rail {
-	bottom: calc(50% - 10px);
-}
-
-.tap {
-	left: -56px;
-	position: absolute;
-	top: 50%;
-	transform: translateY(-50%);
-	width: 56px;
-	z-index: 1;
-}
-
-@media (max-width: 800px) {
-	.list {
-		padding-left: 34px;
-	}
-
-	.rail,
-	.start {
-		width: 32px;
-	}
-
-	.start {
-		margin-left: -7px;
-	}
-
-	.rail {
-		left: -41px;
-	}
-
-	.tap {
-		left: -17px;
-		width: 17px;
-	}
+	padding-bottom: 130px;
 }

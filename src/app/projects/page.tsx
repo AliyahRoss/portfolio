@@ -3,8 +3,10 @@
 // *********************************************************************************************************************
 import type { Metadata } from "next"
 import { Heading } from "@/components/core/Heading/Heading"
+import { TextLink } from "@/components/core/TextLink/TextLink"
 import { Page } from "@/components/custom/layout/Page/Page"
 import { TitleBlock } from "@/components/custom/layout/TitleBlock/TitleBlock"
+import { ProjectCard } from "@/components/custom/projects/ProjectCard/ProjectCard"
 import { ProjectList } from "@/components/custom/projects/ProjectList/ProjectList"
 import { ProjectRow } from "@/components/custom/projects/ProjectRow/ProjectRow"
 import { projects } from "@/content/projects/projects"
@@ -20,7 +22,7 @@ export const metadata: Metadata = { title: "Projects" }
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
 /**
- * The projects page: every project, with filters.
+ * The projects page: every project with a few words about it, and a filter.
  *
  * @returns The page
  */
@@ -46,8 +48,15 @@ export default function ProjectsPage() {
  * @param project - The project
  * @returns The row, and what the filters need to know about it
  */
-function toListItem({ areas, details, diagram, link, name, slug, summary, tools }: Project) {
-	const href = details ? `/projects/${slug}` : undefined
-	const text = { areas, name, summary, tools }
-	return { areas, row: <ProjectRow diagram={diagram} href={href} link={link} {...text} />, slug }
+function toListItem({ areas, color, details, diagram, link, name, slug, summary, tools }: Project) {
+	const more = details ? { href: `/projects/${slug}`, label: "Read about it" } : link
+	const href = more && more.href
+	const row = (
+		<ProjectRow card={<ProjectCard color={color} diagram={diagram} href={href} name={name} tools={tools} />}>
+			<Heading level={3} size="card">{areas.join(" and ")}</Heading>
+			<p>{summary}</p>
+			{more && <TextLink href={more.href} isStandalone>{more.label}</TextLink>}
+		</ProjectRow>
+	)
+	return { areas, row, slug }
 }

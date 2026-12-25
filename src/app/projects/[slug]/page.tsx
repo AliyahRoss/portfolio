@@ -61,7 +61,12 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
 		<>
 			<Page>
 				<ProjectHeader name={project.name} summary={project.summary} />
-				<ProjectDetails drawing={pickDrawing(project)} photos={photoGrid} specs={<SpecList specs={specs} />}>
+				<ProjectDetails
+					color={project.color}
+					drawing={pickDrawing(project)}
+					photos={photoGrid}
+					specs={<SpecList specs={specs} />}
+				>
 					<ProjectSections sections={sections} />
 				</ProjectDetails>
 				{next && (

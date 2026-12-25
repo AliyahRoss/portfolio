@@ -15,7 +15,15 @@ export const areas = ["FPGA", "Testing", "Embedded", "Software"] as const
 export type Area = typeof areas[number]
 
 /** The drawing that goes with a project. */
-export type Diagram = "i2cTiming" | "pipeline" | "radioSchedule" | "taskTimeline"
+export type Diagram =
+	| "i2cTiming"
+	| "linkedList"
+	| "logicGates"
+	| "noiseFilter"
+	| "petFeeder"
+	| "pipeline"
+	| "radioSchedule"
+	| "taskTimeline"
 
 export type PipelineNotes = Record<
 	"Decode" | "Execute" | "Fetch" | "Forwarding" | "Memory" | "Overview" | "Write back",
@@ -24,6 +32,8 @@ export type PipelineNotes = Record<
 
 export type Project = {
 	areas: readonly Area[]
+	/** The color of its card. */
+	color: "cerulean" | "espresso" | "navy" | "wine"
 	/** Leave this out until the project has enough to fill its own page. */
 	details?: ProjectDetails
 	diagram?: Diagram

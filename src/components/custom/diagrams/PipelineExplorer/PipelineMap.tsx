@@ -3,6 +3,7 @@
 // *********************************************************************************************************************
 import type { ReactNode } from "react"
 import { Drawing } from "@/components/custom/diagrams/Drawing/Drawing"
+import { joinNames } from "@/shared/classNames"
 import styles from "./PipelineExplorer.module.css"
 
 // *********************************************************************************************************************
@@ -50,7 +51,7 @@ export function PipelineMap({ selected }: PipelineMapProps) {
 	 */
 	function _part(name: PipelinePart, shapes: ReactNode) {
 		const isFaded = selected !== "Overview" && selected !== name
-		const className = isFaded ? `${styles.part} ${styles.faded}` : styles.part
+		const className = joinNames(styles.part, isFaded && styles.faded)
 		return <g className={className}>{shapes}</g>
 	}
 

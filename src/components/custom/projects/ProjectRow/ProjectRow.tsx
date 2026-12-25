@@ -1,53 +1,63 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
-import { Card } from "@/components/core/Card/Card"
-import { CardLink } from "@/components/core/CardLink/CardLink"
-import { Heading } from "@/components/core/Heading/Heading"
-import { TextLink } from "@/components/core/TextLink/TextLink"
-import { Diagram, type DiagramKind } from "@/components/custom/diagrams/Diagram/Diagram"
+import type { ReactNode } from "react"
+import { Trace } from "@/components/custom/circuit/Trace/Trace"
+import { Wiring } from "@/components/custom/circuit/Wiring/Wiring"
 import styles from "./ProjectRow.module.css"
+
+// *********************************************************************************************************************
+// Constants ***********************************************************************************************************
+// *********************************************************************************************************************
+const height = 84
+// How far each trace starts from the first one, and how far down it turns
+const traces = Array.from({ length: 5 }, (_, index) => ({ bend: 14 + (4 - index) * 10, start: index * 10 }))
+const width = 250
 
 // *********************************************************************************************************************
 // Types ***************************************************************************************************************
 // *********************************************************************************************************************
 type ProjectRowProps = {
-	areas: readonly string[]
-	diagram?: DiagramKind
-	/** The project's own page, if it has one. */
-	href?: string
-	link?: { href: string, label: string }
-	name: string
-	summary: string
-	tools: readonly string[]
+	card: ReactNode
+	children: ReactNode
 }
 
 // *********************************************************************************************************************
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
 /**
- * One project in the list on the projects page.
+ * One project in the list: its card, with the text beside it. Every other row is the other way around, and traces lead
+ * from each card to the next.
  *
- * @param props - The project's name, summary, tools, areas, drawing and links
+ * @param props - The card and the text
  * @returns The row
  */
-export function ProjectRow({ areas, diagram, href, link, name, summary, tools }: ProjectRowProps) {
-	const title = href ? <CardLink href={href}>{name}</CardLink> : name
-
+export function ProjectRow({ card, children }: ProjectRowProps) {
 	return (
-		<Card as="article" padding="small">
-			<div className={styles.row}>
-				<div>
-					<Heading level={2} size="card">{title}</Heading>
-					<p>{summary}</p>
-					{link && <TextLink href={link.href} isStandalone>{link.label}</TextLink>}
-				</div>
-				<div>
-					<p className={styles.tools}>{tools.join(", ")}</p>
-					<p className={styles.areas}>{areas.join(", ")}</p>
-				</div>
-				{diagram && <Diagram kind={diagram} />}
+		<li className={styles.row}>
+			<div className={styles.card}>{card}</div>
+			<div className={styles.text}>{children}</div>
+			<div className={styles.traces}>
+				<Wiring height={height} width={width}>
+					{traces.map(({ bend, start }) => {
+						const across = bend + 24
+						const end = start + 210
+						return (
+							<Trace
+								key={start}
+								points={[
+									[start, 0],
+									[start, bend],
+									[start + 24, across],
+									[end - 20, across],
+									[end, across + 20],
+									[end, height]
+								]}
+							/>
+						)
+					})}
+				</Wiring>
 			</div>
-		</Card>
+		</li>
 	)
 }

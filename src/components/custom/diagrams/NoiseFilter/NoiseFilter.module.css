@@ -1,0 +1,15 @@
+.clean,
+.noisy {
+	fill: none;
+}
+
+.clean {
+	stroke: var(--accent);
+	stroke-width: 2.5px;
+}
+
+.noisy {
+	opacity: 0.75;
+	stroke: var(--text);
+	stroke-width: 1.5px;
+}
