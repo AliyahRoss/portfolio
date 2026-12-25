@@ -1,4 +1,9 @@
 // *********************************************************************************************************************
+// Imports *************************************************************************************************************
+// *********************************************************************************************************************
+import { readChoice, saveChoice } from "./savedChoice"
+
+// *********************************************************************************************************************
 // Constants ***********************************************************************************************************
 // *********************************************************************************************************************
 const storageKey = "theme"
@@ -30,7 +35,7 @@ export type Theme = "dark" | "light"
 export function followSystemTheme() {
 	const query = matchMedia("(prefers-color-scheme: dark)")
 	const _update = () => {
-		if (readSavedTheme()) return
+		if (readChoice(storageKey)) return
 		const theme = query.matches ? "dark" : "light"
 		showTheme(theme)
 	}
@@ -42,29 +47,12 @@ export function followSystemTheme() {
 export function toggleTheme() {
 	const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark"
 	showTheme(theme)
-	try {
-		localStorage.setItem(storageKey, theme)
-	} catch {
-		// Some browsers block storage. The theme still changes, it just isn't remembered.
-	}
+	saveChoice(storageKey, theme)
 }
 
 // *********************************************************************************************************************
 // Internal functions **************************************************************************************************
 // *********************************************************************************************************************
-/**
- * Reads the theme the visitor picked earlier.
- *
- * @returns The saved theme, or null if there is none
- */
-function readSavedTheme() {
-	try {
-		return localStorage.getItem(storageKey)
-	} catch {
-		return null
-	}
-}
-
 /**
  * Shows a theme on the whole page.
  *
