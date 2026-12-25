@@ -17,3 +17,10 @@
 .small {
 	padding: var(--space-4);
 }
+
+@media print {
+	.card {
+		border: 0;
+		padding: 0;
+	}
+}

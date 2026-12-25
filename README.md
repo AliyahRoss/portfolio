@@ -63,14 +63,14 @@ portfolio/
 │   │   │   ├── TextLink/
 │   │   │   └── Toast/
 │   │   └── custom/           pieces made for this site, built from core
-│   │       ├── about/        Certificate, PostCard
+│   │       ├── about/        Certificate, PostCard, WiredPost
 │   │       ├── circuit/      Bus, Chip, MetalGradient, Plug, Rail, Trace, Via, Wiring
 │   │       ├── designSystem/ ColorSwatch, FilterExample, Specimen, ToastExample
 │   │       ├── diagrams/     Diagram, Drawing, I2cTiming, Pipeline, PipelineExplorer, RadioSchedule, TaskTimeline
 │   │       ├── home/         AboutSummary, CircuitBoard, ProjectBlock, SmallProject, SmallProjects
-│   │       ├── layout/       NavLink, Sheet, SiteHeader, ThemeToggle, TitleBlock
+│   │       ├── layout/       ContactLinks, NavLink, Page, PageHeader, Sheet, SiteHeader, ThemeToggle, TitleBlock, WiredColumns
 │   │       ├── projects/     PhotoGrid, ProjectDetails, ProjectHeader, ProjectList, ProjectRow, ProjectSections, SpecList
-│   │       └── resume/       ResumeSection
+│   │       └── resume/       ResumeEntry, ResumeHeader, ResumeSection, SkillList
 │   ├── content/
 │   │   ├── posts/            one file per post
 │   │   └── projects/         one file per project

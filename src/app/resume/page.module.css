@@ -1,0 +1,11 @@
+.resume {
+	display: grid;
+	gap: 34px;
+	grid-template-columns: minmax(0, 1fr);
+}
+
+@media print {
+	.resume {
+		gap: 18px;
+	}
+}

@@ -1,0 +1,16 @@
+.section {
+	display: grid;
+	gap: 20px;
+}
+
+.title {
+	border-bottom: var(--line-thick) solid var(--edge);
+	break-after: avoid;
+	padding-bottom: 6px;
+}
+
+@media print {
+	.section {
+		gap: 10px;
+	}
+}

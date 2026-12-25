@@ -13,3 +13,9 @@
 .link:not(:focus) {
 	clip-path: inset(50%);
 }
+
+@media print {
+	.link {
+		display: none;
+	}
+}

@@ -57,3 +57,24 @@ textarea {
 		transition: none !important;
 	}
 }
+
+@media print {
+	/* Paper is always light */
+	:root,
+	[data-theme] {
+		color-scheme: light;
+	}
+
+	body {
+		background: none;
+		font-size: 11pt;
+		line-height: 1.4;
+	}
+
+	/* Nobody can click on paper, so web links show their address */
+	main a[href^="http"]::after {
+		content: "(" attr(href) ")";
+		font-weight: var(--weight-regular);
+		margin-left: 0.3em;
+	}
+}

@@ -1,0 +1,28 @@
+.skills {
+	display: grid;
+	gap: var(--space-3);
+}
+
+.group {
+	break-inside: avoid;
+	display: grid;
+	gap: 0 var(--space-6);
+	grid-template-columns: 210px minmax(0, 1fr);
+}
+
+.label {
+	color: var(--heading);
+	font-weight: var(--weight-strong);
+}
+
+@media print {
+	.skills {
+		gap: var(--space-1);
+	}
+}
+
+@media screen and (max-width: 700px) {
+	.group {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
