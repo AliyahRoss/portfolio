@@ -1,0 +1,87 @@
+/* Every color, size and timing on the site. Components use the roles below, never the palette. */
+
+:root {
+	color-scheme: light dark;
+
+	/* Palette */
+	--burnt-rose: #854340;
+	--cerulean: #3e72a0;
+	--dark-wine: #72231e;
+	--espresso: #5d201b;
+	--maya-blue: #7ebdeb;
+	--platinum: #ecedf2;
+	--white: #ffffff;
+
+	/* Shades mixed from the palette */
+	--blush: #dcb6b3;
+	--cocoa: #6a3531;
+	--deep-wine: #33130f;
+	--ink-wine: #120605;
+	--mist: #d3c6ca;
+	--night-wine: #210c0a;
+
+	/* Roles: the first color is for light mode, the second for dark mode */
+	--accent: light-dark(var(--cerulean), var(--maya-blue));
+	--action: light-dark(var(--dark-wine), var(--maya-blue));
+	--action-text: light-dark(var(--white), var(--night-wine));
+	--card: light-dark(var(--white), var(--deep-wine));
+	--divider: light-dark(var(--mist), var(--cocoa));
+	--edge: light-dark(var(--cerulean), var(--burnt-rose));
+	--field-edge: light-dark(var(--burnt-rose), var(--blush));
+	--heading: light-dark(var(--dark-wine), var(--white));
+	--page: light-dark(var(--platinum), var(--night-wine));
+	--text: light-dark(var(--espresso), var(--platinum));
+	--text-muted: light-dark(var(--burnt-rose), var(--blush));
+
+	/* Circuit parts */
+	--chip: light-dark(var(--espresso), var(--ink-wine));
+	--metal: light-dark(#6f9fc7, var(--maya-blue));
+	--metal-dark: light-dark(#345f87, var(--cerulean));
+	--metal-light: light-dark(#eaf4fc, #e4f3fd);
+	--trace: light-dark(var(--cerulean), #a45a55);
+	--trace-active: light-dark(var(--dark-wine), var(--maya-blue));
+
+	/* Type */
+	--font: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+	--size-body: 1.0625rem;
+	--size-card: 1.4375rem;
+	--size-display: clamp(3.5rem, 10vw, 8.625rem);
+	--size-lead: 1.25rem;
+	--size-section: clamp(1.75rem, 3.4vw, 2.25rem);
+	--size-small: 1rem;
+	--size-title: clamp(2.625rem, 6vw, 5.25rem);
+	--weight-bold: 700;
+	--weight-medium: 500;
+	--weight-regular: 400;
+	--weight-strong: 600;
+
+	/* Spacing */
+	--space-1: 4px;
+	--space-2: 8px;
+	--space-3: 12px;
+	--space-4: 16px;
+	--space-5: 24px;
+	--space-6: 32px;
+	--space-7: 48px;
+	--space-8: 72px;
+	--space-9: 112px;
+
+	/* Shape */
+	--line-thick: 2px;
+	--line-thin: 1px;
+	--radius-medium: 6px;
+	--radius-small: 4px;
+	--touch-target: 44px;
+	--width-page: 1240px;
+
+	/* Timing */
+	--time-quick: 200ms;
+}
+
+[data-theme="light"] {
+	color-scheme: light;
+}
+
+[data-theme="dark"] {
+	color-scheme: dark;
+}

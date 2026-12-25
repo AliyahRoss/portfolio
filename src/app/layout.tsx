@@ -2,12 +2,17 @@
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
 import type { Metadata } from "next"
+import { Archivo } from "next/font/google"
 import { site } from "@/shared/site"
+import { themeScript } from "@/shared/theme"
+import "@/styles/tokens.css"
 import "@/styles/base.css"
 
 // *********************************************************************************************************************
 // Constants ***********************************************************************************************************
 // *********************************************************************************************************************
+const archivo = Archivo({ subsets: ["latin"], variable: "--font-archivo" })
+
 export const metadata: Metadata = {
 	description: site.description,
 	robots: { follow: false, index: false },
@@ -23,8 +28,12 @@ export const metadata: Metadata = {
  * @returns The HTML document around the page
  */
 export default function RootLayout({ children }: LayoutProps<"/">) {
+	// The script adds the theme to <html> before React starts, so React should expect that difference.
 	return (
-		<html lang="en">
+		<html className={archivo.variable} lang="en" suppressHydrationWarning>
+			<head>
+				<script dangerouslySetInnerHTML={{ __html: themeScript }} />
+			</head>
 			<body>{children}</body>
 		</html>
 	)

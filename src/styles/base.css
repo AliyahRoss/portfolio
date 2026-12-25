@@ -1,3 +1,5 @@
+/* Resets and the look of plain HTML. Everything else belongs to a component. */
+
 *,
 *::before,
 *::after {
@@ -5,11 +7,53 @@
 }
 
 body,
+dd,
+dl,
+figure,
 h1,
-p {
+h2,
+h3,
+h4,
+p,
+ul {
 	margin: 0;
 }
 
-main {
-	padding: 48px 24px;
+ul {
+	list-style: none;
+	padding: 0;
+}
+
+body {
+	background: var(--page);
+	color: var(--text);
+	font-family: var(--font);
+	font-size: var(--size-body);
+	line-height: 1.6;
+	transition: background-color var(--time-quick), color var(--time-quick);
+}
+
+p {
+	max-width: 62ch;
+}
+
+button,
+input,
+textarea {
+	color: inherit;
+	font: inherit;
+}
+
+:focus-visible {
+	outline: 3px solid var(--accent);
+	outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation: none !important;
+		transition: none !important;
+	}
 }
