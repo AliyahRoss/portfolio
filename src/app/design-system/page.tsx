@@ -21,6 +21,7 @@ import { FilterExample } from "@/components/custom/designSystem/FilterExample/Fi
 import { Specimen } from "@/components/custom/designSystem/Specimen/Specimen"
 import { ToastExample } from "@/components/custom/designSystem/ToastExample/ToastExample"
 import { TitleBlock } from "@/components/custom/layout/TitleBlock/TitleBlock"
+import { PhotoGrid } from "@/components/custom/projects/PhotoGrid/PhotoGrid"
 import { photos } from "@/content/photos"
 import { site } from "@/shared/site"
 import styles from "./page.module.css"
@@ -131,6 +132,9 @@ export default function DesignSystemPage() {
 				<Specimen title="Toast">
 					<ToastExample />
 				</Specimen>
+				<Card>
+					<PhotoGrid photos={[photos.graduationDiploma]} title="Photo grid" />
+				</Card>
 				<Specimen title="Chip">
 					<Chip>
 						<Photo {...photos.portrait} position="50% 12%" ratio="1" sizes="340px" />

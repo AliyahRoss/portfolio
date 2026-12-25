@@ -1,0 +1,70 @@
+.explorer {
+	display: grid;
+	gap: 20px;
+	grid-template-columns: minmax(0, 1fr);
+}
+
+/* On small screens the drawing keeps a readable size and scrolls sideways */
+.scroller {
+	overflow-x: auto;
+}
+
+.scroller > svg {
+	min-width: 760px;
+}
+
+.note {
+	min-height: 3.2em;
+}
+
+.part {
+	transition: opacity var(--time-quick);
+}
+
+.faded {
+	opacity: 0.2;
+}
+
+.register {
+	fill: var(--text);
+	opacity: 0.55;
+}
+
+.box {
+	fill: var(--tint);
+	stroke: var(--text);
+	stroke-width: 1.5px;
+}
+
+.wire {
+	fill: none;
+	stroke: var(--text);
+	stroke-width: 1.75px;
+}
+
+.forwarding {
+	fill: var(--accent);
+}
+
+.forwarding .wire {
+	stroke: var(--accent);
+}
+
+.boxNote,
+.name,
+.stage {
+	text-anchor: middle;
+}
+
+.boxNote {
+	font-size: 15px;
+}
+
+.name {
+	font-size: 18px;
+	font-weight: var(--weight-strong);
+}
+
+.stage {
+	font-size: 17px;
+}

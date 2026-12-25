@@ -11,6 +11,15 @@ export const riscvProcessor: Project = {
 	areas: ["FPGA"],
 	details: {
 		photos: [],
+		pipelineNotes: {
+			"Decode": catText(2),
+			"Execute": catText(3),
+			"Fetch": catText(1),
+			"Forwarding": catText(3),
+			"Memory": catText(1),
+			"Overview": catText(2),
+			"Write back": catText(2)
+		},
 		sections: [
 			{ text: catText(4), title: "What I built" },
 			{ text: catText(3), title: "The hard part" },

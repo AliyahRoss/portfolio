@@ -4,7 +4,8 @@
 import { existsSync, globSync, readFileSync, statSync } from "node:fs"
 import { describe, expect, test } from "vitest"
 import { photos } from "@/content/photos"
-import { findProject, projects } from "@/content/projects/projects"
+import { areas } from "@/content/projects/projectType"
+import { findNextProject, findProject, projects, projectsWithPages } from "@/content/projects/projects"
 import { findHiddenData } from "../scripts/cleanPhoto.ts"
 
 // *********************************************************************************************************************
@@ -34,6 +35,21 @@ describe("projects", () => {
 			expect(project.details, project.name).toBeDefined()
 			expect(project.diagram, project.name).toBeDefined()
 		}
+	})
+
+	test.each(areas)("the %s filter always finds something", (area) => {
+		expect(projects.filter((project) => project.areas.includes(area))).not.toHaveLength(0)
+	})
+
+	test("following the next project visits every page once", () => {
+		const visited: string[] = []
+		let slug = String(projectsWithPages[0] && projectsWithPages[0].slug)
+		while (!visited.includes(slug)) {
+			visited.push(slug)
+			const next = findNextProject(slug)
+			slug = String(next && next.slug)
+		}
+		expect(visited).toHaveLength(projectsWithPages.length)
 	})
 
 	test("an unknown address finds nothing", () => {

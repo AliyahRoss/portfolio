@@ -54,6 +54,7 @@ portfolio/
 │   │   ├── core/             building blocks that would work on any site
 │   │   │   ├── Button/
 │   │   │   ├── Card/
+│   │   │   ├── CardLink/
 │   │   │   ├── Field/
 │   │   │   ├── FilterBar/
 │   │   │   ├── Heading/
@@ -63,12 +64,12 @@ portfolio/
 │   │   │   └── Toast/
 │   │   └── custom/           pieces made for this site, built from core
 │   │       ├── about/        Certificate, PostCard
-│   │       ├── circuit/      Bus, Chip, MetalGradient, Plug, Trace, Via, Wiring
+│   │       ├── circuit/      Bus, Chip, MetalGradient, Plug, Rail, Trace, Via, Wiring
 │   │       ├── designSystem/ ColorSwatch, FilterExample, Specimen, ToastExample
-│   │       ├── diagrams/     Diagram, Drawing, I2cTiming, Pipeline, RadioSchedule, TaskTimeline
-│   │       ├── home/         AboutSummary, CircuitBoard, ProjectBlock, SmallProject
+│   │       ├── diagrams/     Diagram, Drawing, I2cTiming, Pipeline, PipelineExplorer, RadioSchedule, TaskTimeline
+│   │       ├── home/         AboutSummary, CircuitBoard, ProjectBlock, SmallProject, SmallProjects
 │   │       ├── layout/       NavLink, Sheet, SiteHeader, ThemeToggle, TitleBlock
-│   │       ├── projects/     PhotoGrid, ProjectRow, SpecList
+│   │       ├── projects/     PhotoGrid, ProjectDetails, ProjectHeader, ProjectList, ProjectRow, ProjectSections, SpecList
 │   │       └── resume/       ResumeSection
 │   ├── content/
 │   │   ├── posts/            one file per post

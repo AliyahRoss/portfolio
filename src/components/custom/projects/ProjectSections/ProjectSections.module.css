@@ -1,0 +1,24 @@
+.section {
+	display: grid;
+	gap: 6px var(--space-6);
+	grid-template-columns: 190px minmax(0, 1fr);
+	padding: 22px 0;
+}
+
+.section:first-child {
+	padding-top: 0;
+}
+
+.section:last-child {
+	padding-bottom: 0;
+}
+
+.section + .section {
+	border-top: var(--line-thin) solid var(--divider);
+}
+
+@media (max-width: 1000px) {
+	.section {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}

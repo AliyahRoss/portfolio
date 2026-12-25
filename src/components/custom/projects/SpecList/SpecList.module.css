@@ -1,0 +1,17 @@
+.specs {
+	display: grid;
+	gap: var(--space-3);
+}
+
+.spec {
+	border-top: var(--line-thin) solid var(--divider);
+	padding: 10px 0;
+}
+
+.label {
+	color: var(--text-muted);
+}
+
+.value {
+	font-weight: var(--weight-strong);
+}

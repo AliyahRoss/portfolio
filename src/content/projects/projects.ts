@@ -24,6 +24,17 @@ export function findProject(slug: string) {
 	return projects.find((project) => project.slug === slug)
 }
 
+/**
+ * Finds the project to suggest at the end of a project's page. The last one leads back to the first.
+ *
+ * @param slug - The last part of the page's address
+ * @returns The next project that has its own page
+ */
+export function findNextProject(slug: string) {
+	const index = projectsWithPages.map((project) => project.slug).indexOf(slug)
+	return projectsWithPages[(index + 1) % projectsWithPages.length]
+}
+
 /** Every project, in the order the site shows them. The first four get a block on the home page. */
 export const projects: readonly Project[] = [
 	riscvProcessor,
@@ -35,3 +46,6 @@ export const projects: readonly Project[] = [
 	digitalLogicLabs,
 	cPractice
 ]
+
+/** The projects with enough to fill their own page. */
+export const projectsWithPages = projects.filter((project) => project.details)
