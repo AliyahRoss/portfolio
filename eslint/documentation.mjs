@@ -3,7 +3,7 @@ import jsdoc from "eslint-plugin-jsdoc"
 /** Every top-level function explains itself. TypeScript holds the types, so the comments leave them out. */
 export const documentation = [
 	{
-		files: ["src/**/*.{ts,tsx}"],
+		files: ["scripts/**/*.ts", "src/**/*.{ts,tsx}"],
 		ignores: ["**/*.test.{ts,tsx}"],
 		plugins: { jsdoc },
 		rules: {

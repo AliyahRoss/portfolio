@@ -20,6 +20,7 @@ import { FilterExample } from "@/components/custom/designSystem/FilterExample/Fi
 import { Specimen } from "@/components/custom/designSystem/Specimen/Specimen"
 import { ToastExample } from "@/components/custom/designSystem/ToastExample/ToastExample"
 import { TitleBlock } from "@/components/custom/layout/TitleBlock/TitleBlock"
+import { photos } from "@/content/photos"
 import { site } from "@/shared/site"
 import styles from "./page.module.css"
 
@@ -120,15 +121,16 @@ export default function DesignSystemPage() {
 					<Field hint="A few sentences is plenty." isMultiline label="Message" name="message" />
 				</Specimen>
 				<Specimen layout="grid" title="Photos">
-					<Photo alt="Wide photo goes here" ratio="3 / 2" />
-					<Photo alt="Square photo goes here" ratio="1" />
+					<Photo {...photos.graduationDiploma} ratio="3 / 2" sizes="400px" />
+					<Photo {...photos.graduationCap} ratio="4 / 5" sizes="400px" />
+					<Photo alt="A photo that isn’t ready yet" ratio="1" />
 				</Specimen>
 				<Specimen title="Toast">
 					<ToastExample />
 				</Specimen>
 				<Specimen title="Chip">
 					<Chip>
-						<Photo alt="Photo goes here" ratio="1" />
+						<Photo {...photos.portrait} position="50% 12%" ratio="1" sizes="340px" />
 					</Chip>
 				</Specimen>
 				<Specimen title="Traces, vias and plugs">

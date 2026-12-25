@@ -12,7 +12,7 @@ My portfolio. I'm a computer engineer focused on FPGA design, embedded systems a
 
 ## Run it
 
-You need Node.js 22.13 or newer.
+You need Node.js 22.18 or newer.
 
 ```bash
 npm install
@@ -29,6 +29,7 @@ Then open http://localhost:3000. The design system is at http://localhost:3000/d
 | `npm run types` | Checks the types |
 | `npm run test` | Runs the tests |
 | `npm run build` | Builds the finished site |
+| `npm run photo -- <file> <name>` | Adds a photo without its location or other hidden data. Add `--flip` for mirrored selfies. |
 
 The same checks run on GitHub after every push.
 
