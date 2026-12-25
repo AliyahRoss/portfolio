@@ -4,13 +4,23 @@
 import type { PhotoInfo } from "@/content/photos"
 
 // *********************************************************************************************************************
+// Constants ***********************************************************************************************************
+// *********************************************************************************************************************
+/** What a project can be about. The projects page has a filter for each one, in this order. */
+export const areas = ["FPGA", "Testing", "Embedded", "Software"] as const
+
+// *********************************************************************************************************************
 // Types ***************************************************************************************************************
 // *********************************************************************************************************************
-/** What a project is about. The filters on the projects page use these. */
-export type Area = "Embedded" | "FPGA" | "Software" | "Testing"
+export type Area = typeof areas[number]
 
 /** The drawing that goes with a project. */
 export type Diagram = "i2cTiming" | "pipeline" | "radioSchedule" | "taskTimeline"
+
+export type PipelineNotes = Record<
+	"Decode" | "Execute" | "Fetch" | "Forwarding" | "Memory" | "Overview" | "Write back",
+	string
+>
 
 export type Project = {
 	areas: readonly Area[]
@@ -26,6 +36,8 @@ export type Project = {
 }
 
 export type ProjectDetails = {
+	/** What each part of the processor does. Only the processor has these. */
+	pipelineNotes?: PipelineNotes
 	photos: readonly PhotoInfo[]
 	sections: readonly { text: string, title: string }[]
 	specs: readonly { label: string, value: string }[]

@@ -1,0 +1,12 @@
+.page {
+	justify-self: center;
+	max-width: calc(var(--width-page) + 2 * var(--space-5));
+	padding: var(--space-7) var(--space-5) 0;
+	width: 100%;
+}
+
+@media (max-width: 700px) {
+	.page {
+		padding-inline: var(--space-4);
+	}
+}

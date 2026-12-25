@@ -14,26 +14,8 @@
 	padding: var(--space-1);
 }
 
-.link {
-	color: inherit;
-	text-decoration-thickness: 2px;
-	text-underline-offset: 4px;
-}
-
-/* Stretches the link over the whole card */
-.link::after {
-	content: "";
-	inset: 0;
-	position: absolute;
-}
-
-.link:focus-visible {
-	outline: none;
-}
-
-.link:focus-visible::after {
-	outline: 3px solid var(--accent);
-	outline-offset: 5px;
+.drawing {
+	max-width: 480px;
 }
 
 .tools {

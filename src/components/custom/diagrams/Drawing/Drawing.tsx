@@ -11,17 +11,18 @@ type DrawingProps = {
 	children: ReactNode
 	height: number
 	label: string
+	width?: number
 }
 
 // *********************************************************************************************************************
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
 /**
- * The canvas for a project's drawing. It's 360 wide and stretches to fit its container.
+ * The canvas for a project's drawing. It stretches to fit its container.
  *
- * @param props - The shapes, the height, and a description for people who can't see it
+ * @param props - The shapes, the size, and a description for people who can't see it
  * @returns The drawing
  */
-export function Drawing({ children, height, label }: DrawingProps) {
-	return <svg aria-label={label} className={styles.drawing} role="img" viewBox={`0 0 360 ${height}`}>{children}</svg>
+export function Drawing({ children, height, label, width = 360 }: DrawingProps) {
+	return <svg aria-label={label} className={styles.drawing} role="img" viewBox={`0 0 ${width} ${height}`}>{children}</svg>
 }

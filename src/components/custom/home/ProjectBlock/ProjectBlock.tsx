@@ -1,8 +1,8 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
-import Link from "next/link"
 import { Card } from "@/components/core/Card/Card"
+import { CardLink } from "@/components/core/CardLink/CardLink"
 import { Heading } from "@/components/core/Heading/Heading"
 import { Diagram, type DiagramKind } from "@/components/custom/diagrams/Diagram/Diagram"
 import styles from "./ProjectBlock.module.css"
@@ -32,9 +32,9 @@ export function ProjectBlock({ diagram, name, slug, summary, tools }: ProjectBlo
 		<div className={styles.block}>
 			<Card as="article" padding="small">
 				<div className={styles.content}>
-					{diagram && <Diagram kind={diagram} />}
+					{diagram && <div className={styles.drawing}><Diagram kind={diagram} /></div>}
 					<Heading level={2} size="card">
-						<Link className={styles.link} href={`/projects/${slug}`}>{name}</Link>
+						<CardLink href={`/projects/${slug}`}>{name}</CardLink>
 					</Heading>
 					<p className={styles.tools}>{tools.join(", ")}</p>
 					<p>{summary}</p>
