@@ -7,6 +7,24 @@
 	z-index: 40;
 }
 
+.cloud,
+.thing {
+	background-repeat: no-repeat;
+	left: 0;
+	position: absolute;
+	top: 0;
+}
+
+.cloud {
+	background-size: 800% 100%;
+	transform-origin: 50% 65%;
+	z-index: 2;
+}
+
+.thing {
+	background-size: 300% 100%;
+}
+
 @media print {
 	.layer {
 		display: none;

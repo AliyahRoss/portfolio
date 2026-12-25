@@ -6,15 +6,17 @@
 import { useEffect, useRef } from "react"
 import { CatFigure } from "./CatFigure"
 import styles from "./CatLayer.module.css"
-import { cats } from "./cats"
+import { cats, sharedSprites } from "./cats"
 import { loadPictures } from "./loadPictures"
-import { startCats, type CatControls, type CatElements } from "./startCats"
+import { createThings } from "./catThings"
+import { startCats, type CatControls, type CatElements, type LayerElements } from "./startCats"
 
 // *********************************************************************************************************************
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
 /**
- * My cats, on top of every page. The pages don't know about them: the cats find places to sit by themselves.
+ * My cats, on top of every page. The pages don't know about them: the cats find places to sit by themselves, and
+ * they bring their own bowls.
  *
  * @returns The layer, which is empty until the cats arrive
  */
@@ -25,11 +27,12 @@ export function CatLayer() {
 	useEffect(() => {
 		let hasLeft = false
 		const _start = () => {
-			if (hasLeft || !layer.current) return
-			controls.current = startCats(layer.current, findElements(layer.current))
+			const elements = layer.current && findElements(layer.current)
+			if (hasLeft || !layer.current || !elements) return
+			controls.current = startCats(layer.current, elements)
 		}
 		// If the pictures can't load, the page is simply without cats.
-		loadPictures(cats.map((cat) => cat.sprites)).then(_start, () => {})
+		loadPictures([...cats.map((cat) => cat.sprites), ...Object.values(sharedSprites)]).then(_start, () => {})
 		return () => {
 			hasLeft = true
 			if (controls.current) controls.current.stop()
@@ -43,9 +46,26 @@ export function CatLayer() {
 
 	return (
 		<div aria-label="My cats" className={styles.layer} ref={layer} role="group">
+			{createThings().map(({ name }) => (
+				<div
+					aria-hidden="true"
+					className={styles.thing}
+					data-thing={name}
+					hidden
+					key={name}
+					style={{ backgroundImage: `url(${sharedSprites.things})` }}
+				/>
+			))}
 			{cats.map(({ name, sound, sprites }, order) => (
 				<CatFigure key={name} name={name} onPet={() => _pet(order)} sound={sound} sprites={sprites} />
 			))}
+			<div
+				aria-hidden="true"
+				className={styles.cloud}
+				data-cloud
+				hidden
+				style={{ backgroundImage: `url(${sharedSprites.fight})` }}
+			/>
 		</div>
 	)
 }
@@ -54,19 +74,21 @@ export function CatLayer() {
 // Internal functions **************************************************************************************************
 // *********************************************************************************************************************
 /**
- * Finds the elements that make up each cat.
+ * Finds the elements that startCats moves around.
  *
  * @param layer - The layer the cats are in
- * @returns The elements for each cat, in order
+ * @returns The elements, or null if something is missing
  */
-function findElements(layer: HTMLElement): CatElements[] {
-	const elements: CatElements[] = []
-	for (const { hasLongTail, name } of cats) {
+function findElements(layer: HTMLElement): LayerElements | null {
+	const cloud = layer.querySelector<HTMLElement>("[data-cloud]")
+	const found: CatElements[] = []
+	for (const { name, traits } of cats) {
 		const frame = layer.querySelector<HTMLElement>(`[data-cat="${name}"]`)
 		if (!frame) continue
 		const button = frame.querySelector("button")
 		const picture = frame.querySelector<HTMLElement>("[data-picture]")
-		if (button && picture) elements.push({ button, frame, hasLongTail, picture })
+		if (button && picture) found.push({ button, frame, picture, traits })
 	}
-	return elements
+	if (!cloud) return null
+	return { cats: found, cloud, things: [...layer.querySelectorAll<HTMLElement>("[data-thing]")] }
 }

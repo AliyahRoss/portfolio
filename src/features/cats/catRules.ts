@@ -1,16 +1,26 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
-import type { Cat, Perch, Point, World } from "./catTypes"
+import { limit } from "@/shared/numbers"
+import type { Act, Cat, Perch, Point, World } from "./catTypes"
 
 // *********************************************************************************************************************
 // Constants ***********************************************************************************************************
 // *********************************************************************************************************************
+/** How much room cats leave when they choose where to sit, compared to the size of their pictures. */
+export const calmRoom = 0.8
+
+/** Where a cat's feet are in its picture, from the top. */
+export const feet = 0.645
+
 /** How far from the cursor a perch can be before the cats ignore it. */
 const chaseReach = 520
 
 /** Where to look for a free spot, in cat sizes from the best one. The closest come first. */
 const nearbySteps = [0, 0.5, -0.5, 1, -1, 1.5, -1.5, 2, -2, 3, -3, 4, -4]
+
+/** What a cat does when it has no time for the cursor. */
+const upsetActs: readonly Act[] = ["belly", "fight", "glare", "held", "hiss", "sulk"]
 
 // *********************************************************************************************************************
 // Exports *************************************************************************************************************
@@ -24,7 +34,7 @@ const nearbySteps = [0, 0.5, -0.5, 1, -1, 1.5, -1.5, 2, -2, 3, -3, 4, -4]
  */
 export function chooseChaser(mouse: Point, cats: readonly Cat[]): Cat | undefined {
 	return cats
-		.filter((cat) => cat.act !== "belly" && !cat.isHeld && !cat.isHidden)
+		.filter((cat) => !isUpset(cat) && !cat.isFocused && !cat.isHidden)
 		.sort((a, b) => measureDistance(a, mouse) - measureDistance(b, mouse))[0]
 }
 
@@ -59,13 +69,14 @@ export function findPerch(cat: Cat, perches: readonly Perch[]) {
  * @param cat - The cat
  * @param perch - The perch
  * @param wanted - How far along the perch the cat wants to be
+ * @param room - How far to stay from other cats, compared to the size of their pictures
  * @param world - The page
  * @returns The spot, or null if the perch has no room
  */
-export function findSpot(cat: Cat, perch: Perch, wanted: number, world: World) {
+export function findSpot(cat: Cat, perch: Perch, wanted: number, room: number, world: World) {
 	for (const step of nearbySteps) {
 		const spot = keepOnPerch(perch, wanted + step * world.size, world.size)
-		if (isRestful(cat, perch, spot, world) && !isTaken(cat, perch, spot, world)) return spot
+		if (isRestful(cat, perch, spot, world) && !isTaken(cat, perch, spot, room, world)) return spot
 	}
 	return null
 }
@@ -125,7 +136,7 @@ export function isPathClear(perch: Perch, from: number, to: number, world: World
  */
 export function isRestful(cat: Cat, perch: Perch, spot: number, world: World) {
 	if (!isClear(perch, spot, world)) return false
-	if (!cat.hasLongTail) return true
+	if (!cat.traits.hasLongTail) return true
 	const { size, walls } = world
 	const left = perch.left + spot + size * 0.12
 	const right = perch.left + spot + size * 0.32
@@ -134,6 +145,16 @@ export function isRestful(cat: Cat, perch: Perch, spot: number, world: World) {
 		const isBehindTail = wall.left < right && wall.right > left && wall.top < bottom && wall.bottom > perch.top
 		return isBehindTail && !wall.isPicture
 	})
+}
+
+/**
+ * Checks whether a cat is too busy with its feelings to do anything else.
+ *
+ * @param cat - The cat
+ * @returns Whether to leave it alone
+ */
+export function isUpset(cat: Cat) {
+	return upsetActs.includes(cat.act)
 }
 
 /**
@@ -146,7 +167,7 @@ export function isRestful(cat: Cat, perch: Perch, spot: number, world: World) {
  */
 export function keepOnPerch(perch: Perch, spot: number, size: number) {
 	const margin = Math.min(size * 0.27, perch.width / 2)
-	return Math.max(margin, Math.min(perch.width - margin, spot))
+	return limit(spot, margin, perch.width - margin)
 }
 
 /**
@@ -179,20 +200,24 @@ export function nearestPerch(mouse: Point, perches: readonly Perch[]): Perch | u
 // Internal functions **************************************************************************************************
 // *********************************************************************************************************************
 /**
- * Checks whether another cat is already there, or on the way.
+ * Checks whether another cat is already there, or on the way. Bowls and the litter box need room too.
  *
  * @param cat - The cat that wants the spot
  * @param perch - The perch
  * @param spot - How far along the perch
+ * @param room - How far to stay from other cats, compared to the size of their pictures
  * @param world - The page
  * @returns Whether the spot is taken
  */
-function isTaken(cat: Cat, perch: Perch, spot: number, { cats, size }: World) {
+function isTaken(cat: Cat, perch: Perch, spot: number, room: number, { cats, size, things }: World) {
+	const thing = things.find(({ perch: key, reach, share }) => {
+		return key === perch.key && Math.abs(share * perch.width - spot) < size * (reach + 0.24)
+	})
 	const neighbor = cats.find((other) => {
 		const place = other.goal === null ? other.spot : other.goal
-		return other !== cat && other.perch === perch.key && Math.abs(place - spot) <= size * 0.46
+		return other !== cat && other.perch === perch.key && Math.abs(place - spot) <= size * room
 	})
-	return Boolean(neighbor)
+	return Boolean(neighbor || thing)
 }
 
 /**

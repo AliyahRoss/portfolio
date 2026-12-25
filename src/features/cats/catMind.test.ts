@@ -76,7 +76,8 @@ describe("the page", () => {
 	})
 
 	test("gives each new cat its own spot", () => {
-		const { cats } = createWorld({ cats: [createCat(0, true), createCat(1, false), createCat(2, false)] })
+		const traits = { hasLongTail: false, isGrumpy: false, scruff: 0.2 }
+		const { cats } = createWorld({ cats: [createCat(0, traits), createCat(1, traits), createCat(2, traits)] })
 		think(createMind(), createWorld({ cats }), half)
 		expect(new Set(cats.map((cat) => cat.spot)).size).toBe(3)
 	})
@@ -113,7 +114,7 @@ describe("staying still", () => {
 
 	test("makes a cat wait while someone reaches it with the keyboard", () => {
 		const world = createWorld({ now: 200 })
-		world.cats[0].isHeld = true
+		world.cats[0].isFocused = true
 		think(createMind(), world, () => 0.9)
 		expect(world.cats.map((cat) => cat.act)).toEqual(["sit", "stretch", "stretch"])
 	})

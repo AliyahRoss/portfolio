@@ -6,7 +6,7 @@ import type { Cat, World } from "./catTypes"
 // *********************************************************************************************************************
 // Types ***************************************************************************************************************
 // *********************************************************************************************************************
-/** A picture on the sprite sheet, which has 8 columns and 6 rows. */
+/** A picture on the sprite sheet, which has 8 columns and 7 rows. */
 export type Pose = { column: number, isFlipped: boolean, row: number }
 
 // *********************************************************************************************************************
@@ -21,7 +21,8 @@ export type Pose = { column: number, isFlipped: boolean, row: number }
  */
 export function choosePose(cat: Cat, world: World): Pose {
 	const [row, column] = findPicture(cat, world)
-	const isFacingVisitor = row === 0 || row === 3
+	const isAngryFromTheSide = cat.act === "hiss"
+	const isFacingVisitor = row === 0 || row === 3 || (row === 6 && !isAngryFromTheSide)
 	return { column, isFlipped: cat.direction < 0 && !isFacingVisitor, row }
 }
 
@@ -43,14 +44,23 @@ function findPicture(cat: Cat, world: World): readonly [row: number, column: num
 	const isStretched = time >= 0.3 && time <= 1.5
 	const jumpColumn = cat.jump && time / cat.jump.duration < 0.5 ? 2 : 6
 	const stretchColumn = isStretched ? 5 : 4
+	const glareColumn = time < 0.9 ? 2 : 3
+	const swatColumn = Math.floor(time * 7) % 2 ? 5 : 7
+	const hissColumn = time < 0.6 ? 4 : swatColumn
 	switch (cat.act) {
 		case "belly": return [4, 2 + Math.floor(time * 5) % 4]
+		// The cloud covers fighting cats
+		case "fight": return [6, 4]
+		case "glare": return [6, glareColumn]
+		case "held": return [6, Math.floor(time * 4) % 2]
+		case "hiss": return [6, hissColumn]
 		case "jump": return [2, jumpColumn]
 		case "loaf": return [4, loafBlink]
 		case "nap": return [4, 6 + Math.floor(time * 0.9) % 2]
 		case "run": return [2, Math.floor(time * 17) % 8]
 		case "sit": return [0, findGaze(cat, world)]
 		case "stretch": return [5, stretchColumn]
+		case "sulk": return [6, 6]
 		case "walk": return [1, Math.floor(time * 11) % 8]
 		case "wash": return [3, washSide + Math.floor(time * 6) % 4]
 		case "wiggle": return [5, 6 + Math.floor(time * 9) % 2]

@@ -2,7 +2,17 @@
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
 import { describe, expect, test } from "vitest"
-import { chooseChaser, findSpot, isClear, isInView, isPathClear, isRestful, keepOnPerch, nearestPerch } from "./catRules"
+import {
+	calmRoom,
+	chooseChaser,
+	findSpot,
+	isClear,
+	isInView,
+	isPathClear,
+	isRestful,
+	keepOnPerch,
+	nearestPerch
+} from "./catRules"
 import { createWorld, shelf } from "./testWorld"
 
 // *********************************************************************************************************************
@@ -31,19 +41,19 @@ describe("a spot", () => {
 
 	test("moves over when another cat is there", () => {
 		const world = createWorld({})
-		const spot = Number(findSpot(world.cats[0], shelf, 500, world))
-		expect(Math.abs(spot - 500)).toBeGreaterThan(92)
+		const spot = Number(findSpot(world.cats[0], shelf, 500, calmRoom, world))
+		expect(Math.abs(spot - 500)).toBeGreaterThan(160)
 	})
 
 	test("moves over when text is there", () => {
 		const world = createWorld({ walls: [text] })
-		const spot = Number(findSpot(world.cats[1], shelf, 500, world))
+		const spot = Number(findSpot(world.cats[1], shelf, 500, calmRoom, world))
 		expect(isClear(shelf, spot, world)).toBe(true)
 	})
 
 	test("doesn't exist on a perch full of text", () => {
 		const world = createWorld({ walls: [{ ...text, left: 0, right: 2000 }] })
-		expect(findSpot(world.cats[0], shelf, 500, world)).toBeNull()
+		expect(findSpot(world.cats[0], shelf, 500, calmRoom, world)).toBeNull()
 	})
 })
 
@@ -53,7 +63,7 @@ test("a long tail may hang over a picture, but not over text", () => {
 	const heading = { bottom: 545, isPicture: false, left: 630, right: 700, top: 520 }
 	const withText = { ...world, walls: [heading] }
 	expect(isRestful(cat, shelf, 500, withText)).toBe(true)
-	cat.hasLongTail = true
+	cat.traits.hasLongTail = true
 	expect(isRestful(cat, shelf, 500, withText)).toBe(false)
 	expect(isRestful(cat, shelf, 500, { ...world, walls: [{ ...heading, isPicture: true }] })).toBe(true)
 })

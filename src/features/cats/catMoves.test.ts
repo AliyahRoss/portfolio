@@ -37,7 +37,8 @@ test("a cat walks a short way and runs a long way", () => {
 
 test("a cat jumps over text instead of walking across it", () => {
 	const world = createWorld({ walls: [{ bottom: 480, isPicture: false, left: 440, right: 460, top: 460 }] })
-	const [cat] = world.cats
+	const [cat, middle] = world.cats
+	middle.perch = null
 	cat.spot = 100
 	goTo(cat, shelf, 540, world)
 	expect(cat.act).toBe("jump")
@@ -69,7 +70,7 @@ test("petting stops a walk, but not a jump", () => {
 	goTo(cat, shelf, 420, world)
 	pet(cat, world.now)
 	expect(cat).toMatchObject({ act: "belly", goal: null })
-	cat.jump = { duration: 1, from: { x: 0, y: 0 }, height: 50, start: 10 }
+	cat.jump = { duration: 1, from: { x: 0, y: 0 }, height: 50, next: "sit", start: 10 }
 	cat.act = "jump"
 	pet(cat, world.now)
 	expect(cat.act).toBe("jump")

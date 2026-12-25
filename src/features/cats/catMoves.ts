@@ -1,8 +1,9 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
-import { findPerch, findSpot, isPathClear, keepOnPerch, measureDistance } from "./catRules"
-import type { Act, Cat, Perch, Point, World } from "./catTypes"
+import { limit } from "@/shared/numbers"
+import { calmRoom, findPerch, findSpot, isPathClear, keepOnPerch, measureDistance } from "./catRules"
+import type { Act, Cat, Jump, Perch, Point, Traits, World } from "./catTypes"
 
 // *********************************************************************************************************************
 // Constants ***********************************************************************************************************
@@ -17,25 +18,25 @@ const walkSpeed = 130
  * Creates a cat that hasn't come onto the page yet.
  *
  * @param order - Which cat it is: 0, 1 or 2
- * @param hasLongTail - Whether the tail hangs below the perch
+ * @param traits - What makes it different from the others
  * @returns The cat
  */
-export function createCat(order: number, hasLongTail: boolean): Cat {
+export function createCat(order: number, traits: Traits): Cat {
 	return {
 		act: "sit",
 		actEnd: 0,
 		actStart: 0,
 		direction: 1,
 		goal: null,
-		hasLongTail,
 		isChasing: false,
-		isHeld: false,
+		isFocused: false,
 		isHidden: true,
 		jump: null,
 		missed: 0,
 		order,
 		perch: null,
 		spot: 0,
+		traits,
 		x: 0,
 		y: 0
 	}
@@ -50,7 +51,7 @@ export function createCat(order: number, hasLongTail: boolean): Cat {
  * @param world - The page
  */
 export function goTo(cat: Cat, perch: Perch, x: number, world: World) {
-	const spot = findSpot(cat, perch, x - perch.left, world)
+	const spot = findSpot(cat, perch, x - perch.left, calmRoom, world)
 	if (spot === null) return
 	const distance = Math.abs(spot - cat.spot)
 	const isSamePerch = cat.perch === perch.key
@@ -80,9 +81,10 @@ export function jumpTo(cat: Cat, perch: Perch, spot: number, from: Point, now: n
 	cat.direction = landing.x >= from.x ? 1 : -1
 	cat.isHidden = false
 	cat.jump = {
-		duration: Math.max(0.45, Math.min(0.95, distance / 1000)),
+		duration: limit(distance / 1000, 0.45, 0.95),
 		from: { x: from.x, y: from.y },
 		height: 50 + Math.min(120, distance * 0.16),
+		next: "sit",
 		start: now
 	}
 	cat.perch = perch.key
@@ -99,6 +101,8 @@ export function jumpTo(cat: Cat, perch: Perch, spot: number, from: Point, now: n
  * @param world - The page
  */
 export function move(cat: Cat, elapsed: number, world: World) {
+	// Whoever holds the cat moves it
+	if (cat.act === "held") return
 	const perch = findPerch(cat, world.perches)
 	if (!perch) {
 		cat.jump = null
@@ -111,13 +115,14 @@ export function move(cat: Cat, elapsed: number, world: World) {
 }
 
 /**
- * Rolls a cat onto its back. A cat in the middle of a jump can't be petted.
+ * Rolls a cat onto its back. A cat that is jumping, fighting or being held can't be petted.
  *
  * @param cat - The cat
  * @param now - The time
  */
 export function pet(cat: Cat, now: number) {
-	if (!cat.jump) startAct(cat, "belly", now, 2.6)
+	const isBusy = Boolean(cat.jump) || cat.act === "fight" || cat.act === "held"
+	if (!isBusy) startAct(cat, "belly", now, 2.6)
 }
 
 /**
@@ -146,14 +151,17 @@ export function startAct(cat: Cat, act: Act, now: number, seconds: number) {
  * @param landing - Where it ends. The page can move during a jump, so this is measured again every time.
  * @param now - The time
  */
-function fly(cat: Cat, jump: NonNullable<Cat["jump"]>, landing: Point, now: number) {
+function fly(cat: Cat, jump: Jump, landing: Point, now: number) {
 	const progress = Math.min(1, (now - jump.start) / jump.duration)
+	// A cat that is let go falls faster and faster
+	const fallen = jump.height ? progress : progress ** 2
 	cat.x = jump.from.x + (landing.x - jump.from.x) * progress
-	cat.y = jump.from.y + (landing.y - jump.from.y) * progress - Math.sin(Math.PI * progress) * jump.height
+	cat.y = jump.from.y + (landing.y - jump.from.y) * fallen - Math.sin(Math.PI * progress) * jump.height
 	if (progress < 1) return
 	cat.jump = null
 	cat.y = landing.y
-	startAct(cat, "sit", now, 4)
+	const seconds = jump.next === "sit" ? 4 : 1.6
+	startAct(cat, jump.next, now, seconds)
 }
 
 /**

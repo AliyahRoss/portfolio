@@ -9,7 +9,23 @@ import { createWorld } from "./testWorld"
 // *********************************************************************************************************************
 // Tests ***************************************************************************************************************
 // *********************************************************************************************************************
-const acts: Act[] = ["belly", "jump", "loaf", "nap", "run", "sit", "stretch", "walk", "wash", "wiggle"]
+const acts: Act[] = [
+	"belly",
+	"fight",
+	"glare",
+	"held",
+	"hiss",
+	"jump",
+	"loaf",
+	"nap",
+	"run",
+	"sit",
+	"stretch",
+	"sulk",
+	"walk",
+	"wash",
+	"wiggle"
+]
 
 test.each(acts)("%s always stays inside the sprite sheet", (act) => {
 	const world = createWorld({})
@@ -17,7 +33,7 @@ test.each(acts)("%s always stays inside the sprite sheet", (act) => {
 	Object.assign(cat, { act, actStart: 10 })
 	for (let now = 10; now < 20; now += 0.05) {
 		const { column, row } = choosePose(cat, { ...world, now })
-		expect([0, 1, 2, 3, 4, 5]).toContain(row)
+		expect([0, 1, 2, 3, 4, 5, 6]).toContain(row)
 		expect([0, 1, 2, 3, 4, 5, 6, 7]).toContain(column)
 	}
 })
@@ -37,6 +53,10 @@ test("only cats seen from the side are mirrored", () => {
 	expect(choosePose(cat, world).isFlipped).toBe(false)
 	cat.act = "walk"
 	expect(choosePose(cat, world).isFlipped).toBe(true)
+	cat.act = "hiss"
+	expect(choosePose(cat, world).isFlipped).toBe(true)
+	cat.act = "glare"
+	expect(choosePose(cat, world).isFlipped).toBe(false)
 })
 
 test("reduced motion shows one picture and holds it", () => {

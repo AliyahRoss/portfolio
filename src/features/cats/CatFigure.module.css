@@ -6,7 +6,7 @@
 
 .picture {
 	background-repeat: no-repeat;
-	background-size: 800% 600%;
+	background-size: 800% 700%;
 	height: 100%;
 	width: 100%;
 }
@@ -15,7 +15,7 @@
 	background: none;
 	border: 0;
 	border-radius: var(--radius-medium);
-	cursor: pointer;
+	cursor: grab;
 	height: 44%;
 	left: 27%;
 	min-height: var(--touch-target);
@@ -23,14 +23,19 @@
 	padding: 0;
 	position: absolute;
 	top: 22%;
+	touch-action: none;
 	width: 46%;
+}
+
+.frame[data-held] .button {
+	cursor: grabbing;
 }
 
 .sound {
 	animation: speak 1.9s both;
 	background: var(--card);
-	border: var(--line-thick) solid var(--edge);
-	border-radius: 14px;
+	border: var(--line) solid var(--accent);
+	border-radius: var(--radius-large);
 	color: var(--text);
 	font-size: var(--size-small);
 	font-weight: var(--weight-strong);

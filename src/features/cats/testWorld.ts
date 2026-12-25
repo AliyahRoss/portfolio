@@ -24,6 +24,7 @@ export const shelf: Perch = { key: {}, left: 100, top: 500, width: 1000 }
 export function createWorld(changes: Partial<TestWorld>): TestWorld {
 	return {
 		cats: [seatCat(0), seatCat(1), seatCat(2)],
+		fight: null,
 		isNapping: false,
 		isStill: false,
 		isTyping: false,
@@ -31,6 +32,7 @@ export function createWorld(changes: Partial<TestWorld>): TestWorld {
 		now: 10,
 		perches: [shelf],
 		size: 200,
+		things: [],
 		view: { bottom: 900, top: 0 },
 		walls: [],
 		...changes
@@ -47,7 +49,8 @@ export function createWorld(changes: Partial<TestWorld>): TestWorld {
  * @returns The cat
  */
 function seatCat(order: number): Cat {
+	const traits = { hasLongTail: false, isGrumpy: order === 1, scruff: 0.2 }
 	const spot = 200 + order * 300
 	const place = { perch: shelf.key, spot, x: shelf.left + spot, y: shelf.top }
-	return { ...createCat(order, false), ...place, actEnd: 100, isHidden: false }
+	return { ...createCat(order, traits), ...place, actEnd: 100, isHidden: false }
 }

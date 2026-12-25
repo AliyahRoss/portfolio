@@ -18,7 +18,8 @@ type CatFigureProps = {
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
 /**
- * One cat. Petting it makes hearts and a sound. It starts hidden, and startCats.ts moves it around.
+ * One cat. Petting it makes hearts and a sound, and dragging picks it up. It starts hidden, and startCats.ts moves it
+ * around.
  *
  * @param props - The cat's name, pictures and sound, and what else happens when it's petted
  * @returns The cat
