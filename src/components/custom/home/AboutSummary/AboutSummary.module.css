@@ -1,0 +1,20 @@
+.summary {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-6) 56px;
+	justify-content: center;
+}
+
+.photo {
+	flex: 1 1 260px;
+	max-width: 380px;
+}
+
+.text {
+	display: grid;
+	flex: 1 1 300px;
+	gap: var(--space-4);
+	justify-items: start;
+	max-width: 560px;
+}

@@ -4,10 +4,12 @@
 import { ButtonLink } from "@/components/core/Button/ButtonLink"
 import { Heading } from "@/components/core/Heading/Heading"
 import { Photo } from "@/components/core/Photo/Photo"
+import { AboutSummary } from "@/components/custom/home/AboutSummary/AboutSummary"
 import { CircuitBoard } from "@/components/custom/home/CircuitBoard/CircuitBoard"
 import { SmallProjects } from "@/components/custom/home/SmallProjects/SmallProjects"
 import { TitleBlock } from "@/components/custom/layout/TitleBlock/TitleBlock"
 import { photos } from "@/content/photos"
+import { catText } from "@/content/placeholder"
 import { projects } from "@/content/projects/projects"
 import { site } from "@/shared/site"
 import styles from "./page.module.css"
@@ -43,6 +45,9 @@ export default function HomePage() {
 					</CircuitBoard>
 					<SmallProjects projects={smallProjects} />
 				</div>
+				<AboutSummary photo={<Photo {...photos.graduationDiploma} ratio="4 / 3" sizes="380px" />}>
+					<p>{catText(5)}</p>
+				</AboutSummary>
 			</main>
 			<TitleBlock details={site} sheet="Home" />
 		</>
