@@ -1,0 +1,101 @@
+.frame {
+	left: 0;
+	position: absolute;
+	top: 0;
+}
+
+.picture {
+	background-repeat: no-repeat;
+	background-size: 800% 600%;
+	height: 100%;
+	width: 100%;
+}
+
+.button {
+	background: none;
+	border: 0;
+	border-radius: var(--radius-medium);
+	cursor: pointer;
+	height: 44%;
+	left: 27%;
+	min-height: var(--touch-target);
+	min-width: var(--touch-target);
+	padding: 0;
+	position: absolute;
+	top: 22%;
+	width: 46%;
+}
+
+.sound {
+	animation: speak 1.9s both;
+	background: var(--card);
+	border: var(--line-thick) solid var(--edge);
+	border-radius: 14px;
+	color: var(--text);
+	font-size: var(--size-small);
+	font-weight: var(--weight-strong);
+	left: 50%;
+	line-height: 1;
+	padding: var(--space-2) var(--space-3);
+	position: absolute;
+	top: 2%;
+	translate: -50% 0;
+	white-space: nowrap;
+}
+
+.heart {
+	animation: float 1.4s ease-out both;
+	background: var(--heart);
+	clip-path: path("M7 13 C-3 6 1 0 4 0.5 C6 0.5 7 3 7 3 C7 3 8 0.5 10 0.5 C13 0 17 6 7 13Z");
+	height: 14px;
+	left: 50%;
+	opacity: 0;
+	position: absolute;
+	top: 26%;
+	width: 14px;
+}
+
+.heart:nth-of-type(2) {
+	animation-delay: 180ms;
+	left: 36%;
+}
+
+.heart:nth-of-type(3) {
+	animation-delay: 340ms;
+	left: 62%;
+}
+
+@keyframes float {
+	0% {
+		opacity: 0;
+		transform: scale(0.6);
+	}
+
+	25% {
+		opacity: 1;
+	}
+
+	100% {
+		opacity: 0;
+		transform: translateY(-62px) scale(1.5);
+	}
+}
+
+@keyframes speak {
+	0%,
+	100% {
+		opacity: 0;
+	}
+
+	10%,
+	90% {
+		opacity: 1;
+	}
+}
+
+/* Without animations nothing would fade the sound out again, so only screen readers get it. */
+@media (prefers-reduced-motion: reduce) {
+	.sound {
+		opacity: 0;
+	}
+}

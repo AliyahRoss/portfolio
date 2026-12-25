@@ -26,7 +26,7 @@ type AboutSummaryProps = {
 export function AboutSummary({ children, photo }: AboutSummaryProps) {
 	return (
 		<section className={styles.summary}>
-			<div className={styles.photo}>{photo}</div>
+			<div className={styles.photo} data-perch>{photo}</div>
 			<div className={styles.text}>
 				<Heading level={2} size="section">About me</Heading>
 				{children}

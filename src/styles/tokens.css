@@ -29,6 +29,7 @@
 	--edge: light-dark(var(--cerulean), var(--burnt-rose));
 	--field-edge: light-dark(var(--burnt-rose), var(--blush));
 	--grid: light-dark(rgb(62 114 160 / 10%), rgb(126 189 235 / 5%));
+	--heart: #e0557c;
 	--heading: light-dark(var(--dark-wine), var(--white));
 	--page: light-dark(var(--platinum), var(--night-wine));
 	--signal: light-dark(var(--dark-wine), #e3aaa5);

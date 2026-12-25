@@ -1,0 +1,8 @@
+.toWake,
+:global([data-cats="napping"]) .toNap {
+	display: none;
+}
+
+:global([data-cats="napping"]) .toWake {
+	display: inline;
+}

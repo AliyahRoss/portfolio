@@ -3,6 +3,7 @@
 // *********************************************************************************************************************
 import { Heading } from "@/components/core/Heading/Heading"
 import { ContactLinks } from "@/components/custom/layout/ContactLinks/ContactLinks"
+import { NapButton } from "@/components/custom/layout/NapButton/NapButton"
 import styles from "./TitleBlock.module.css"
 
 // *********************************************************************************************************************
@@ -26,7 +27,7 @@ type TitleBlockProps = {
 export function TitleBlock({ details, sheet, title = "Get in touch" }: TitleBlockProps) {
 	return (
 		<footer className={styles.footer}>
-			<div className={styles.block}>
+			<div className={styles.block} data-perch>
 				<div className={styles.contact}>
 					<Heading level={2} size="section">{title}</Heading>
 					<ContactLinks details={details} />
@@ -35,6 +36,7 @@ export function TitleBlock({ details, sheet, title = "Get in touch" }: TitleBloc
 					<p className={styles.cell}>Drawing: {sheet}</p>
 					<p className={styles.cell}>{details.location}</p>
 					<p className={styles.cell}>Cats not drawn to scale</p>
+					<div className={styles.cell}><NapButton /></div>
 				</div>
 			</div>
 		</footer>

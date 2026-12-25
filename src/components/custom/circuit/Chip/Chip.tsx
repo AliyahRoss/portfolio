@@ -62,7 +62,16 @@ export function Chip({ children, hasTestPoints = false }: ChipProps) {
 					</g>
 				))}
 				<rect className={styles.shadow} height="298" rx="16" width="298" x="21" y="25" />
-				<rect className={styles.body} fill={`url(#${bodyID})`} height="298" rx="14" width="298" x="21" y="21" />
+				<rect
+					className={styles.body}
+					data-perch
+					fill={`url(#${bodyID})`}
+					height="298"
+					rx="14"
+					width="298"
+					x="21"
+					y="21"
+				/>
 				<rect className={styles.window} height="264" rx="10" width="264" x="38" y="38" />
 				<circle className={styles.dot} cx="33" cy="33" r="3.6" />
 			</svg>

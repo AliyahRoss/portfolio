@@ -30,6 +30,7 @@ body {
 	font-family: var(--font);
 	font-size: var(--size-body);
 	line-height: 1.6;
+	position: relative;
 	transition: background-color var(--time-quick), color var(--time-quick);
 }
 

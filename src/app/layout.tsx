@@ -6,6 +6,7 @@ import { Archivo } from "next/font/google"
 import { SkipLink } from "@/components/core/SkipLink/SkipLink"
 import { Sheet } from "@/components/custom/layout/Sheet/Sheet"
 import { SiteHeader } from "@/components/custom/layout/SiteHeader/SiteHeader"
+import { CatLayer } from "@/features/cats/CatLayer"
 import { navigation } from "@/shared/navigation"
 import { site } from "@/shared/site"
 import { themeScript } from "@/shared/theme"
@@ -45,6 +46,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 					<SiteHeader name={site.name} pages={navigation} />
 					{children}
 				</Sheet>
+				<CatLayer />
 			</body>
 		</html>
 	)

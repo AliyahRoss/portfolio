@@ -104,6 +104,7 @@ export default function DesignSystemPage() {
 					<Button variant="secondary">Secondary</Button>
 					<Button size="small">Small primary</Button>
 					<Button size="small" variant="secondary">Small secondary</Button>
+					<Button size="small" variant="text">Text</Button>
 					<Button disabled>Disabled</Button>
 					<ButtonLink href="/">Link to home</ButtonLink>
 				</Specimen>

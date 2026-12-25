@@ -68,7 +68,7 @@ portfolio/
 │   │       ├── designSystem/ ColorSwatch, FilterExample, Specimen, ToastExample
 │   │       ├── diagrams/     Diagram, Drawing, I2cTiming, Pipeline, PipelineExplorer, RadioSchedule, TaskTimeline
 │   │       ├── home/         AboutSummary, CircuitBoard, ProjectBlock, SmallProject, SmallProjects
-│   │       ├── layout/       ContactLinks, NavLink, Page, PageHeader, Sheet, SiteHeader, ThemeToggle, TitleBlock, WiredColumns
+│   │       ├── layout/       ContactLinks, NapButton, NavLink, Page, PageHeader, Sheet, SiteHeader, ThemeToggle, TitleBlock, WiredColumns
 │   │       ├── projects/     PhotoGrid, ProjectDetails, ProjectHeader, ProjectList, ProjectRow, ProjectSections, SpecList
 │   │       └── resume/       ResumeEntry, ResumeHeader, ResumeSection, SkillList
 │   ├── content/

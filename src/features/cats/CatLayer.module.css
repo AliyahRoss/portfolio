@@ -1,0 +1,14 @@
+/* Covers the whole page, but lets every click through except on a cat. */
+.layer {
+	inset: 0;
+	overflow: clip;
+	pointer-events: none;
+	position: absolute;
+	z-index: 40;
+}
+
+@media print {
+	.layer {
+		display: none;
+	}
+}
