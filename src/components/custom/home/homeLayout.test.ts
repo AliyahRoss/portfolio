@@ -2,7 +2,7 @@
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
 import { expect, test } from "vitest"
-import { places, planWires, wireArea } from "./homeLayout"
+import { fanArea, places, planDownWires, planFan, planWires, wireArea } from "./homeLayout"
 
 // *********************************************************************************************************************
 // Tests ***************************************************************************************************************
@@ -22,6 +22,17 @@ test("traces beside each other keep their distance", () => {
 		const turns = planWires(place).wires.map(([, turn]) => Number(turn && turn[0])).sort((a, b) => a - b)
 		expect(turns.slice(1).map((x, index) => x - Number(turns[index]))).toEqual([16, 16, 16])
 	}
+})
+
+test("the fan reaches every small project's plug", () => {
+	const { plugs, wires } = planFan()
+	expect(wires.map((wire) => wire.at(-1))).toEqual(plugs.flat().map((x) => [x, fanArea.height]))
+})
+
+test("the fan starts where the traces from the chip end", () => {
+	const starts = planFan().wires.map(([start]) => Number(start && start[0]))
+	const pins = planDownWires().pins
+	expect(starts.map((x) => x - Number(starts[0]))).toEqual(pins.map((x) => x - Number(pins[0])))
 })
 
 test("the bottom mirrors the top", () => {

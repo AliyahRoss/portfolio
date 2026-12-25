@@ -19,6 +19,11 @@
 	text-align: center;
 }
 
+.projects {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+}
+
 .lead {
 	font-size: var(--size-lead);
 	line-height: 1.42;

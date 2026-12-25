@@ -4,7 +4,10 @@
 import type { ReactNode } from "react"
 import { Bus } from "@/components/custom/circuit/Bus/Bus"
 import { Chip } from "@/components/custom/circuit/Chip/Chip"
-import { places } from "@/components/custom/home/homeLayout"
+import { chipSize } from "@/components/custom/circuit/Chip/chipLayout"
+import { Trace } from "@/components/custom/circuit/Trace/Trace"
+import { Wiring } from "@/components/custom/circuit/Wiring/Wiring"
+import { places, planDownWires } from "@/components/custom/home/homeLayout"
 import { ProjectBlock, type ProjectBlockProps } from "@/components/custom/home/ProjectBlock/ProjectBlock"
 import { BlockWires } from "./BlockWires"
 import styles from "./CircuitBoard.module.css"
@@ -29,11 +32,18 @@ type CircuitBoardProps = {
  * @returns The board
  */
 export function CircuitBoard({ children, photo, projects }: CircuitBoardProps) {
+	const { length, pins } = planDownWires()
+
 	return (
 		<div className={styles.board}>
 			<div className={styles.middle}>
 				<div className={styles.introduction}>{children}</div>
 				<Chip hasTestPoints>{photo}</Chip>
+				<div className={styles.wires}>
+					<Wiring height={length} width={chipSize}>
+						{pins.map((x) => <Trace key={x} points={[[x, 0], [x, length]]} />)}
+					</Wiring>
+				</div>
 			</div>
 			{places.map((place) => <BlockWires key={place} place={place} />)}
 			{projects.slice(0, places.length).map(({ diagram, name, slug, summary, tools }, index) => (
