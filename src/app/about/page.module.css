@@ -1,0 +1,9 @@
+.posts {
+	column-gap: 28px;
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr));
+}
+
+.wires {
+	padding-left: 9%;
+}

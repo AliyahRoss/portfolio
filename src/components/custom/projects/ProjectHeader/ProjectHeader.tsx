@@ -1,8 +1,8 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
-import { Heading } from "@/components/core/Heading/Heading"
 import { TextLink } from "@/components/core/TextLink/TextLink"
+import { PageHeader } from "@/components/custom/layout/PageHeader/PageHeader"
 import styles from "./ProjectHeader.module.css"
 
 // *********************************************************************************************************************
@@ -24,14 +24,11 @@ type ProjectHeaderProps = {
  */
 export function ProjectHeader({ name, summary }: ProjectHeaderProps) {
 	return (
-		<div>
+		<div className={styles.header}>
 			<TextLink href="/projects" isStandalone>All projects</TextLink>
-			<div className={styles.header}>
-				<div className={styles.name}>
-					<Heading level={1} size="title">{name}</Heading>
-				</div>
-				<p className={styles.summary}>{summary}</p>
-			</div>
+			<PageHeader title={name}>
+				<p>{summary}</p>
+			</PageHeader>
 		</div>
 	)
 }

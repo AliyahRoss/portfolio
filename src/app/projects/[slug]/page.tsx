@@ -6,6 +6,7 @@ import { notFound } from "next/navigation"
 import { TextLink } from "@/components/core/TextLink/TextLink"
 import { Diagram } from "@/components/custom/diagrams/Diagram/Diagram"
 import { PipelineExplorer } from "@/components/custom/diagrams/PipelineExplorer/PipelineExplorer"
+import { Page } from "@/components/custom/layout/Page/Page"
 import { TitleBlock } from "@/components/custom/layout/TitleBlock/TitleBlock"
 import { PhotoGrid } from "@/components/custom/projects/PhotoGrid/PhotoGrid"
 import { ProjectDetails } from "@/components/custom/projects/ProjectDetails/ProjectDetails"
@@ -58,7 +59,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
 
 	return (
 		<>
-			<main className={styles.page} id="content">
+			<Page>
 				<ProjectHeader name={project.name} summary={project.summary} />
 				<ProjectDetails drawing={pickDrawing(project)} photos={photoGrid} specs={<SpecList specs={specs} />}>
 					<ProjectSections sections={sections} />
@@ -68,7 +69,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
 						Next project: <TextLink href={`/projects/${next.slug}`} isStandalone>{next.name}</TextLink>
 					</p>
 				)}
-			</main>
+			</Page>
 			<TitleBlock details={site} sheet={project.name} />
 		</>
 	)

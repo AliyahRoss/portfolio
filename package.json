@@ -18,12 +18,15 @@
 		"check": "npm run lint && npm run types && npm run test && npm run build"
 	},
 	"dependencies": {
+		"@mdx-js/loader": "^3.1.1",
+		"@next/mdx": "^16.5.3",
 		"next": "^16.5.3",
 		"react": "^19.3.1",
 		"react-dom": "^19.3.1"
 	},
 	"devDependencies": {
 		"@stylistic/eslint-plugin": "^6.1.1",
+		"@types/mdx": "^2.0.14",
 		"@types/node": "^24.19.5",
 		"@types/react": "^19.3.4",
 		"@types/react-dom": "^19.3.0",

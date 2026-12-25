@@ -17,12 +17,6 @@
 	padding: 20px 28px var(--space-2);
 }
 
-.links {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0 28px;
-}
-
 .cells {
 	display: flex;
 	flex-wrap: wrap;
@@ -43,5 +37,11 @@
 	.block {
 		border-left: 0;
 		max-width: none;
+	}
+}
+
+@media print {
+	.footer {
+		display: none;
 	}
 }

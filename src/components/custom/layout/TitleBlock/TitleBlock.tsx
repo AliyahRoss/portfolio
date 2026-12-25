@@ -2,7 +2,7 @@
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
 import { Heading } from "@/components/core/Heading/Heading"
-import { TextLink } from "@/components/core/TextLink/TextLink"
+import { ContactLinks } from "@/components/custom/layout/ContactLinks/ContactLinks"
 import styles from "./TitleBlock.module.css"
 
 // *********************************************************************************************************************
@@ -29,11 +29,7 @@ export function TitleBlock({ details, sheet, title = "Get in touch" }: TitleBloc
 			<div className={styles.block}>
 				<div className={styles.contact}>
 					<Heading level={2} size="section">{title}</Heading>
-					<div className={styles.links}>
-						<TextLink href={`mailto:${details.email}`} isStandalone>{details.email}</TextLink>
-						<TextLink href={details.github} isStandalone>GitHub</TextLink>
-						<TextLink href={details.linkedIn} isStandalone>LinkedIn</TextLink>
-					</div>
+					<ContactLinks details={details} />
 				</div>
 				<div className={styles.cells}>
 					<p className={styles.cell}>Drawing: {sheet}</p>

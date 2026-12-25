@@ -3,13 +3,13 @@
 // *********************************************************************************************************************
 import type { Metadata } from "next"
 import { Heading } from "@/components/core/Heading/Heading"
+import { Page } from "@/components/custom/layout/Page/Page"
 import { TitleBlock } from "@/components/custom/layout/TitleBlock/TitleBlock"
 import { ProjectList } from "@/components/custom/projects/ProjectList/ProjectList"
 import { ProjectRow } from "@/components/custom/projects/ProjectRow/ProjectRow"
 import { projects } from "@/content/projects/projects"
 import { areas, type Project } from "@/content/projects/projectType"
 import { site } from "@/shared/site"
-import styles from "./page.module.css"
 
 // *********************************************************************************************************************
 // Constants ***********************************************************************************************************
@@ -27,11 +27,11 @@ export const metadata: Metadata = { title: "Projects" }
 export default function ProjectsPage() {
 	return (
 		<>
-			<main className={styles.page} id="content">
+			<Page>
 				<ProjectList areas={areas} projects={projects.map(toListItem)}>
 					<Heading level={1} size="title">Projects</Heading>
 				</ProjectList>
-			</main>
+			</Page>
 			<TitleBlock details={site} sheet="Projects" />
 		</>
 	)

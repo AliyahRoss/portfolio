@@ -4,6 +4,7 @@
 import type { ReactNode } from "react"
 import { Card } from "@/components/core/Card/Card"
 import { Bus } from "@/components/custom/circuit/Bus/Bus"
+import { WiredColumns } from "@/components/custom/layout/WiredColumns/WiredColumns"
 import styles from "./ProjectDetails.module.css"
 
 // *********************************************************************************************************************
@@ -32,18 +33,9 @@ export function ProjectDetails({ children, drawing, photos, specs }: ProjectDeta
 			<div className={styles.down}>
 				<Bus count={6} direction="down" length={112} />
 			</div>
-			<div className={styles.columns}>
+			<WiredColumns side={<Card>{specs}</Card>}>
 				<Card>{children}</Card>
-				<div className={styles.across}>
-					<Bus count={4} direction="across" length={90} />
-				</div>
-				<div className={styles.stacked}>
-					<Bus count={6} direction="down" length={112} />
-				</div>
-				<div>
-					<Card>{specs}</Card>
-				</div>
-			</div>
+			</WiredColumns>
 			{photos && (
 				<>
 					<div className={styles.down}>
