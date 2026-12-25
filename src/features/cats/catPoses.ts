@@ -1,0 +1,80 @@
+// *********************************************************************************************************************
+// Imports *************************************************************************************************************
+// *********************************************************************************************************************
+import type { Cat, World } from "./catTypes"
+
+// *********************************************************************************************************************
+// Types ***************************************************************************************************************
+// *********************************************************************************************************************
+/** A picture on the sprite sheet, which has 8 columns and 6 rows. */
+export type Pose = { column: number, isFlipped: boolean, row: number }
+
+// *********************************************************************************************************************
+// Exports *************************************************************************************************************
+// *********************************************************************************************************************
+/**
+ * Picks the picture that shows what a cat is doing right now.
+ *
+ * @param cat - The cat
+ * @param world - The page
+ * @returns The picture, and whether to mirror it. The cats are drawn facing right.
+ */
+export function choosePose(cat: Cat, world: World): Pose {
+	const [row, column] = findPicture(cat, world)
+	const isFacingVisitor = row === 0 || row === 3
+	return { column, isFlipped: cat.direction < 0 && !isFacingVisitor, row }
+}
+
+// *********************************************************************************************************************
+// Internal functions **************************************************************************************************
+// *********************************************************************************************************************
+/**
+ * Finds the picture on the sprite sheet.
+ *
+ * @param cat - The cat
+ * @param world - The page
+ * @returns The row and the column
+ */
+function findPicture(cat: Cat, world: World): readonly [row: number, column: number] {
+	// With reduced motion, every act shows its first picture and stays there.
+	const time = world.isStill ? 0 : world.now - cat.actStart
+	const washSide = time % 3 < 1.4 ? 0 : 4
+	const loafBlink = time % 3 > 2 ? 1 : 0
+	const isStretched = time >= 0.3 && time <= 1.5
+	const jumpColumn = cat.jump && time / cat.jump.duration < 0.5 ? 2 : 6
+	const stretchColumn = isStretched ? 5 : 4
+	switch (cat.act) {
+		case "belly": return [4, 2 + Math.floor(time * 5) % 4]
+		case "jump": return [2, jumpColumn]
+		case "loaf": return [4, loafBlink]
+		case "nap": return [4, 6 + Math.floor(time * 0.9) % 2]
+		case "run": return [2, Math.floor(time * 17) % 8]
+		case "sit": return [0, findGaze(cat, world)]
+		case "stretch": return [5, stretchColumn]
+		case "walk": return [1, Math.floor(time * 11) % 8]
+		case "wash": return [3, washSide + Math.floor(time * 6) % 4]
+		case "wiggle": return [5, 6 + Math.floor(time * 9) % 2]
+	}
+}
+
+/**
+ * Finds where a sitting cat looks. It watches the cursor and blinks now and then.
+ *
+ * @param cat - The cat
+ * @param world - The page
+ * @returns The column: 0 to 4 look from left to right, 5 blinks, 6 looks up and 7 looks down
+ */
+function findGaze(cat: Cat, { isStill, mouse, now, size }: World) {
+	if (isStill) return 2
+	if ((now + cat.order * 1.7) % (4 + cat.order * 0.6) < 0.14) return 5
+	if (!mouse) return 2
+	const across = mouse.x - cat.x
+	const down = mouse.y - (cat.y - size * 0.25)
+	if (Math.abs(across) < 90 && down < -150) return 6
+	if (across < -260) return 0
+	if (across < -60) return 1
+	if (across > 260) return 4
+	if (across > 60) return 3
+	const middle = down > 60 ? 7 : 2
+	return middle
+}

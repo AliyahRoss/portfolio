@@ -1,0 +1,53 @@
+// *********************************************************************************************************************
+// Imports *************************************************************************************************************
+// *********************************************************************************************************************
+import { createCat } from "./catMoves"
+import type { Cat, Perch, World } from "./catTypes"
+
+// *********************************************************************************************************************
+// Types ***************************************************************************************************************
+// *********************************************************************************************************************
+type TestWorld = World & { cats: [Cat, Cat, Cat] }
+
+// *********************************************************************************************************************
+// Exports *************************************************************************************************************
+// *********************************************************************************************************************
+/** A wide perch in the middle of the screen, for tests. */
+export const shelf: Perch = { key: {}, left: 100, top: 500, width: 1000 }
+
+/**
+ * Creates a page for tests: one shelf, with all three cats sitting on it and nothing in the way.
+ *
+ * @param changes - Anything that should be different
+ * @returns The page
+ */
+export function createWorld(changes: Partial<TestWorld>): TestWorld {
+	return {
+		cats: [seatCat(0), seatCat(1), seatCat(2)],
+		isNapping: false,
+		isStill: false,
+		isTyping: false,
+		mouse: null,
+		now: 10,
+		perches: [shelf],
+		size: 200,
+		view: { bottom: 900, top: 0 },
+		walls: [],
+		...changes
+	}
+}
+
+// *********************************************************************************************************************
+// Internal functions **************************************************************************************************
+// *********************************************************************************************************************
+/**
+ * Creates a cat that is already sitting on the shelf.
+ *
+ * @param order - Which cat it is: 0, 1 or 2
+ * @returns The cat
+ */
+function seatCat(order: number): Cat {
+	const spot = 200 + order * 300
+	const place = { perch: shelf.key, spot, x: shelf.left + spot, y: shelf.top }
+	return { ...createCat(order, false), ...place, actEnd: 100, isHidden: false }
+}
