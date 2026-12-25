@@ -1,0 +1,81 @@
+# Aliyah Ross
+
+My portfolio. I'm a computer engineer focused on FPGA design, embedded systems and hardware testing.
+
+**Status:** being built. The tree below shows where everything goes, including parts that don't exist yet.
+
+## Built with
+
+- [Next.js](https://nextjs.org), React and TypeScript
+- CSS Modules and CSS variables
+- [three.js](https://threejs.org) for the 3D board
+
+## Run it
+
+You need Node.js 22.13 or newer.
+
+```bash
+npm install
+npm run dev
+```
+
+Then open http://localhost:3000.
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Runs the site while you work on it |
+| `npm run check` | Runs every check below, one after another |
+| `npm run lint` | Checks the coding rules |
+| `npm run types` | Checks the types |
+| `npm run test` | Runs the tests |
+| `npm run build` | Builds the finished site |
+
+The same checks run on GitHub after every push.
+
+## Structure
+
+```
+portfolio/
+├── .github/workflows/        checks that run on every push
+├── eslint/                   the coding rules, one file per topic
+├── public/                   photos, cat sprites, résumé PDF
+├── scripts/                  photo clean-up
+├── src/
+│   ├── app/                  pages and API routes, kept thin
+│   │   ├── about/
+│   │   ├── api/              contact, github, today
+│   │   ├── contact/
+│   │   ├── projects/
+│   │   │   └── [slug]/       one page design, shared by every project
+│   │   └── resume/
+│   ├── components/
+│   │   ├── core/             building blocks that would work on any site
+│   │   │   ├── Button/
+│   │   │   ├── Card/
+│   │   │   ├── Field/
+│   │   │   ├── FilterBar/
+│   │   │   ├── Heading/
+│   │   │   ├── Photo/
+│   │   │   ├── TextLink/
+│   │   │   └── Toast/
+│   │   └── custom/           pieces made for this site, built from core
+│   │       ├── about/        Certificate, PostCard
+│   │       ├── circuit/      Bus, Chip, Plug, Trace, Via
+│   │       ├── diagrams/     I2cTiming, Pipeline, RadioSchedule, TaskTimeline
+│   │       ├── home/         AboutSummary, ProjectBlock, SmallProject
+│   │       ├── layout/       Sheet, SiteHeader, ThemeToggle, TitleBlock
+│   │       ├── projects/     PhotoGrid, ProjectRow, SpecList
+│   │       └── resume/       ResumeSection
+│   ├── content/
+│   │   ├── posts/            one file per post
+│   │   └── projects/         one file per project
+│   ├── features/             larger interactive parts, each on its own
+│   │   ├── board/            the 3D circuit board
+│   │   ├── cats/             my cats: Kaneki, Lady and Muffin
+│   │   ├── contact/          the contact form
+│   │   └── easterEggs/
+│   ├── server/               email, GitHub and Wikipedia
+│   ├── shared/               site details and small helpers
+│   └── styles/               colors, type and spacing
+└── tests/                    tests for the project as a whole
+```
