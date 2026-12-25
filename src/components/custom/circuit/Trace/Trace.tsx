@@ -1,35 +1,26 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
-import { tracePath, type Point } from "./tracePath"
 import styles from "./Trace.module.css"
 
 // *********************************************************************************************************************
 // Types ***************************************************************************************************************
 // *********************************************************************************************************************
+export type Point = readonly [x: number, y: number]
+
 type TraceProps = {
-	isActive?: boolean
 	points: readonly Point[]
-	radius?: number
 }
 
 // *********************************************************************************************************************
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
 /**
- * A copper line on the board. Use it inside Wiring.
+ * A thin copper line, like the ones on a circuit board. Use it inside Wiring.
  *
- * @param props - The corners of the line, how round they are, and whether to highlight it
+ * @param props - The corners of the line, including both ends
  * @returns The trace
  */
-export function Trace({ isActive = false, points, radius = 16 }: TraceProps) {
-	const path = tracePath(points, radius)
-	const line = isActive ? `${styles.line} ${styles.active}` : styles.line
-
-	return (
-		<g className={styles.trace}>
-			<path className={styles.edge} d={path} />
-			<path className={line} d={path} />
-		</g>
-	)
+export function Trace({ points }: TraceProps) {
+	return <polyline className={styles.trace} points={points.join(" ")} />
 }

@@ -3,6 +3,7 @@
 // *********************************************************************************************************************
 import Link from "next/link"
 import type { ComponentProps } from "react"
+import { joinNames } from "@/shared/classNames"
 import styles from "./TextLink.module.css"
 
 // *********************************************************************************************************************
@@ -22,6 +23,6 @@ type TextLinkProps = Omit<ComponentProps<typeof Link>, "className" | "style"> & 
  * @returns The link
  */
 export function TextLink({ isStandalone = false, ...rest }: TextLinkProps) {
-	const className = isStandalone ? `${styles.link} ${styles.standalone}` : styles.link
+	const className = joinNames(styles.link, isStandalone && styles.standalone)
 	return <Link className={className} {...rest} />
 }

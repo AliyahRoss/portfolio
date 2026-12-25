@@ -1,0 +1,35 @@
+/* The traces are as tall as the space below */
+.hero {
+	align-items: center;
+	display: grid;
+	gap: 40px var(--space-7);
+	grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+	padding-bottom: 150px;
+}
+
+.text {
+	display: grid;
+	gap: 28px;
+	justify-items: start;
+}
+
+/* One word on each line */
+.name {
+	width: min-content;
+}
+
+.photo {
+	position: relative;
+}
+
+.traces {
+	left: 34%;
+	position: absolute;
+	top: 100%;
+}
+
+@media (max-width: 800px) {
+	.hero {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}

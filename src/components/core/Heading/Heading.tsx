@@ -2,6 +2,7 @@
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
 import type { ReactNode } from "react"
+import { joinNames } from "@/shared/classNames"
 import styles from "./Heading.module.css"
 
 // *********************************************************************************************************************
@@ -10,7 +11,7 @@ import styles from "./Heading.module.css"
 type HeadingProps = {
 	children: ReactNode
 	level: 1 | 2 | 3 | 4
-	size: "card" | "display" | "section" | "title"
+	size: "card" | "display" | "feature" | "section" | "title"
 }
 
 // *********************************************************************************************************************
@@ -24,5 +25,5 @@ type HeadingProps = {
  */
 export function Heading({ children, level, size }: HeadingProps) {
 	const Tag = `h${level}` as const
-	return <Tag className={[styles.heading, styles[size]].join(" ")}>{children}</Tag>
+	return <Tag className={joinNames(styles.heading, styles[size])}>{children}</Tag>
 }

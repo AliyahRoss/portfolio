@@ -1,11 +1,11 @@
 .link {
 	color: inherit;
-	text-decoration-thickness: 2px;
-	text-underline-offset: 4px;
+	text-decoration: none;
 }
 
-/* Card is the nearest positioned parent, so this covers all of it */
+/* Covers the nearest positioned parent, which is the card */
 .link::after {
+	border-radius: var(--radius-large);
 	content: "";
 	inset: 0;
 	position: absolute;
@@ -17,5 +17,5 @@
 
 .link:focus-visible::after {
 	outline: 3px solid var(--accent);
-	outline-offset: 5px;
+	outline-offset: -8px;
 }

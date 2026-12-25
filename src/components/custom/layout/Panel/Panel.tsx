@@ -2,35 +2,30 @@
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
 import type { ReactNode } from "react"
-import { Bus } from "@/components/custom/circuit/Bus/Bus"
-import styles from "./WiredPost.module.css"
+import { joinNames } from "@/shared/classNames"
+import styles from "./Panel.module.css"
 
 // *********************************************************************************************************************
 // Types ***************************************************************************************************************
 // *********************************************************************************************************************
-type WiredPostProps = {
+export type PanelColor = "cerulean" | "espresso" | "navy" | "night" | "wine"
+
+type PanelProps = {
+	as?: "article" | "div" | "section"
 	children: ReactNode
-	isWide?: boolean
+	color: PanelColor
 }
 
 // *********************************************************************************************************************
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
 /**
- * A place in PostGrid, with traces that join the post to the card above it.
+ * A solid block of color. Everything inside switches to light colors by itself. Its top edge is marked as a perch, a
+ * place to sit.
  *
- * @param props - The post, and whether it takes the full width
- * @returns The post with its traces
+ * @param props - The content, the color, and which HTML element to use
+ * @returns The panel
  */
-export function WiredPost({ children, isWide = false }: WiredPostProps) {
-	const className = isWide ? `${styles.place} ${styles.wide}` : styles.place
-
-	return (
-		<div className={className}>
-			<div className={styles.wires}>
-				<Bus count={6} direction="down" length={112} />
-			</div>
-			{children}
-		</div>
-	)
+export function Panel({ as: Tag = "div", children, color }: PanelProps) {
+	return <Tag className={joinNames(styles.panel, styles[color])} data-panel data-perch>{children}</Tag>
 }

@@ -18,7 +18,7 @@ type FilterBarProps<Option extends string> = {
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
 /**
- * A row of buttons where one is always selected.
+ * A row of choices where one is always selected.
  *
  * @param props - The options, the selected one, and what to do when it changes
  * @returns The filter bar
@@ -32,7 +32,7 @@ export function FilterBar<Option extends string>({ label, onChange, options, sel
 					key={option}
 					onClick={() => onChange(option)}
 					size="small"
-					variant="secondary"
+					variant="tab"
 				>
 					{option}
 				</Button>

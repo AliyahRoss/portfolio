@@ -1,45 +1,31 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
-import { Card } from "@/components/core/Card/Card"
-import { CardLink } from "@/components/core/CardLink/CardLink"
-import { Heading } from "@/components/core/Heading/Heading"
-import { Diagram, type DiagramKind } from "@/components/custom/diagrams/Diagram/Diagram"
-import styles from "./ProjectBlock.module.css"
+import type { ReactNode } from "react"
+import styles from "./Columns.module.css"
 
 // *********************************************************************************************************************
 // Types ***************************************************************************************************************
 // *********************************************************************************************************************
-export type ProjectBlockProps = {
-	diagram?: DiagramKind
-	name: string
-	slug: string
-	summary: string
-	tools: readonly string[]
+type ColumnsProps = {
+	children: ReactNode
+	side: ReactNode
 }
 
 // *********************************************************************************************************************
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
 /**
- * A main project on the home page. The whole block opens the project's page.
+ * A wide column and a narrow one beside it. They stack on small screens.
  *
- * @param props - The project's name, address, summary, tools and drawing
- * @returns The block
+ * @param props - What goes in the wide column and in the narrow one
+ * @returns The columns
  */
-export function ProjectBlock({ diagram, name, slug, summary, tools }: ProjectBlockProps) {
+export function Columns({ children, side }: ColumnsProps) {
 	return (
-		<div className={styles.block}>
-			<Card as="article" padding="small">
-				<div className={styles.content}>
-					{diagram && <div className={styles.drawing}><Diagram kind={diagram} /></div>}
-					<Heading level={2} size="card">
-						<CardLink href={`/projects/${slug}`}>{name}</CardLink>
-					</Heading>
-					<p className={styles.tools}>{tools.join(", ")}</p>
-					<p>{summary}</p>
-				</div>
-			</Card>
+		<div className={styles.columns}>
+			<div>{children}</div>
+			<div>{side}</div>
 		</div>
 	)
 }

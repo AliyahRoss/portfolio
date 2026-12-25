@@ -1,8 +1,8 @@
 .heading {
 	color: var(--heading);
 	font-weight: var(--weight-bold);
-	letter-spacing: -0.025em;
-	line-height: 1.15;
+	letter-spacing: -0.03em;
+	line-height: 1.1;
 	text-wrap: balance;
 }
 
@@ -12,16 +12,21 @@
 
 .display {
 	font-size: var(--size-display);
-	letter-spacing: -0.05em;
-	line-height: 0.95;
+	letter-spacing: -0.055em;
+	line-height: 0.88;
+}
+
+.feature {
+	font-size: var(--size-feature);
 }
 
 .section {
 	font-size: var(--size-section);
+	line-height: 1.05;
 }
 
 .title {
 	font-size: var(--size-title);
-	letter-spacing: -0.045em;
-	line-height: 0.98;
+	letter-spacing: -0.05em;
+	line-height: 0.95;
 }

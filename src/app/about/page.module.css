@@ -1,9 +1,19 @@
-.posts {
-	column-gap: 28px;
-	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr));
+/* Room for the cats under the title */
+.latest {
+	padding-top: 40px;
 }
 
-.wires {
-	padding-left: 9%;
+.posts {
+	display: grid;
+	gap: var(--space-8) 56px;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+}
+
+.side {
+	display: grid;
+	gap: var(--space-6);
+}
+
+.wide {
+	grid-column: 1 / -1;
 }

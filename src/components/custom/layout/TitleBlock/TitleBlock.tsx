@@ -19,24 +19,22 @@ type TitleBlockProps = {
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
 /**
- * The bottom of every page: contact links in a box, like the title block in the corner of an engineering drawing.
+ * The bottom of every page: contact links and a few notes, like the title block of an engineering drawing.
  *
  * @param props - The contact details, the name of this page and the heading
  * @returns The footer
  */
 export function TitleBlock({ details, sheet, title = "Get in touch" }: TitleBlockProps) {
 	return (
-		<footer className={styles.footer}>
-			<div className={styles.block} data-perch>
-				<div className={styles.contact}>
-					<Heading level={2} size="section">{title}</Heading>
+		<footer className={styles.footer} data-perch>
+			<div className={styles.content}>
+				<div>
+					<Heading level={2} size="feature">{title}</Heading>
 					<ContactLinks details={details} />
 				</div>
-				<div className={styles.cells}>
-					<p className={styles.cell}>Drawing: {sheet}</p>
-					<p className={styles.cell}>{details.location}</p>
-					<p className={styles.cell}>Cats not drawn to scale</p>
-					<div className={styles.cell}><NapButton /></div>
+				<div className={styles.notes}>
+					<NapButton />
+					<p>Drawing: {sheet}. {details.location}. Cats not drawn to scale.</p>
 				</div>
 			</div>
 		</footer>

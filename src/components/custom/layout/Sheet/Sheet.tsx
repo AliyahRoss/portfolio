@@ -15,15 +15,11 @@ type SheetProps = {
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
 /**
- * The drawing sheet around every page: grid paper with a border, like an engineering drawing.
+ * The sheet every page is drawn on. It keeps the title block at the bottom, even on a short page.
  *
  * @param props - The header, page and title block
  * @returns The sheet
  */
 export function Sheet({ children }: SheetProps) {
-	return (
-		<div className={styles.paper}>
-			<div className={styles.border}>{children}</div>
-		</div>
-	)
+	return <div className={styles.sheet}>{children}</div>
 }

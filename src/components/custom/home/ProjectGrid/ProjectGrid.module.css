@@ -1,0 +1,21 @@
+.top {
+	align-items: end;
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2) var(--space-6);
+	justify-content: space-between;
+	padding-bottom: 34px;
+}
+
+.cards {
+	display: grid;
+	gap: 28px;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	padding-bottom: 60px;
+}
+
+@media (max-width: 800px) {
+	.cards {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}

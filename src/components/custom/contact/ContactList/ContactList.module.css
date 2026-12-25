@@ -5,7 +5,7 @@
 }
 
 .item {
-	border-top: var(--line-thin) solid var(--divider);
+	border-top: 1px solid var(--divider);
 	overflow-wrap: anywhere;
 	padding: 10px 0 6px;
 }

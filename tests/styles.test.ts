@@ -26,7 +26,11 @@ const textPairs = [
 	["action-text", "signal"]
 ] as const
 
-const tokens = readTokens()
+const css = readFileSync("src/styles/tokens.css", "utf8")
+const panelStart = css.lastIndexOf("[data-panel] {")
+const panelColors = ["cerulean", "espresso", "navy", "night", "wine"]
+const tokens = readTokens(css.slice(0, panelStart))
+const panelTokens = readTokens(css.slice(panelStart))
 
 // *********************************************************************************************************************
 // Tests ***************************************************************************************************************
@@ -35,6 +39,16 @@ describe("colors", () => {
 	test.each(textPairs)("%s is easy to read on %s in both modes", (text, background) => {
 		for (const mode of ["light", "dark"] as const)
 			expect(contrast(resolve(text, mode), resolve(background, mode)), mode).toBeGreaterThanOrEqual(4.5)
+	})
+
+	// Drawings need less contrast than text
+	test.each(panelColors)("everything is easy to see on the %s panel", (color) => {
+		for (const mode of ["light", "dark"] as const) {
+			const panel = resolve(`panel-${color}`, mode)
+			expect(contrast(resolvePanel("accent"), panel), mode).toBeGreaterThanOrEqual(3)
+			expect(contrast(resolvePanel("text"), panel), mode).toBeGreaterThanOrEqual(4.5)
+			expect(contrast(resolvePanel("text-muted"), panel), mode).toBeGreaterThanOrEqual(4.5)
+		}
 	})
 })
 
@@ -83,13 +97,13 @@ function luminance(hex: string) {
 }
 
 /**
- * Reads every variable in tokens.css.
+ * Reads every variable in a piece of CSS.
  *
+ * @param text - The CSS
  * @returns The value of each variable, by name
  */
-function readTokens() {
-	const css = readFileSync("src/styles/tokens.css", "utf8")
-	return new Map([...css.matchAll(/--([\w-]+): ([^;]+);/g)].map((match) => [match[1], match[2]] as [string, string]))
+function readTokens(text: string) {
+	return new Map([...text.matchAll(/--([\w-]+): ([^;]+);/g)].map((match) => [match[1], match[2]] as [string, string]))
 }
 
 /**
@@ -108,4 +122,16 @@ function resolve(name: string, mode: "dark" | "light"): string {
 	const variable = picked.match(/^var\(--(.+)\)$/)
 	if (variable) return resolve(String(variable[1]), mode)
 	return picked
+}
+
+/**
+ * Finds the color that something gets inside a panel.
+ *
+ * @param name - The variable name, without the dashes
+ * @returns The hex color
+ */
+function resolvePanel(name: string) {
+	const value = String(panelTokens.get(name))
+	if (value === "var(--white)") return resolve("white", "dark")
+	return value
 }

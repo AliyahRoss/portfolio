@@ -1,0 +1,28 @@
+.panel {
+	border-radius: var(--radius-large);
+	color: var(--text);
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	min-width: 0;
+	position: relative;
+}
+
+.cerulean {
+	background: var(--panel-cerulean);
+}
+
+.espresso {
+	background: var(--panel-espresso);
+}
+
+.navy {
+	background: var(--panel-navy);
+}
+
+.night {
+	background: var(--panel-night);
+}
+
+.wine {
+	background: var(--panel-wine);
+}

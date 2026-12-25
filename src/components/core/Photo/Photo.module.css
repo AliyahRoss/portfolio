@@ -1,6 +1,6 @@
 .frame,
 .placeholder {
-	border-radius: var(--radius-small);
+	border-radius: var(--radius-large);
 	overflow: hidden;
 	position: relative;
 	width: 100%;

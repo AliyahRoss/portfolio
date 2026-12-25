@@ -2,15 +2,16 @@
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
 import { ButtonLink } from "@/components/core/Button/ButtonLink"
-import { Heading } from "@/components/core/Heading/Heading"
 import { Photo } from "@/components/core/Photo/Photo"
 import { AboutSummary } from "@/components/custom/home/AboutSummary/AboutSummary"
-import { CircuitBoard } from "@/components/custom/home/CircuitBoard/CircuitBoard"
-import { SmallProjects } from "@/components/custom/home/SmallProjects/SmallProjects"
+import { Hero } from "@/components/custom/home/Hero/Hero"
+import { ProjectGrid } from "@/components/custom/home/ProjectGrid/ProjectGrid"
+import { ProjectIndex } from "@/components/custom/home/ProjectIndex/ProjectIndex"
 import { TitleBlock } from "@/components/custom/layout/TitleBlock/TitleBlock"
+import { ProjectCard } from "@/components/custom/projects/ProjectCard/ProjectCard"
 import { photos } from "@/content/photos"
 import { catText } from "@/content/placeholder"
-import { projects } from "@/content/projects/projects"
+import { projects, projectsWithPages } from "@/content/projects/projects"
 import { Board } from "@/features/board/Board"
 import { site } from "@/shared/site"
 import styles from "./page.module.css"
@@ -18,36 +19,47 @@ import styles from "./page.module.css"
 // *********************************************************************************************************************
 // Constants ***********************************************************************************************************
 // *********************************************************************************************************************
-const mainProjects = projects.slice(0, 4)
-const smallProjects = projects.slice(4, 8)
+const smallProjects = projects.filter(({ details }) => !details)
 
 // *********************************************************************************************************************
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
 /**
- * The home page: my name, and a circuit board that leads to my projects.
+ * The home page: my name and photo, the board I wired, my projects and a few words about me.
  *
  * @returns The page
  */
 export default function HomePage() {
+	const portrait = (
+		<Photo {...photos.portrait} isFirstOnPage position="50% 12%" ratio="1" sizes="(max-width: 800px) 100vw, 500px" />
+	)
+
 	return (
 		<>
 			<main className={styles.page} id="content">
-				<Heading level={1} size="display">{site.name}</Heading>
-				<div className={styles.projects}>
-					<CircuitBoard
-						model={<Board />}
-						photo={<Photo {...photos.portrait} isFirstOnPage position="50% 12%" ratio="1" sizes="340px" />}
-						projects={mainProjects}
-					>
-						<div className={styles.introduction}>
-							<p className={styles.lead}>{site.description}</p>
+				<div>
+					<Hero name={site.name} photo={portrait}>
+						<p className={styles.lead}>{site.description}</p>
+						<div className={styles.actions}>
 							<ButtonLink href="/resume">Read my résumé</ButtonLink>
+							<ButtonLink href="/projects" variant="secondary">See my projects</ButtonLink>
 						</div>
-					</CircuitBoard>
-					<SmallProjects projects={smallProjects} />
+					</Hero>
+					<Board>{catText(3)}</Board>
 				</div>
-				<AboutSummary photo={<Photo {...photos.graduationDiploma} ratio="4 / 3" sizes="380px" />}>
+				<ProjectGrid more={<ProjectIndex projects={smallProjects} />}>
+					{projectsWithPages.map(({ color, diagram, name, slug, tools }) => (
+						<ProjectCard
+							color={color}
+							diagram={diagram}
+							href={`/projects/${slug}`}
+							key={slug}
+							name={name}
+							tools={tools}
+						/>
+					))}
+				</ProjectGrid>
+				<AboutSummary photo={<Photo {...photos.graduationDiploma} ratio="4 / 3" sizes="(max-width: 900px) 100vw, 560px" />}>
 					<p>{catText(5)}</p>
 				</AboutSummary>
 			</main>

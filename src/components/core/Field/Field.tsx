@@ -2,6 +2,7 @@
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
 import { useId } from "react"
+import { joinNames } from "@/shared/classNames"
 import styles from "./Field.module.css"
 
 // *********************************************************************************************************************
@@ -33,7 +34,7 @@ export function Field({ error, hint, isMultiline, isRequired, label, type = "tex
 	const id = useId()
 	const errorID = `${id}-error`
 	const hintID = `${id}-hint`
-	const describedBy = [hint && hintID, error && errorID].filter(Boolean).join(" ")
+	const describedBy = joinNames(hint && hintID, error && errorID)
 	const shared = {
 		"aria-describedby": describedBy || undefined,
 		"aria-invalid": Boolean(error),

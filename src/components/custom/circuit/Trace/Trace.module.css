@@ -1,20 +1,5 @@
 .trace {
 	fill: none;
-	stroke: var(--trace);
-	stroke-linecap: round;
-}
-
-.edge {
-	opacity: 0.13;
-	stroke-width: 8px;
-}
-
-.line {
-	stroke-width: var(--trace-width);
-	transition: stroke var(--time-quick), stroke-width var(--time-quick);
-}
-
-.active {
-	stroke: var(--trace-active);
-	stroke-width: 4px;
+	stroke: var(--accent);
+	stroke-width: var(--line);
 }

@@ -29,8 +29,8 @@ export default function NotFoundPage() {
 		<>
 			<main className={styles.page} id="content">
 				<Wiring height={60} width={280}>
-					<Trace points={[[8, 48], [70, 48], [70, 12], [112, 12]]} />
-					<Trace points={[[168, 12], [210, 12], [210, 48], [272, 48]]} />
+					<Trace points={[[8, 48], [54, 48], [90, 12], [112, 12]]} />
+					<Trace points={[[168, 12], [190, 12], [226, 48], [272, 48]]} />
 					<Via x={8} y={48} />
 					<Via x={112} y={12} />
 					<Via x={168} y={12} />

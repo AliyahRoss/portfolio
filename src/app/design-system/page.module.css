@@ -8,23 +8,22 @@
 	width: 100%;
 }
 
-.across {
-	align-items: center;
-	display: grid;
-	grid-template-columns: minmax(0, 1fr) 90px minmax(0, 1fr);
-}
-
-.down {
-	display: grid;
-	justify-items: center;
-}
-
-.down > div {
-	width: 100%;
-}
-
 .lead {
 	font-size: var(--size-lead);
+}
+
+.panel {
+	font-weight: var(--weight-strong);
+	padding: var(--space-6) var(--space-5);
+	text-transform: capitalize;
+}
+
+.panels {
+	display: grid;
+	gap: var(--space-4);
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+	/* Room for the cats, so they don't cover the colors */
+	padding-top: 72px;
 }
 
 .small {

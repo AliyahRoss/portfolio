@@ -1,49 +1,61 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
-import { useId } from "react"
-import { MetalGradient } from "@/components/custom/circuit/MetalGradient/MetalGradient"
-import styles from "./Plug.module.css"
+import type { ReactNode } from "react"
+import { Heading } from "@/components/core/Heading/Heading"
+import { Trace, type Point } from "@/components/custom/circuit/Trace/Trace"
+import { Wiring } from "@/components/custom/circuit/Wiring/Wiring"
+import styles from "./Hero.module.css"
 
 // *********************************************************************************************************************
 // Constants ***********************************************************************************************************
 // *********************************************************************************************************************
-// Swaps x and y, which turns an upright plug on its side
-const onItsSide = "matrix(0 1 1 0 0 0)"
+const gap = 14
+const height = 150
+const turn = 52
+// Each trace turns a little lower than the one before it, so they stay evenly spaced
+const traces = Array.from({ length: 9 }, (_, index): readonly Point[] => {
+	const bend = 26 + index * gap
+	const start = turn + index * gap
+	return [[start, 0], [start, bend], [start - turn, bend + turn], [start - turn, height]]
+})
+const width = turn + 8 * gap
 
 // *********************************************************************************************************************
 // Types ***************************************************************************************************************
 // *********************************************************************************************************************
-type PlugProps = {
-	center: number
-	contacts: readonly number[]
-	isUpright?: boolean
+type HeroProps = {
+	children: ReactNode
+	name: string
+	photo: ReactNode
 }
 
 // *********************************************************************************************************************
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
 /**
- * A connector where traces meet a card, with one metal contact for each trace. Use it inside Wiring.
+ * The top of the home page: my name on the left and my photo on the right, with traces that lead down the page.
  *
- * @param props - Where each contact goes along the plug, where the middle of the plug sits, and which way it stands
- * @returns The plug
+ * @param props - My name, the photo, and what goes under the name
+ * @returns The hero
  */
-export function Plug({ center, contacts, isUpright = false }: PlugProps) {
-	const id = useId()
-	const metal = `url(#${id})`
-	const start = Math.min(...contacts) - 15
-	const length = Math.max(...contacts) + 15 - start
-	const turn = isUpright ? undefined : onItsSide
-
+export function Hero({ children, name, photo }: HeroProps) {
 	return (
-		<g transform={turn}>
-			<defs>
-				<MetalGradient id={id} kind="contact" />
-			</defs>
-			{contacts.map((y) => <rect fill={metal} height="8" key={y} rx="3" width="28" x={center - 14} y={y - 4} />)}
-			<rect className={styles.body} height={length} rx="5" width="16" x={center - 8} y={start} />
-			{contacts.map((y) => <rect fill={metal} height="10" key={y} rx="2.5" width="8" x={center - 4} y={y - 5} />)}
-		</g>
+		<div className={styles.hero}>
+			<div className={styles.text}>
+				<div className={styles.name}>
+					<Heading level={1} size="display">{name}</Heading>
+				</div>
+				{children}
+			</div>
+			<div className={styles.photo} data-perch>
+				{photo}
+				<div className={styles.traces}>
+					<Wiring height={height} width={width}>
+						{traces.map((points) => <Trace key={String(points[0])} points={points} />)}
+					</Wiring>
+				</div>
+			</div>
+		</div>
 	)
 }

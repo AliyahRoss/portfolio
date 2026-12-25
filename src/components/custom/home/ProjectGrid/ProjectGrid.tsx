@@ -1,34 +1,38 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
-import styles from "./Rail.module.css"
+import type { ReactNode } from "react"
+import { Heading } from "@/components/core/Heading/Heading"
+import { TextLink } from "@/components/core/TextLink/TextLink"
+import styles from "./ProjectGrid.module.css"
 
 // *********************************************************************************************************************
 // Types ***************************************************************************************************************
 // *********************************************************************************************************************
-type RailProps = {
-	lanes: readonly number[]
-	width: number
+type ProjectGridProps = {
+	children: ReactNode
+	/** What goes under the cards. */
+	more: ReactNode
 }
 
 // *********************************************************************************************************************
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
 /**
- * Straight traces that run down as far as their container does, for lists that change length.
+ * The projects on the home page: large cards, then a short list of the rest.
  *
- * @param props - How far across each trace is, and the width of the drawing
- * @returns The rail
+ * @param props - The cards and the list
+ * @returns The section
  */
-export function Rail({ lanes, width }: RailProps) {
+export function ProjectGrid({ children, more }: ProjectGridProps) {
 	return (
-		<svg aria-hidden="true" className={styles.rail} width={width}>
-			{lanes.map((x) => (
-				<g key={x}>
-					<line className={styles.edge} x1={x} x2={x} y1="0" y2="100%" />
-					<line className={styles.line} x1={x} x2={x} y1="0" y2="100%" />
-				</g>
-			))}
-		</svg>
+		<section>
+			<div className={styles.top}>
+				<Heading level={2} size="section">Projects</Heading>
+				<TextLink href="/projects" isStandalone>See all projects</TextLink>
+			</div>
+			<div className={styles.cards}>{children}</div>
+			{more}
+		</section>
 	)
 }

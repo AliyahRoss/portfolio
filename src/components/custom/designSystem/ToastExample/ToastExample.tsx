@@ -18,7 +18,7 @@ import { Toast } from "@/components/core/Toast/Toast"
 export function ToastExample() {
 	const [message, setMessage] = useState("")
 	const _hide = useCallback(() => setMessage(""), [])
-	const _show = () => setMessage("Test point 1: signal looks clean.")
+	const _show = () => setMessage("This message leaves by itself.")
 
 	return (
 		<>

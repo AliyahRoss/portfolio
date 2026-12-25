@@ -17,7 +17,7 @@ type WiringProps = {
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
 /**
- * The drawing area for traces, plugs and vias. It's decoration, so screen readers skip it.
+ * The drawing area for traces and vias. It's decoration, so screen readers skip it.
  *
  * @param props - The parts to draw and the size of the area, in pixels
  * @returns The drawing

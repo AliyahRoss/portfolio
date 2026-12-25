@@ -4,7 +4,7 @@
 }
 
 .title {
-	border-bottom: var(--line-thick) solid var(--edge);
+	border-bottom: var(--line) solid var(--accent);
 	break-after: avoid;
 	padding-bottom: 6px;
 }

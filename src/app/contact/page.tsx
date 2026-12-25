@@ -4,10 +4,10 @@
 import type { Metadata } from "next"
 import { Card } from "@/components/core/Card/Card"
 import { ContactList } from "@/components/custom/contact/ContactList/ContactList"
+import { Columns } from "@/components/custom/layout/Columns/Columns"
 import { Page } from "@/components/custom/layout/Page/Page"
 import { PageHeader } from "@/components/custom/layout/PageHeader/PageHeader"
 import { TitleBlock } from "@/components/custom/layout/TitleBlock/TitleBlock"
-import { WiredColumns } from "@/components/custom/layout/WiredColumns/WiredColumns"
 import { catText } from "@/content/placeholder"
 import { ContactForm } from "@/features/contact/ContactForm"
 import { site } from "@/shared/site"
@@ -33,23 +33,17 @@ export const metadata: Metadata = { title: "Contact" }
  * @returns The page
  */
 export default function ContactPage() {
-	const side = (
-		<Card>
-			<ContactList links={links} title="Or reach me here" />
-		</Card>
-	)
-
 	return (
 		<>
 			<Page>
 				<PageHeader title="Get in touch">
 					<p>{catText(2)}</p>
 				</PageHeader>
-				<WiredColumns side={side}>
+				<Columns side={<ContactList links={links} title="Or reach me here" />}>
 					<Card>
 						<ContactForm email={site.email} />
 					</Card>
-				</WiredColumns>
+				</Columns>
 			</Page>
 			<TitleBlock details={site} sheet="Contact" title={site.name} />
 		</>

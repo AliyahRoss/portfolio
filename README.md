@@ -74,21 +74,21 @@ portfolio/
 │   │   │   ├── TextLink/
 │   │   │   └── Toast/
 │   │   └── custom/           pieces made for this site, built from core
-│   │       ├── about/        Certificate, PostCard, WiredPost
-│   │       ├── circuit/      Bus, Chip, MetalGradient, Plug, Rail, Trace, Via, Wiring
+│   │       ├── about/        Certificate, Post
+│   │       ├── circuit/      Trace, Via, Wiring
 │   │       ├── contact/      ContactList
 │   │       ├── designSystem/ ColorSwatch, FilterExample, Specimen, ToastExample
-│   │       ├── diagrams/     Diagram, Drawing, I2cTiming, Pipeline, PipelineExplorer, RadioSchedule, TaskTimeline
-│   │       ├── home/         AboutSummary, CircuitBoard, ProjectBlock, SmallProject, SmallProjects
-│   │       ├── layout/       ContactLinks, NapButton, NavLink, Page, PageHeader, Sheet, SiteHeader, ThemeToggle, TitleBlock, WiredColumns
-│   │       ├── projects/     PhotoGrid, ProjectDetails, ProjectHeader, ProjectList, ProjectRow, ProjectSections, SpecList
+│   │       ├── diagrams/     Diagram, Drawing, I2cTiming, LinkedList, LogicGates, NoiseFilter, PetFeeder, Pipeline, PipelineExplorer, RadioSchedule, TaskTimeline
+│   │       ├── home/         AboutSummary, Hero, ProjectGrid, ProjectIndex
+│   │       ├── layout/       Columns, ContactLinks, NapButton, NavLink, Page, PageHeader, Panel, Sheet, SiteHeader, ThemeToggle, TitleBlock
+│   │       ├── projects/     PhotoGrid, ProjectCard, ProjectDetails, ProjectHeader, ProjectList, ProjectRow, ProjectSections, SpecList
 │   │       └── resume/       ResumeEntry, ResumeHeader, ResumeSection, SkillList
 │   ├── content/
 │   │   ├── posts/            one file per post
 │   │   └── projects/         one file per project
 │   ├── features/             larger interactive parts, each on its own
-│   │   ├── board/            the 3D circuit board
-│   │   ├── cats/             my cats: Kaneki, Lady and Muffin
+│   │   ├── board/            the 3D circuit board: turning, zooming, part notes
+│   │   ├── cats/             my cats, their bowls and their fights
 │   │   ├── contact/          the contact form
 │   │   └── easterEggs/
 │   ├── server/               email, GitHub and Wikipedia

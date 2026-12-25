@@ -2,6 +2,7 @@
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
 import type { ReactNode } from "react"
+import { joinNames } from "@/shared/classNames"
 import styles from "./Page.module.css"
 
 // *********************************************************************************************************************
@@ -22,6 +23,6 @@ type PageProps = {
  * @returns The main part
  */
 export function Page({ children, isNarrow = false }: PageProps) {
-	const className = isNarrow ? `${styles.page} ${styles.narrow}` : styles.page
+	const className = joinNames(styles.page, isNarrow && styles.narrow)
 	return <main className={className} id="content">{children}</main>
 }

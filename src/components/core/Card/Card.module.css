@@ -1,9 +1,13 @@
 .card {
 	background: var(--card);
-	border: var(--line-thick) solid var(--edge);
-	border-radius: var(--radius-small);
+	border-radius: var(--radius-large);
 	min-width: 0;
 	position: relative;
+}
+
+/* A card inside a card would be invisible */
+.card .card {
+	background: var(--page);
 }
 
 .large {
@@ -11,7 +15,7 @@
 }
 
 .medium {
-	padding: clamp(18px, 2.4vw, 32px);
+	padding: clamp(20px, 3vw, 40px);
 }
 
 .small {
@@ -20,7 +24,6 @@
 
 @media print {
 	.card {
-		border: 0;
 		padding: 0;
 	}
 }

@@ -21,7 +21,7 @@ export function ThemeToggle() {
 	useEffect(followSystemTheme, [])
 
 	return (
-		<Button onClick={toggleTheme} size="small" variant="secondary">
+		<Button onClick={toggleTheme} size="small" variant="tab">
 			<span className={styles.toDark}>Dark mode</span>
 			<span className={styles.toLight}>Light mode</span>
 		</Button>

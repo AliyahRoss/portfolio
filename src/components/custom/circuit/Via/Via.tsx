@@ -15,17 +15,11 @@ type ViaProps = {
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
 /**
- * The metal ring where a trace goes through the board. Use it inside Wiring.
+ * The small ring where a trace ends. Use it inside Wiring.
  *
  * @param props - The center of the ring
  * @returns The via
  */
 export function Via({ x, y }: ViaProps) {
-	return (
-		<g>
-			<circle className={styles.ring} cx={x} cy={y} r="6.5" />
-			<circle className={styles.shine} cx={x} cy={y} r="4.6" />
-			<circle className={styles.hole} cx={x} cy={y} r="2.6" />
-		</g>
-	)
+	return <circle className={styles.via} cx={x} cy={y} r="4.5" />
 }

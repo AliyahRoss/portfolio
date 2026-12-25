@@ -12,7 +12,7 @@
 	align-items: center;
 	animation: rise var(--time-quick);
 	background: var(--action);
-	border: var(--line-thick) solid var(--page);
+	border: 2px solid var(--page);
 	border-radius: var(--radius-medium);
 	color: var(--action-text);
 	display: flex;

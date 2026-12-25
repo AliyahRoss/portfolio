@@ -1,20 +1,12 @@
 .summary {
 	align-items: center;
-	display: flex;
-	flex-wrap: wrap;
+	display: grid;
 	gap: var(--space-6) 56px;
-	justify-content: center;
-}
-
-.photo {
-	flex: 1 1 260px;
-	max-width: 380px;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
 }
 
 .text {
 	display: grid;
-	flex: 1 1 300px;
-	gap: var(--space-4);
+	gap: 20px;
 	justify-items: start;
-	max-width: 560px;
 }

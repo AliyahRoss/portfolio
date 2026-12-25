@@ -6,8 +6,8 @@
 }
 
 .color {
-	border: var(--line-thin) solid var(--text-muted);
-	border-radius: var(--radius-small);
+	border: 1px solid var(--text-muted);
+	border-radius: var(--radius-medium);
 	height: 56px;
 }
 

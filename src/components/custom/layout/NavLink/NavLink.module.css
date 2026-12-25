@@ -1,6 +1,6 @@
 .link {
 	align-items: center;
-	border-block: 3px solid transparent;
+	border-block: var(--line) solid transparent;
 	color: inherit;
 	display: inline-flex;
 	font-weight: var(--weight-medium);
@@ -13,6 +13,7 @@
 }
 
 .link[aria-current] {
-	border-bottom-color: var(--trace);
+	border-bottom-color: var(--accent);
+	color: var(--heading);
 	font-weight: var(--weight-bold);
 }

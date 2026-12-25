@@ -1,36 +1,12 @@
-.paper {
-	background-image:
-		linear-gradient(var(--grid) 1px, transparent 1px),
-		linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-	background-size: var(--grid-size) var(--grid-size);
-	display: grid;
-	min-height: 100svh;
-	padding: var(--space-4);
-}
-
-.border {
-	border: var(--line-thick) solid var(--edge);
+.sheet {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
 	grid-template-rows: auto 1fr auto;
-	min-width: 0;
-}
-
-@media (max-width: 700px) {
-	.paper {
-		padding: var(--space-2);
-	}
+	min-height: 100svh;
 }
 
 @media print {
-	.paper {
-		background: none;
-		display: block;
-		padding: 0;
-	}
-
-	.border {
-		border: 0;
+	.sheet {
 		display: block;
 	}
 }

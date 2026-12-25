@@ -20,45 +20,23 @@
 	--mist: #d3c6ca;
 	--night-wine: #210c0a;
 
-	/* Roles: the first color is for light mode, the second for dark mode */
-	--accent: light-dark(var(--cerulean), var(--maya-blue));
-	--action: light-dark(var(--dark-wine), var(--maya-blue));
-	--action-text: light-dark(var(--white), var(--night-wine));
-	--card: light-dark(var(--white), var(--deep-wine));
-	--divider: light-dark(var(--mist), var(--cocoa));
-	--edge: light-dark(var(--cerulean), var(--burnt-rose));
-	--field-edge: light-dark(var(--burnt-rose), var(--blush));
-	--grid: light-dark(rgb(62 114 160 / 10%), rgb(126 189 235 / 5%));
-	--heart: #e0557c;
-	--heading: light-dark(var(--dark-wine), var(--white));
-	--page: light-dark(var(--platinum), var(--night-wine));
-	--signal: light-dark(var(--dark-wine), #e3aaa5);
-	--text: light-dark(var(--espresso), var(--platinum));
-	--text-muted: light-dark(var(--burnt-rose), var(--blush));
-	--tint: light-dark(#deebf6, var(--espresso));
-
-	/* Circuit parts */
-	--chip: light-dark(var(--espresso), var(--ink-wine));
-	--chip-high: light-dark(#74302b, #3a1713);
-	--chip-low: light-dark(#451512, #0d0403);
-	--chip-rim: light-dark(#9a5a54, var(--cocoa));
-	--metal: light-dark(#6f9fc7, var(--maya-blue));
-	--metal-dark: light-dark(#345f87, var(--cerulean));
-	--metal-light: light-dark(#eaf4fc, #e4f3fd);
-	--solder: light-dark(#b9cde0, #2f4f6b);
-	--trace: light-dark(var(--cerulean), #a45a55);
-	--trace-active: light-dark(var(--dark-wine), var(--maya-blue));
-	--trace-width: 2.5px;
+	/* Panels: solid colors that hold a drawing. White and light blue text stay readable on all of them. */
+	--panel-cerulean: #2f5f8b;
+	--panel-espresso: light-dark(#44150f, var(--espresso));
+	--panel-navy: #1d3f5f;
+	--panel-night: light-dark(var(--night-wine), var(--ink-wine));
+	--panel-wine: var(--dark-wine);
 
 	/* Type */
 	--font: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
 	--size-body: 1.0625rem;
-	--size-card: 1.4375rem;
-	--size-display: clamp(3.5rem, 10vw, 8.625rem);
-	--size-lead: 1.25rem;
-	--size-section: clamp(1.75rem, 3.4vw, 2.25rem);
+	--size-card: 1.5rem;
+	--size-display: clamp(4.25rem, 12.4vw, 10.25rem);
+	--size-feature: clamp(1.625rem, 2.8vw, 2.125rem);
+	--size-lead: 1.3125rem;
+	--size-section: clamp(2rem, 4.2vw, 3.25rem);
 	--size-small: 1rem;
-	--size-title: clamp(2.625rem, 6vw, 5.25rem);
+	--size-title: clamp(2.75rem, 7.4vw, 6.5rem);
 	--weight-bold: 700;
 	--weight-medium: 500;
 	--weight-regular: 400;
@@ -76,17 +54,43 @@
 	--space-9: 112px;
 
 	/* Shape */
-	--grid-size: 28px;
-	--line-thick: 2px;
-	--line-thin: 1px;
-	--radius-medium: 6px;
-	--radius-small: 4px;
+	--line: 1.5px;
+	--radius-large: 14px;
+	--radius-medium: 8px;
 	--touch-target: 44px;
-	--width-frame: 1320px;
-	--width-page: 1240px;
+	--width-page: 1176px;
 
 	/* Timing */
 	--time-quick: 200ms;
+}
+
+/* Roles: the first color is for light mode, the second for dark mode. Panels are always dark. */
+:root,
+[data-panel] {
+	--accent: light-dark(var(--cerulean), var(--maya-blue));
+	--action: light-dark(var(--dark-wine), var(--maya-blue));
+	--action-text: light-dark(var(--white), var(--night-wine));
+	--card: light-dark(var(--white), var(--deep-wine));
+	--divider: light-dark(var(--mist), var(--cocoa));
+	--field-edge: light-dark(var(--burnt-rose), var(--blush));
+	--heart: #e0557c;
+	--heading: light-dark(var(--dark-wine), var(--white));
+	--page: light-dark(var(--platinum), var(--night-wine));
+	--signal: light-dark(var(--dark-wine), #e3aaa5);
+	--text: light-dark(var(--espresso), var(--platinum));
+	--text-muted: light-dark(var(--burnt-rose), var(--blush));
+	--tint: light-dark(#deebf6, var(--espresso));
+}
+
+[data-panel] {
+	color-scheme: dark;
+
+	--accent: #9fd0f3;
+	--divider: rgb(255 255 255 / 40%);
+	--signal: var(--white);
+	--text: var(--white);
+	--text-muted: #e6e9ef;
+	--tint: rgb(255 255 255 / 13%);
 }
 
 [data-theme="light"] {

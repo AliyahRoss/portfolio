@@ -9,9 +9,6 @@ import { Field } from "@/components/core/Field/Field"
 import { Heading } from "@/components/core/Heading/Heading"
 import { Photo } from "@/components/core/Photo/Photo"
 import { TextLink } from "@/components/core/TextLink/TextLink"
-import { Bus } from "@/components/custom/circuit/Bus/Bus"
-import { Chip } from "@/components/custom/circuit/Chip/Chip"
-import { Plug } from "@/components/custom/circuit/Plug/Plug"
 import { Trace } from "@/components/custom/circuit/Trace/Trace"
 import { Via } from "@/components/custom/circuit/Via/Via"
 import { Wiring } from "@/components/custom/circuit/Wiring/Wiring"
@@ -20,6 +17,7 @@ import { ColorSwatch } from "@/components/custom/designSystem/ColorSwatch/ColorS
 import { FilterExample } from "@/components/custom/designSystem/FilterExample/FilterExample"
 import { Specimen } from "@/components/custom/designSystem/Specimen/Specimen"
 import { ToastExample } from "@/components/custom/designSystem/ToastExample/ToastExample"
+import { Panel } from "@/components/custom/layout/Panel/Panel"
 import { TitleBlock } from "@/components/custom/layout/TitleBlock/TitleBlock"
 import { PhotoGrid } from "@/components/custom/projects/PhotoGrid/PhotoGrid"
 import { photos } from "@/content/photos"
@@ -29,36 +27,35 @@ import styles from "./page.module.css"
 // *********************************************************************************************************************
 // Constants ***********************************************************************************************************
 // *********************************************************************************************************************
-const circuitColors = [
-	{ name: "chip", use: "Connector bodies" },
-	{ name: "chip-high", use: "Lit corner of the chip" },
-	{ name: "chip-low", use: "Dark corner of the chip" },
-	{ name: "chip-rim", use: "Edges of chips and connectors" },
-	{ name: "metal", use: "Pins and contacts" },
-	{ name: "metal-dark", use: "Shaded side of metal" },
-	{ name: "metal-light", use: "Shine on metal" },
-	{ name: "signal", use: "Second color in drawings" },
-	{ name: "solder", use: "Pads under the pins" },
-	{ name: "tint", use: "Boxes in drawings" },
-	{ name: "trace", use: "Lines between parts" },
-	{ name: "trace-active", use: "Lines being pointed at" }
-]
-
 const colors = [
 	{ name: "page", use: "Page background" },
 	{ name: "card", use: "Card background" },
 	{ name: "text", use: "Body text" },
 	{ name: "text-muted", use: "Details and hints" },
 	{ name: "heading", use: "Headings and errors" },
-	{ name: "accent", use: "Focus and link hover" },
+	{ name: "accent", use: "Focus, traces and lines" },
 	{ name: "action", use: "Main buttons" },
 	{ name: "action-text", use: "Text on main buttons" },
-	{ name: "edge", use: "Card and button borders" },
 	{ name: "field-edge", use: "Text box borders" },
-	{ name: "divider", use: "Lines inside cards" }
+	{ name: "divider", use: "Lines between things" },
+	{ name: "signal", use: "Second color in drawings" },
+	{ name: "tint", use: "Boxes in drawings" }
 ]
 
+const diagrams = [
+	"i2cTiming",
+	"linkedList",
+	"logicGates",
+	"noiseFilter",
+	"petFeeder",
+	"pipeline",
+	"radioSchedule",
+	"taskTimeline"
+] as const
+
 export const metadata: Metadata = { title: "Design system" }
+
+const panels = ["wine", "cerulean", "espresso", "navy", "night"] as const
 
 const spaces = [1, 2, 3, 4, 5, 6, 7, 8, 9]
 
@@ -66,7 +63,7 @@ const spaces = [1, 2, 3, 4, 5, 6, 7, 8, 9]
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
 /**
- * Shows every color, text size, core component and circuit part in one place.
+ * Shows every color, text size, core component and drawing in one place.
  *
  * @returns The page
  */
@@ -79,13 +76,18 @@ export default function DesignSystemPage() {
 				<Specimen layout="grid" title="Colors">
 					{colors.map((color) => <ColorSwatch key={color.name} {...color} />)}
 				</Specimen>
-				<Specimen layout="grid" title="Circuit colors">
-					{circuitColors.map((color) => <ColorSwatch key={color.name} {...color} />)}
-				</Specimen>
+				<div className={styles.panels}>
+					{panels.map((color) => (
+						<Panel color={color} key={color}>
+							<p className={styles.panel}>{color}</p>
+						</Panel>
+					))}
+				</div>
 				<Specimen layout="stack" title="Type">
 					<Heading level={3} size="display">Display</Heading>
 					<Heading level={3} size="title">Page title</Heading>
 					<Heading level={3} size="section">Section heading</Heading>
+					<Heading level={3} size="feature">Feature heading</Heading>
 					<Heading level={3} size="card">Card heading</Heading>
 					<p className={styles.lead}>Lead text introduces a page.</p>
 					<p>Body text is for everything else. Lines stop at 62 characters so they stay easy to read.</p>
@@ -104,6 +106,8 @@ export default function DesignSystemPage() {
 					<Button variant="secondary">Secondary</Button>
 					<Button size="small">Small primary</Button>
 					<Button size="small" variant="secondary">Small secondary</Button>
+					<Button aria-pressed size="small" variant="tab">Chosen tab</Button>
+					<Button aria-pressed={false} size="small" variant="tab">Tab</Button>
 					<Button size="small" variant="text">Text</Button>
 					<Button disabled>Disabled</Button>
 					<ButtonLink href="/">Link to home</ButtonLink>
@@ -136,41 +140,18 @@ export default function DesignSystemPage() {
 				<Card>
 					<PhotoGrid photos={[photos.graduationDiploma]} title="Photo grid" />
 				</Card>
-				<Specimen title="Chip">
-					<Chip>
-						<Photo {...photos.portrait} position="50% 12%" ratio="1" sizes="340px" />
-					</Chip>
-				</Specimen>
 				<Specimen layout="grid" title="Drawings">
-					<Diagram kind="pipeline" />
-					<Diagram kind="i2cTiming" />
-					<Diagram kind="taskTimeline" />
-					<Diagram kind="radioSchedule" />
+					{diagrams.map((kind) => <Diagram key={kind} kind={kind} />)}
 				</Specimen>
-				<Specimen title="Traces, vias and plugs">
-					<Wiring height={150} width={270}>
-						<Trace points={[[8, 20], [120, 20], [120, 40], [256, 40]]} />
-						<Trace points={[[8, 60], [100, 60], [100, 64], [256, 64]]} />
-						<Trace isActive points={[[8, 100], [140, 100], [140, 88], [256, 88]]} />
-						<Trace points={[[8, 140], [170, 140], [170, 112], [256, 112]]} />
+				<Specimen title="Traces and vias">
+					<Wiring height={80} width={270}>
+						<Trace points={[[8, 20], [120, 20], [140, 40], [262, 40]]} />
+						<Trace points={[[8, 40], [100, 40], [120, 60], [262, 60]]} />
 						<Via x={8} y={20} />
-						<Via x={8} y={60} />
-						<Via x={8} y={100} />
-						<Via x={8} y={140} />
-						<Plug center={256} contacts={[40, 64, 88, 112]} isUpright />
+						<Via x={8} y={40} />
+						<Via x={262} y={40} />
+						<Via x={262} y={60} />
 					</Wiring>
-				</Specimen>
-				<Specimen layout="stack" title="Buses between cards">
-					<div className={styles.across}>
-						<Card>One card</Card>
-						<Bus count={4} direction="across" length={90} />
-						<Card>Another card</Card>
-					</div>
-					<div className={styles.down}>
-						<Card>One card</Card>
-						<Bus count={6} direction="down" length={112} />
-						<Card>Another card</Card>
-					</div>
 				</Specimen>
 			</main>
 			<TitleBlock details={site} sheet="Design system" />

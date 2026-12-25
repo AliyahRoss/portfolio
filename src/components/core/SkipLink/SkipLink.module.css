@@ -1,6 +1,6 @@
 .link {
 	background: var(--action);
-	border-radius: var(--radius-small);
+	border-radius: var(--radius-medium);
 	color: var(--action-text);
 	font-weight: var(--weight-strong);
 	left: var(--space-4);

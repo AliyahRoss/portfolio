@@ -1,6 +1,7 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
+import { joinNames } from "@/shared/classNames"
 import styles from "./Button.module.css"
 
 // *********************************************************************************************************************
@@ -8,7 +9,7 @@ import styles from "./Button.module.css"
 // *********************************************************************************************************************
 export type ButtonLook = {
 	size?: "medium" | "small"
-	variant?: "primary" | "secondary" | "text"
+	variant?: "primary" | "secondary" | "tab" | "text"
 }
 
 // *********************************************************************************************************************
@@ -21,5 +22,5 @@ export type ButtonLook = {
  * @returns The class names
  */
 export function buttonClass({ size = "medium", variant = "primary" }: ButtonLook) {
-	return [styles.button, styles[size], styles[variant]].join(" ")
+	return joinNames(styles.button, styles[size], styles[variant])
 }
