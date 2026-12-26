@@ -6,12 +6,13 @@ import { describe, expect, test } from "vitest"
 import { photos } from "@/content/photos"
 import { areas } from "@/content/projects/projectType"
 import { findNextProject, findProject, mainProjects, projects, projectsWithPages } from "@/content/projects/projects"
+import { resumeFile } from "@/shared/resumeFile"
 import { findHiddenData } from "../scripts/cleanPhoto.ts"
 
 // *********************************************************************************************************************
 // Constants ***********************************************************************************************************
 // *********************************************************************************************************************
-const images = globSync("public/**/*.{avif,gif,jpeg,jpg,png,webp}")
+const images = globSync("{public,src}/**/*.{avif,gif,jpeg,jpg,png,webp}")
 const largestFile = 700 * 1024
 
 // *********************************************************************************************************************
@@ -67,6 +68,12 @@ describe("photos", () => {
 		expect(await findHiddenData(readFileSync(path))).toEqual([])
 		expect(statSync(path).size).toBeLessThan(largestFile)
 	})
+})
+
+test("the resume to download is one page and doesn't say which computer made it", () => {
+	const pdf = readFileSync(`public${resumeFile}`, "latin1")
+	expect(pdf.match(/\/Type \/Page\b/g)).toHaveLength(1)
+	expect(pdf).not.toContain("Mozilla")
 })
 
 // *********************************************************************************************************************

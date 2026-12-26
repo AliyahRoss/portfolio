@@ -29,6 +29,7 @@ Then open http://localhost:3000. The design system is at http://localhost:3000/d
 | `npm run types` | Checks the types |
 | `npm run test` | Runs the tests |
 | `npm run build` | Builds the finished site |
+| `npm run resume` | Prints the resume page to the PDF people download. Run `npm run build` and `npm start` first. |
 | `npm run photo -- <file> <name>` | Adds a photo without its location or other hidden data. Add `--flip` for mirrored selfies. |
 
 The same checks run on GitHub after every push.
@@ -50,8 +51,8 @@ Without a key the site works as usual, and the form says the message couldn't be
 portfolio/
 ├── .github/workflows/        checks that run on every push
 ├── eslint/                   the coding rules, one file per topic
-├── public/                   photos, kitty sprites, resume PDF
-├── scripts/                  photo clean-up
+├── public/                   photos, resume PDF
+├── scripts/                  photo clean-up, resume PDF
 ├── src/
 │   ├── app/                  pages and API routes, kept thin
 │   │   ├── about/
@@ -91,7 +92,7 @@ portfolio/
 │   │   └── projects/         one file per project
 │   ├── features/             larger interactive parts, each on its own
 │   │   ├── board/            the 3D circuit board: turning, zooming, buttons and lights
-│   │   ├── cats/             my kitties, their bowls, toys and fights
+│   │   ├── cats/             my kitties, their pictures, clothes, bowls, toys, games and fights
 │   │   ├── catStudio/        my kitties in 3D: turning, zooming, poses and petting
 │   │   ├── contact/          the contact form
 │   │   ├── easterEggs/       hidden surprises. The list is in eggs.ts

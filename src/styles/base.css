@@ -59,6 +59,10 @@ textarea {
 	}
 }
 
+@page {
+	margin: 0.5in 0.6in;
+}
+
 @media print {
 	/* Paper is always light */
 	:root,

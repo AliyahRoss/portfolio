@@ -15,9 +15,27 @@
 	font-weight: var(--weight-strong);
 }
 
+/* One line of text for each kind, so programs that read resumes don't mix them up */
 @media print {
 	.skills {
-		gap: var(--space-1);
+		gap: 1.5pt;
+	}
+
+	.group {
+		display: block;
+	}
+
+	.group dt,
+	.group dd {
+		display: inline;
+	}
+
+	.label {
+		color: inherit;
+	}
+
+	.label::after {
+		content: ": ";
 	}
 }
 

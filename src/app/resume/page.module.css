@@ -4,8 +4,30 @@
 	grid-template-columns: minmax(0, 1fr);
 }
 
+/* Room for the hungry cats between the title and the resume */
+.sheet {
+	padding-top: 44px;
+}
+
+/* The download is a print of this page. It fits on one sheet. */
 @media print {
+	.sheet {
+		padding-top: 0;
+	}
+
 	.resume {
-		gap: 18px;
+		--size-card: 11pt;
+		--size-section: 22pt;
+		--touch-target: 0;
+
+		color: var(--ink-wine);
+		font-size: 9.8pt;
+		gap: 9pt;
+		line-height: 1.38;
+	}
+
+	/* The addresses are already there, or too long to type */
+	.resume a[href]::after {
+		content: none;
 	}
 }

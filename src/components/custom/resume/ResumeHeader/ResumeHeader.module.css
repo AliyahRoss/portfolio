@@ -2,3 +2,35 @@
 	display: grid;
 	gap: var(--space-1);
 }
+
+.headline {
+	font-weight: var(--weight-strong);
+	max-width: none;
+}
+
+.contact {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 26px;
+}
+
+@media print {
+	.header {
+		gap: 1pt;
+	}
+
+	.contact {
+		gap: 0;
+	}
+
+	.contact a {
+		font-weight: var(--weight-regular);
+		text-decoration: none;
+	}
+
+	.contact li + li::before {
+		content: "|";
+		margin-inline: 0.6em;
+	}
+}

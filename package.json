@@ -15,6 +15,7 @@
 		"types": "next typegen && tsc --noEmit",
 		"test": "vitest run",
 		"photo": "node scripts/addPhoto.ts",
+		"resume": "node scripts/printResume.ts",
 		"check": "npm run lint && npm run types && npm run test && npm run build"
 	},
 	"dependencies": {

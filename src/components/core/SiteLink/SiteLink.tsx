@@ -13,7 +13,8 @@ type SiteLinkProps = Omit<ComponentProps<typeof Link>, "href"> & { href: string 
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
 /**
- * A link that opens other websites in a new tab, and my own pages in the same one. Every other link is built on it.
+ * A link that opens other websites in a new tab, and my own pages in the same one. With "download", it saves a file.
+ * Every other link is built on it.
  *
  * @param props - Anything a normal link takes
  * @returns The link
@@ -21,5 +22,6 @@ type SiteLinkProps = Omit<ComponentProps<typeof Link>, "href"> & { href: string 
 export function SiteLink({ href, ...rest }: SiteLinkProps) {
 	const isOtherSite = href.startsWith("http")
 	if (isOtherSite) return <a href={href} rel="noopener" target="_blank" {...rest} />
+	if (rest.download) return <a href={href} {...rest} />
 	return <Link href={href} {...rest} />
 }
