@@ -42,7 +42,6 @@ export function createCat(order: number, traits: Traits): Cat {
 		isInNook: false,
 		isPlaced: false,
 		jump: null,
-		ledge: null,
 		missed: 0,
 		order,
 		outfit: null,

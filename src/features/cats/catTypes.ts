@@ -56,8 +56,6 @@ export type Cat = {
 	jump: Jump | null
 	/** How many times in a row the cat noticed its perch was off the screen. */
 	missed: number
-	/** Where someone let go of the cat, if nothing was below it to land on. Only this cat can stand there. */
-	ledge: Perch | null
 	/** Tells the cats apart: 0, 1 or 2. */
 	order: number
 	/** What the cat wears or feels. It changes when the cat gets to a place with another outfit. */

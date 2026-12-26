@@ -67,16 +67,24 @@ test("a cat falls straight down and stays there, even in front of text", () => {
 	expect(cat).toMatchObject({ perch: lower.key, x: 470, y: 700 })
 })
 
-test("a cat stays where it's let go when there's nothing below, and keeps its clothes", () => {
-	const world = createWorld({})
+test("with nothing below, a cat jumps to the closest perch and stays there", () => {
+	const lower = { ...shelf, key: {}, left: 700, top: 850, width: 400 }
+	const world = createWorld({ perches: [shelf, lower] })
 	const mind = createLoneMind()
 	const [cat] = world.cats
-	cat.outfit = "graduate"
-	carry(cat, { x: 640, y: 620 }, world)
-	const { x, y } = cat
+	carry(cat, { x: 450, y: 520 }, world)
 	drop(cat, mind, world)
+	expect(cat.act).not.toBe("fall")
 	wait(world, mind, 20)
-	expect(cat).toMatchObject({ outfit: "graduate", x, y })
+	expect(cat).toMatchObject({ perch: shelf.key, x: 450, y: 500 })
+})
+
+test("a cat that is let go beside a perch lands on its closest end", () => {
+	const world = createWorld({ perches: [{ ...shelf, left: 500, width: 600 }] })
+	const [cat] = world.cats
+	carry(cat, { x: 150, y: 300 }, world)
+	drop(cat, createLoneMind(), world)
+	expect(cat).toMatchObject({ perch: shelf.key, spot: 54 })
 })
 
 test("a cat that someone put down doesn't run after the cursor", () => {

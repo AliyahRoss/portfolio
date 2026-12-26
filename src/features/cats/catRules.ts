@@ -92,7 +92,6 @@ export function findHome(cat: Cat, perches: readonly Perch[]) {
  * @returns The perch, unless it's gone from the page
  */
 export function findPerch(cat: Cat, perches: readonly Perch[]) {
-	if (cat.ledge && cat.ledge.key === cat.perch) return cat.ledge
 	return perches.find((perch) => perch.key === cat.perch)
 }
 

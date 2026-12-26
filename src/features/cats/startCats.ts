@@ -93,7 +93,6 @@ export function startCats(layer: HTMLElement, elements: LayerElements): CatContr
 	let lastFrame = performance.now()
 	let nextThought = 0
 	let pathname = ""
-	let width = 0
 
 	const _draw = (time: number) => {
 		// A hidden tab pauses the frames, so a long gap counts as a short one.
@@ -110,11 +109,6 @@ export function startCats(layer: HTMLElement, elements: LayerElements): CatContr
 				isStill: prefersStillness(),
 				isTyping: Boolean(document.querySelector("input:focus, textarea:focus"))
 			})
-			// A spot in the middle of a page means nothing on another page, or after everything moved
-			const isNewPlace = isNewPage || width !== world.width
-			width = world.width
-			const movedCats = isNewPlace ? cats : []
-			for (const cat of movedCats) cat.ledge = null
 			for (const [order, { button }] of elements.cats.entries())
 				Object.assign(cats[order] || {}, { isFocused: button.matches(":focus-visible") })
 			placeThings(things, world, Math.random)
