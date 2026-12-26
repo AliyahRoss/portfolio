@@ -70,7 +70,7 @@ export default function HomePage() {
 						logic for FPGAs, write the firmware that runs alongside it, and test both until I know what
 						they’re really doing. I graduated from the University of Texas at Arlington in 2026 with a
 						minor in History, and I’m as curious about how things came to be as I am about how they
-						work. At home I have three cats: Kaneki, Lady and Muffin.
+						work. At home I have three kitties: Kaneki, Lady and Muffin.
 					</p>
 				</AboutSummary>
 			</main>

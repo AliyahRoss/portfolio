@@ -37,7 +37,7 @@ export default function ContactPage() {
 			<Page>
 				<PageHeader title="Get in touch">
 					<p>
-						Have a job in mind, a question about a project, or a strong opinion about cats? Write to
+						Have a job in mind, a question about a project, or a strong opinion about kitties? Write to
 						me, and I’ll get back to you.
 					</p>
 				</PageHeader>

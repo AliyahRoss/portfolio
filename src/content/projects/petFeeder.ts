@@ -33,7 +33,7 @@ export const petFeeder: Project = {
 			},
 			{
 				text: "I started looking into feeding on a schedule, using the chip’s built-in clock to keep the "
-					+ "time and the day of the week. My cats already keep that schedule, but they aren’t very "
+					+ "time and the day of the week. My kitties already keep that schedule, but they aren’t very "
 					+ "precise about it.",
 				title: "What I’d add next"
 			}
@@ -50,6 +50,6 @@ export const petFeeder: Project = {
 	name: "Automatic pet feeder",
 	slug: "automatic-pet-feeder",
 	summary: "A prototype that serves food with a small motor and checks that it really came out. If the "
-		+ "food jams, it backs up and tries again, because my cats don’t accept excuses.",
+		+ "food jams, it backs up and tries again, because my kitties don’t accept excuses.",
 	tools: ["C", "STM32"]
 }

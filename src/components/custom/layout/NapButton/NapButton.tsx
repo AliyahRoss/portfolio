@@ -21,8 +21,8 @@ export function NapButton() {
 
 	return (
 		<Button onClick={toggleNap} size="small" variant="text">
-			<span className={styles.toNap}>Let the cats nap</span>
-			<span className={styles.toWake}>Wake the cats</span>
+			<span className={styles.toNap}>Let the kitties nap</span>
+			<span className={styles.toWake}>Wake the kitties</span>
 		</Button>
 	)
 }

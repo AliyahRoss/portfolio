@@ -45,7 +45,7 @@ export default function AboutPage() {
 				<PageHeader title="Off the bench">
 					<p>
 						This is the part of the site without circuit diagrams. Here’s a bit about who I am when I’m
-						not holding a probe. The cats are in charge of this page, so please be polite.
+						not holding a probe. The kitties are in charge of this page, so please be polite.
 					</p>
 				</PageHeader>
 				<div className={styles.latest}>

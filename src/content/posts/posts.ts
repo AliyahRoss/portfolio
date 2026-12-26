@@ -30,7 +30,7 @@ export const posts: readonly [Post, ...Post[]] = [
 		Body: Cats,
 		isWide: true,
 		photos: [{ alt: "Kaneki" }, { alt: "Lady" }, { alt: "Muffin" }],
-		title: "Meet the cats"
+		title: "Meet the kitties"
 	},
 	{ Body: Hobbies, photos: [{ alt: "Hobby photo" }], title: "When I’m not soldering" },
 	{ Body: Lately, photos: [{ alt: "Anything I like" }], title: "Lately" }

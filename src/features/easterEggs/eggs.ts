@@ -18,7 +18,7 @@ export type EggName = "allPets" | "binary" | "boardOrder" | "meow" | "moth" | "t
 export const eggs: readonly Egg[] = [
 	{
 		isOn: true,
-		message: "You petted all three cats. They approve of you.",
+		message: "You petted all three kitties. They approve of you.",
 		name: "allPets"
 	},
 	{
@@ -33,7 +33,7 @@ export const eggs: readonly Egg[] = [
 	},
 	{
 		isOn: true,
-		message: "You called, and the cats answered. That almost never happens.",
+		message: "You called, and the kitties answered. That almost never happens.",
 		name: "meow"
 	},
 	{
