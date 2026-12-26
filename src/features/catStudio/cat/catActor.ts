@@ -3,15 +3,15 @@
 // *********************************************************************************************************************
 
 import { BoxGeometry, Group, Mesh, MeshBasicMaterial } from "three"
-import { MotionName, findMotion } from "@/features/catStudio/motions/catMotions"
 import { createHeart, createSleepLetter, floatUp } from "@/features/catStudio/props/catProps"
 import type { Seat } from "@/features/catStudio/seats/seat"
 import { createSeat } from "@/features/catStudio/seats/seats"
+import { newCollar, type Collar } from "@/shared/catModel/catCollar"
+import { newCatHead, type CatHead } from "@/shared/catModel/catHead"
+import type { CatLook } from "@/shared/catModel/catLooks"
+import { MotionName, findMotion } from "@/shared/catMotions/catMotions"
 import { CatName } from "@/shared/cats/catName"
 import { limit } from "@/shared/helpers/numbers"
-import { newCollar, type Collar } from "./catCollar"
-import { newCatHead, type CatHead } from "./catHead"
-import type { CatLook } from "./catLooks"
 import { newMovingCat, type MovingCat, type Scene } from "./movingCat"
 import { newSittingCat, type SittingCat } from "./sittingCat"
 

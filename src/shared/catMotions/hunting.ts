@@ -2,19 +2,8 @@
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
 
-import {
-	crouch,
-	ease,
-	findPose,
-	floorDrop,
-	listLegs,
-	setLegs,
-	stand,
-	sway,
-	takeSteps,
-	type CatBody,
-	type Pose
-} from "./catPoses"
+import { ease } from "@/shared/helpers/numbers"
+import { crouch, findPose, floorDrop, listLegs, setLegs, stand, sway, takeSteps, type CatBody, type Pose } from "./catPoses"
 
 // *********************************************************************************************************************
 // Constants ***********************************************************************************************************

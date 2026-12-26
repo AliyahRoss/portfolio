@@ -3,9 +3,9 @@
 // *********************************************************************************************************************
 
 import { Group } from "three"
-import { extraColors } from "@/features/catStudio/cat/catLooks"
-import { createBlock, createFlatBlock } from "@/features/catStudio/cat/catShapes"
-import { sway } from "@/features/catStudio/motions/catPoses"
+import { extraColors } from "@/shared/catModel/catLooks"
+import { createBlock, createFlatBlock } from "@/shared/catModel/catShapes"
+import { sway } from "@/shared/catMotions/catPoses"
 import type { Spot } from "@/shared/models/voxels"
 
 // *********************************************************************************************************************
@@ -72,25 +72,6 @@ export function createSleepLetter() {
 		createFlatBlock([3, 0.7, 0.7], [0, -1.4, 0], extraColors.sleep)
 	)
 	return letter
-}
-
-/**
- * @returns A cat's whiskers, for the front of the head
- */
-export function createWhiskers() {
-	const whiskers = new Group()
-	const _addSide = (side: number) => {
-		const rows = [-1, 0, 1]
-		for (let i = 0, len = rows.length; i < len; i++) {
-			const row = rows[i]
-			const whisker = createFlatBlock([7, 0.16, 0.16], [side * 6.4, row * 0.8 - 2, 5.6], extraColors.whisker)
-			whisker.rotation.set(0, side * 0.25, side * row * 0.16)
-			whiskers.add(whisker)
-		}
-	}
-
-	for (let i = 0, len = sides.length; i < len; i++) _addSide(sides[i])
-	return whiskers
 }
 
 /**

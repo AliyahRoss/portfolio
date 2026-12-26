@@ -3,17 +3,18 @@
 // *********************************************************************************************************************
 
 import { Group } from "three"
-import { MotionName, findMotion } from "@/features/catStudio/motions/catMotions"
-import { ease, mixPoses, type CatBody, type Pose } from "@/features/catStudio/motions/catPoses"
-import { moveChip } from "@/features/catStudio/motions/knocking"
 import { createChip, tiny } from "@/features/catStudio/props/catProps"
 import { newMoth } from "@/features/catStudio/props/moth"
 import { newTreadmill } from "@/features/catStudio/props/treadmill"
+import type { Collar } from "@/shared/catModel/catCollar"
+import type { CatHead } from "@/shared/catModel/catHead"
+import type { CatLook } from "@/shared/catModel/catLooks"
+import { newCatRig, type CatRig } from "@/shared/catModel/catRig"
+import { MotionName, findMotion } from "@/shared/catMotions/catMotions"
+import { mixPoses, type CatBody, type Pose } from "@/shared/catMotions/catPoses"
+import { moveChip } from "@/shared/catMotions/knocking"
 import { CatName } from "@/shared/cats/catName"
-import type { Collar } from "./catCollar"
-import type { CatHead } from "./catHead"
-import type { CatLook } from "./catLooks"
-import { newCatRig, type CatRig } from "./catRig"
+import { ease } from "@/shared/helpers/numbers"
 
 // *********************************************************************************************************************
 // Constants ***********************************************************************************************************

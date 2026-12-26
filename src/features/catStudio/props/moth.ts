@@ -3,9 +3,9 @@
 // *********************************************************************************************************************
 
 import { Group } from "three"
-import { extraColors } from "@/features/catStudio/cat/catLooks"
-import { createBlock } from "@/features/catStudio/cat/catShapes"
-import { moveMoth } from "@/features/catStudio/motions/hunting"
+import { extraColors } from "@/shared/catModel/catLooks"
+import { createBlock } from "@/shared/catModel/catShapes"
+import { moveMoth } from "@/shared/catMotions/hunting"
 
 // *********************************************************************************************************************
 // Constants ***********************************************************************************************************

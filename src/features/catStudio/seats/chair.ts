@@ -3,8 +3,8 @@
 // *********************************************************************************************************************
 
 import { Vector3 } from "three"
-import { newCatMesh } from "@/features/catStudio/cat/catMesh"
-import { choose, createBlock } from "@/features/catStudio/cat/catShapes"
+import { newCatMesh } from "@/shared/catModel/catMesh"
+import { choose, createBlock } from "@/shared/catModel/catShapes"
 import { CatName } from "@/shared/cats/catName"
 import { fillBox, scatter, type Spot, type Voxels } from "@/shared/models/voxels"
 import { Seat, floor } from "./seat"

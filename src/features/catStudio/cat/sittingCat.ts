@@ -3,10 +3,10 @@
 // *********************************************************************************************************************
 
 import { Group, type InstancedMesh } from "three"
-import { sway } from "@/features/catStudio/motions/catPoses"
-import type { CatHead } from "./catHead"
-import type { CatLook } from "./catLooks"
-import { newCatMesh } from "./catMesh"
+import type { CatHead } from "@/shared/catModel/catHead"
+import type { CatLook } from "@/shared/catModel/catLooks"
+import { newCatMesh } from "@/shared/catModel/catMesh"
+import { sway } from "@/shared/catMotions/catPoses"
 import { buildSittingBody, headPlaces } from "./sittingBodies"
 
 // *********************************************************************************************************************

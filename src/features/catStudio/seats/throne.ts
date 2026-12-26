@@ -2,8 +2,8 @@
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
 
-import { newCatMesh } from "@/features/catStudio/cat/catMesh"
-import { choose } from "@/features/catStudio/cat/catShapes"
+import { newCatMesh } from "@/shared/catModel/catMesh"
+import { choose } from "@/shared/catModel/catShapes"
 import { CatName } from "@/shared/cats/catName"
 import { addVoxel, fillBox, scatter, type Voxels } from "@/shared/models/voxels"
 import { newFire } from "./fire"

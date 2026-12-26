@@ -3,7 +3,7 @@
 // *********************************************************************************************************************
 
 import { Group } from "three"
-import { degree, type Pose } from "@/features/catStudio/motions/catPoses"
+import { degree, type Pose } from "@/shared/catMotions/catPoses"
 import { CatName } from "@/shared/cats/catName"
 import { addVoxel, fillBox, type Spot, type Voxels } from "@/shared/models/voxels"
 import { extraColors } from "./catLooks"

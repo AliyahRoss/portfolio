@@ -3,8 +3,8 @@
 // *********************************************************************************************************************
 
 import { Group } from "three"
-import { extraColors } from "@/features/catStudio/cat/catLooks"
-import { createBlock } from "@/features/catStudio/cat/catShapes"
+import { extraColors } from "@/shared/catModel/catLooks"
+import { createBlock } from "@/shared/catModel/catShapes"
 
 // *********************************************************************************************************************
 // Constants ***********************************************************************************************************

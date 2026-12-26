@@ -17,8 +17,8 @@ import {
 	WebGLRenderer
 } from "three"
 import { newCatActor, type CatActor } from "@/features/catStudio/cat/catActor"
-import { catLooks } from "@/features/catStudio/cat/catLooks"
 import type { Scene as Moment } from "@/features/catStudio/cat/movingCat"
+import { catLooks } from "@/shared/catModel/catLooks"
 import { CatName } from "@/shared/cats/catName"
 import type { Zoomed } from "@/shared/models/pictureZoom"
 

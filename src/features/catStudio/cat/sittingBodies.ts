@@ -2,10 +2,10 @@
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
 
+import { extraColors, type CatLook, type Coat } from "@/shared/catModel/catLooks"
+import { addBlob, addFluff, addTail, choose } from "@/shared/catModel/catShapes"
 import { CatName } from "@/shared/cats/catName"
 import { fillBox, scatter, type Paint, type Spot, type Voxels } from "@/shared/models/voxels"
-import { extraColors, type CatLook, type Coat } from "./catLooks"
-import { addBlob, addFluff, addTail, choose } from "./catShapes"
 
 // *********************************************************************************************************************
 // Constants ***********************************************************************************************************

@@ -3,7 +3,7 @@
 // *********************************************************************************************************************
 
 import { Group, Vector3, type Object3D } from "three"
-import { Leg, degree, listLegs, stand, type Pose } from "@/features/catStudio/motions/catPoses"
+import { Leg, degree, listLegs, stand, type Pose } from "@/shared/catMotions/catPoses"
 import { CatName } from "@/shared/cats/catName"
 import type { Spot, Voxels } from "@/shared/models/voxels"
 import type { Build, CatLook } from "./catLooks"

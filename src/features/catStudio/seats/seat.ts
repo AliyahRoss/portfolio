@@ -3,7 +3,7 @@
 // *********************************************************************************************************************
 
 import { Group } from "three"
-import { MotionName } from "@/features/catStudio/motions/catMotions"
+import { MotionName } from "@/shared/catMotions/catMotions"
 import type { Fire } from "./fire"
 
 // *********************************************************************************************************************

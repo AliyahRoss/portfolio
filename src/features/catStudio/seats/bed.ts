@@ -2,9 +2,9 @@
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
 
-import { newCatMesh } from "@/features/catStudio/cat/catMesh"
-import { choose } from "@/features/catStudio/cat/catShapes"
-import { MotionName } from "@/features/catStudio/motions/catMotions"
+import { newCatMesh } from "@/shared/catModel/catMesh"
+import { choose } from "@/shared/catModel/catShapes"
+import { MotionName } from "@/shared/catMotions/catMotions"
 import { CatName } from "@/shared/cats/catName"
 import { addVoxel, listSpots, type Voxels } from "@/shared/models/voxels"
 import { Seat, floor } from "./seat"

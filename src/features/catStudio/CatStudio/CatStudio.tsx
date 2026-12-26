@@ -6,9 +6,9 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react"
 import { FilterBar } from "@/components/core/FilterBar/FilterBar"
-import { MotionName, findMotion } from "@/features/catStudio/motions/catMotions"
 import type { LiveStudio } from "@/features/catStudio/studio/liveStudio"
 import { loadStudio } from "@/features/catStudio/studio/loadStudio"
+import { MotionName, findMotion } from "@/shared/catMotions/catMotions"
 import { CatName } from "@/shared/cats/catName"
 import { catSounds } from "@/shared/cats/catSounds"
 import styles from "./CatStudio.module.css"

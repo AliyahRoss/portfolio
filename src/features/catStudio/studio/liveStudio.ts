@@ -3,9 +3,9 @@
 // *********************************************************************************************************************
 
 import { petTime } from "@/features/catStudio/cat/catActor"
-import type { MotionName } from "@/features/catStudio/motions/catMotions"
 import { watchGestures } from "@/shared/browser/gestures"
 import { prefersStillness } from "@/shared/browser/motion"
+import type { MotionName } from "@/shared/catMotions/catMotions"
 import type { CatName } from "@/shared/cats/catName"
 import { limit } from "@/shared/helpers/numbers"
 import { slide, zoomAt } from "@/shared/models/pictureZoom"

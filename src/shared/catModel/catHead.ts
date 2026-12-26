@@ -3,12 +3,12 @@
 // *********************************************************************************************************************
 
 import { Group } from "three"
-import { createWhiskers } from "@/features/catStudio/props/catProps"
 import { CatName } from "@/shared/cats/catName"
 import { addVoxel, listSpots, scatter, type Spot, type Voxels } from "@/shared/models/voxels"
 import { extraColors, type CatLook, type Coat } from "./catLooks"
 import { newCatMesh, type CatMesh } from "./catMesh"
 import { addBlob, choose, paintFront } from "./catShapes"
+import { createWhiskers } from "./whiskers"
 
 // *********************************************************************************************************************
 // Enums ***************************************************************************************************************
