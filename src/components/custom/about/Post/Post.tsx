@@ -11,6 +11,8 @@ import styles from "./Post.module.css"
 // *********************************************************************************************************************
 type PostProps = {
 	children: ReactNode
+	/** The first photo can be seen right away, so it shouldn't wait to load. */
+	isFirstOnPage?: boolean
 	photos: readonly { alt: string, src?: string }[]
 	title: string
 }
@@ -24,13 +26,23 @@ type PostProps = {
  * @param props - The text, the photos and the title
  * @returns The post
  */
-export function Post({ children, photos, title }: PostProps) {
+export function Post({ children, isFirstOnPage = false, photos, title }: PostProps) {
 	const ratio = photos.length > 1 ? "1" : "4 / 3"
 
 	return (
 		<article className={styles.post}>
 			<div className={styles.photos}>
-				{photos.map(({ alt, src }) => <Photo alt={alt} isBlock key={alt} ratio={ratio} sizes="760px" src={src} />)}
+				{photos.map(({ alt, src }, index) => (
+					<Photo
+						alt={alt}
+						isBlock
+						isFirstOnPage={isFirstOnPage && index === 0}
+						key={alt}
+						ratio={ratio}
+						sizes="760px"
+						src={src}
+					/>
+				))}
 			</div>
 			<Heading level={2} size="feature">{title}</Heading>
 			{children}

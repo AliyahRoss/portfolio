@@ -48,7 +48,7 @@ export default function AboutPage() {
 				</PageHeader>
 				<div className={styles.latest}>
 					<Columns side={side}>
-						<Post photos={newest.photos} title={newest.title}>
+						<Post isFirstOnPage photos={newest.photos} title={newest.title}>
 							<newest.Body />
 						</Post>
 					</Columns>
