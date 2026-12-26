@@ -17,13 +17,13 @@ import styles from "./page.module.css"
 // *********************************************************************************************************************
 // Constants ***********************************************************************************************************
 // *********************************************************************************************************************
-export const metadata: Metadata = { title: "Résumé" }
+export const metadata: Metadata = { title: "Resume" }
 
 // *********************************************************************************************************************
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
 /**
- * My résumé as a web page. It prints as a clean document, without the menu or the drawing sheet.
+ * My resume as a web page. It prints as a clean document, without the menu or the drawing sheet.
  *
  * @returns The page
  */
@@ -31,7 +31,7 @@ export default function ResumePage() {
 	return (
 		<>
 			<Page isNarrow>
-				<PageHeader title="Résumé" />
+				<PageHeader title="Resume" />
 				<Card padding="large">
 					<div className={styles.resume}>
 						<ResumeHeader details={site} headline={resume.headline} />
@@ -52,7 +52,7 @@ export default function ResumePage() {
 					</div>
 				</Card>
 			</Page>
-			<SiteFooter sheet="Résumé" />
+			<SiteFooter sheet="Resume" />
 		</>
 	)
 }

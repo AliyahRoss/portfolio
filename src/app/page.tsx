@@ -46,7 +46,7 @@ export default function HomePage() {
 					<Hero photo={portrait} subtitle={site.studies} title={site.role}>
 						<p className={styles.lead}>I focus on {site.focus}.</p>
 						<div className={styles.actions}>
-							<ButtonLink href="/resume">Read my résumé</ButtonLink>
+							<ButtonLink href="/resume">Read my resume</ButtonLink>
 							<ButtonLink href="/projects" variant="secondary">See my projects</ButtonLink>
 						</div>
 					</Hero>

@@ -17,7 +17,7 @@ type ResumeSectionProps = {
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
 /**
- * One part of my résumé, with a line under its title.
+ * One part of my resume, with a line under its title.
  *
  * @param props - The title and the entries
  * @returns The section

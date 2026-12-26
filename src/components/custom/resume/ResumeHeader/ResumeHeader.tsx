@@ -17,7 +17,7 @@ type ResumeHeaderProps = {
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
 /**
- * The top of my résumé: who I am and how to reach me.
+ * The top of my resume: who I am and how to reach me.
  *
  * @param props - My contact details and a one-line summary
  * @returns The header

@@ -50,7 +50,7 @@ Without a key the site works as usual, and the form says the message couldn't be
 portfolio/
 ├── .github/workflows/        checks that run on every push
 ├── eslint/                   the coding rules, one file per topic
-├── public/                   photos, kitty sprites, résumé PDF
+├── public/                   photos, kitty sprites, resume PDF
 ├── scripts/                  photo clean-up
 ├── src/
 │   ├── app/                  pages and API routes, kept thin

@@ -18,7 +18,7 @@ type ResumeEntryProps = {
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
 /**
- * A project, degree or job on my résumé.
+ * A project, degree or job on my resume.
  *
  * @param props - The name, a line of detail, what I did, and a link
  * @returns The entry

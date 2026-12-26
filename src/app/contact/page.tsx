@@ -18,7 +18,7 @@ const links = [
 	{ href: `mailto:${site.email}`, label: "Email", text: site.email },
 	{ href: site.github, label: "GitHub", text: "AliyahRoss" },
 	{ href: site.linkedIn, label: "LinkedIn", text: site.name },
-	{ href: "/resume", label: "Résumé", text: "Read it online" }
+	{ href: "/resume", label: "Resume", text: "Read it online" }
 ]
 
 export const metadata: Metadata = { title: "Contact" }
