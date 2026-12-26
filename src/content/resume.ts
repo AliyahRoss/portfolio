@@ -17,10 +17,21 @@ export const certificate = {
 	name: "Undergraduate Certificate in Embedded Systems"
 } as const
 
-/** Everything on the résumé page except my contact details, which are in site.ts. */
+/** My degree, and where anyone can check that it's real. */
+export const degree = {
+	href: "https://www.parchment.com/lp/award/77fa6eb2-c1ea-44e9-bc40-f36134fa946d",
+	issuer: "University of Texas at Arlington",
+	name: "Bachelor of Science in Computer Engineering"
+} as const
+
+/** Everything on the resume page except my contact details, which are in site.ts. */
 export const resume = {
 	education: [
-		{ detail: "University of Texas at Arlington, August 2026", name: "B.S. in Computer Engineering, minor in History" },
+		{
+			detail: `${degree.issuer}, August 2026`,
+			link: { href: degree.href, label: "Verify on Parchment" },
+			name: "B.S. in Computer Engineering, minor in History"
+		},
 		{
 			detail: certificate.issuer,
 			link: { href: certificate.href, label: "Verify on Parchment" },

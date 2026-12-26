@@ -11,7 +11,7 @@ import { Page } from "@/components/custom/layout/Page/Page"
 import { PageHeader } from "@/components/custom/layout/PageHeader/PageHeader"
 import { photos } from "@/content/photos"
 import { posts } from "@/content/posts/posts"
-import { certificate } from "@/content/resume"
+import { certificate, degree } from "@/content/resume"
 import { TodayInHistory } from "@/features/live/TodayInHistory"
 import { joinNames } from "@/shared/classNames"
 import styles from "./page.module.css"
@@ -35,6 +35,7 @@ export default function AboutPage() {
 	const side = (
 		<div className={styles.side}>
 			<Photo {...photos.graduationCap} isBlock ratio="4 / 5" sizes="(max-width: 800px) 100vw, 440px" />
+			<Certificate {...degree} />
 			<Certificate {...certificate} />
 		</div>
 	)

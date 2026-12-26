@@ -17,10 +17,10 @@ type CertificateProps = {
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
 /**
- * A certificate in a frame, with a link that proves it's real.
+ * A certificate or diploma in a frame, with a link that proves it's real.
  *
- * @param props - The certificate's name, who gave it, and where to verify it
- * @returns The certificate
+ * @param props - Its name, who gave it, and where to verify it
+ * @returns The frame
  */
 export function Certificate({ href, issuer, name }: CertificateProps) {
 	return (
