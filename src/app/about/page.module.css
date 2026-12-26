@@ -1,4 +1,4 @@
-/* Room for the cats under the title */
+/* Room for the cats under the title, and on top of their own photos */
 .latest {
 	padding-top: 40px;
 }
@@ -7,6 +7,7 @@
 	display: grid;
 	gap: var(--space-8) 56px;
 	grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+	padding-top: 56px;
 }
 
 .side {

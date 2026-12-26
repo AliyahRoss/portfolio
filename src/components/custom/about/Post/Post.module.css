@@ -11,3 +11,8 @@
 	grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
 	padding-bottom: var(--space-2);
 }
+
+/* When these don't fit side by side, every cat still needs room to sit on its own photo */
+.photos:has([data-owner]) {
+	row-gap: calc(100px + var(--block-depth));
+}

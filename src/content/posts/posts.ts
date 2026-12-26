@@ -11,10 +11,19 @@ import Lately from "./lately.mdx"
 // *********************************************************************************************************************
 // Types ***************************************************************************************************************
 // *********************************************************************************************************************
+export type PostPhoto = {
+	alt: string
+	/** The kitty that sits on top of its own photo. */
+	owner?: string
+	src?: string
+}
+
 export type Post = {
 	Body: MDXContent
 	/** A photo without a src holds the space until the real one is ready. */
-	photos: readonly { alt: string, src?: string }[]
+	photos: readonly PostPhoto[]
+	/** What the kitties wear around the post, if it's the first one. */
+	outfit?: "graduate"
 	/** Takes the full width of the page. */
 	isWide?: boolean
 	title: string
@@ -25,11 +34,15 @@ export type Post = {
 // *********************************************************************************************************************
 /** My posts, in the order the About page shows them. The first one goes at the top. */
 export const posts: readonly [Post, ...Post[]] = [
-	{ Body: Graduation, photos: [photos.graduationDiploma], title: "I graduated!" },
+	{ Body: Graduation, outfit: "graduate", photos: [photos.graduationDiploma], title: "I graduated!" },
 	{
 		Body: Cats,
 		isWide: true,
-		photos: [{ alt: "Kaneki" }, { alt: "Lady" }, { alt: "Muffin" }],
+		photos: [
+			{ ...photos.kaneki, owner: "Kaneki" },
+			{ ...photos.lady, owner: "Lady" },
+			{ ...photos.muffin, owner: "Muffin" }
+		],
 		title: "Meet the kitties"
 	},
 	{ Body: Hobbies, photos: [{ alt: "Hobby photo" }], title: "When I’m not soldering" },

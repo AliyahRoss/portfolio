@@ -43,13 +43,13 @@ export default function AboutPage() {
 	return (
 		<>
 			<Page>
-				<PageHeader title="Off the bench">
+				<PageHeader title="About me">
 					<p>
-						This is the part of the site without circuit diagrams. Here’s a bit about who I am when I’m
-						not holding a probe. The kitties are in charge of this page, so please be polite.
+						This is the part of the site without circuit diagrams. Here’s a bit about who I am outside of
+						work. The kitties are in charge of this page, so please be polite.
 					</p>
 				</PageHeader>
-				<div className={styles.latest}>
+				<div className={styles.latest} data-outfit={newest.outfit}>
 					<Columns side={side}>
 						<Post isFirstOnPage photos={newest.photos} title={newest.title}>
 							<newest.Body />
