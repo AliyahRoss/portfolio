@@ -1,7 +1,8 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
-import type { Nook, Perch, Wall, World } from "./catTypes"
+import { cats } from "./cats"
+import type { Nook, Outfit, Perch, Wall, World } from "./catTypes"
 
 // *********************************************************************************************************************
 // Constants ***********************************************************************************************************
@@ -10,6 +11,10 @@ import type { Nook, Perch, Wall, World } from "./catTypes"
 const footing = 0.4
 
 const largeCat = 150
+
+const names: readonly string[] = cats.map(({ name }) => name)
+
+const outfits: readonly Outfit[] = ["graduate", "hungry", "scholar"]
 
 /** A sleeping cat takes up this much of the width of its picture. */
 const napWidth = 0.4
@@ -23,7 +28,7 @@ const smallScreen = 700
 /**
  * Measures the page for the cats: where they can sit, and what they must not cover.
  * Anything with a data-perch attribute is the top of something to sit on, and data-nook marks a small place where one
- * cat can sleep.
+ * cat can sleep. Around a perch, data-outfit says what cats wear there, and data-owner says whose place it is.
  *
  * @param layer - The layer the cats are in, which covers the whole page
  * @returns The measurements, from the top left of the page
@@ -64,7 +69,16 @@ function findPerches(page: DOMRect): Perch[] {
 		.map((key) => {
 			const { bottom, height, left, width } = key.getBoundingClientRect()
 			const top = bottom - page.top - height * footing
-			return { key, left: left - page.left + height * footing, top, width: width - height }
+			const order = names.indexOf(readAround(key, "data-owner") || "")
+			const owner = order < 0 ? null : order
+			return {
+				key,
+				left: left - page.left + height * footing,
+				outfit: outfits.find((outfit) => outfit === readAround(key, "data-outfit")) || null,
+				owner,
+				top,
+				width: width - height
+			}
 		})
 		.filter(({ width }) => width > 60)
 }
@@ -104,4 +118,16 @@ function findWalls(layer: HTMLElement, page: DOMRect) {
 		_add(range.getClientRects(), false)
 	}
 	return walls
+}
+
+/**
+ * Reads an attribute from an element or from the closest one around it.
+ *
+ * @param element - The element
+ * @param attribute - The name of the attribute
+ * @returns Its value, or null if there is none
+ */
+function readAround(element: Element, attribute: string) {
+	const holder = element.closest(`[${attribute}]`)
+	return holder && holder.getAttribute(attribute)
 }

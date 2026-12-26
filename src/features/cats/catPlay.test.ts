@@ -2,12 +2,12 @@
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
 import { expect, test } from "vitest"
-import { createMind, think } from "./catMind"
+import { think } from "./catMind"
 import { move } from "./catMoves"
 import { playAlone } from "./catPlay"
 import { createToys, letGo, moveToy } from "./catToys"
 import type { Toy, World } from "./catTypes"
-import { createWorld, shelf } from "./testWorld"
+import { createLoneMind, createWorld, shelf } from "./testWorld"
 
 // *********************************************************************************************************************
 // Constants ***********************************************************************************************************
@@ -19,7 +19,7 @@ const half = () => 0.5
 // *********************************************************************************************************************
 test("a thrown toy draws the closest cat, which walks over and bats at it", () => {
 	const { toy, world } = createPlayroom()
-	const mind = createMind()
+	const mind = createLoneMind()
 	Object.assign(toy, { state: "held", x: 430, y: 480 })
 	letGo(toy, world.now)
 	const seen = watch(world, mind, 6)
@@ -30,7 +30,7 @@ test("a thrown toy draws the closest cat, which walks over and bats at it", () =
 
 test("the cursor that just threw a toy doesn't stop the cat", () => {
 	const { toy, world } = createPlayroom()
-	const mind = createMind()
+	const mind = createLoneMind()
 	Object.assign(toy, { state: "held", x: 430, y: 480 })
 	letGo(toy, world.now)
 	world.mouse = { movedAt: world.now, x: 400, y: 460 }
@@ -39,7 +39,7 @@ test("the cursor that just threw a toy doesn't stop the cat", () => {
 
 test("a cat goes to the other side of a toy when another cat is in the way", () => {
 	const { toy, world } = createPlayroom()
-	const mind = createMind()
+	const mind = createLoneMind()
 	const [kaneki, lady, muffin] = world.cats
 	Object.assign(lady, { spot: 900, x: 1000 })
 	Object.assign(muffin, { spot: 380, x: 480 })
@@ -53,7 +53,7 @@ test("a cat leaps up at a toy that is held above it", () => {
 	const [kaneki] = world.cats
 	const hand = { x: kaneki.x + 20, y: 350 }
 	Object.assign(toy, { hand, state: "held", ...hand })
-	const seen = watch(world, createMind(), 3)
+	const seen = watch(world, createLoneMind(), 3)
 	expect(seen.acts[0]).toContain("jump")
 	expect(seen.highest).toBeLessThan(shelf.top - 80)
 	expect(toy.state).toBe("held")
@@ -62,7 +62,7 @@ test("a cat leaps up at a toy that is held above it", () => {
 test("a bored cat plays with a toy that lies around, but not right after a game", () => {
 	const { world } = createPlayroom()
 	const [kaneki] = world.cats
-	const mind = createMind()
+	const mind = createLoneMind()
 	expect(playAlone(kaneki, { ...mind, playAfter: 20 }, world)).toBe(false)
 	expect(playAlone(kaneki, mind, world)).toBe(true)
 	expect(mind.game).toMatchObject({ cat: kaneki })
@@ -71,7 +71,7 @@ test("a bored cat plays with a toy that lies around, but not right after a game"
 test("a game ends when the cat gets angry", () => {
 	const { world } = createPlayroom()
 	const [kaneki] = world.cats
-	const mind = createMind()
+	const mind = createLoneMind()
 	playAlone(kaneki, mind, world)
 	kaneki.act = "hiss"
 	think(mind, world, half)
@@ -101,7 +101,7 @@ function createPlayroom() {
  * @param seconds - How long
  * @returns What each cat did, and how high they jumped
  */
-function watch(world: World, mind: ReturnType<typeof createMind>, seconds: number) {
+function watch(world: World, mind: ReturnType<typeof createLoneMind>, seconds: number) {
 	const acts = world.cats.map(() => new Set<string>())
 	const toys: readonly Toy[] = world.toys
 	let highest = Infinity

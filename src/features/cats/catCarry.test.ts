@@ -3,10 +3,11 @@
 // *********************************************************************************************************************
 import { expect, test } from "vitest"
 import { carry, drop } from "./catCarry"
-import { createMind, think } from "./catMind"
+import { think, type Mind } from "./catMind"
 import { move } from "./catMoves"
 import { choosePose } from "./catPoses"
-import { createWorld, shelf } from "./testWorld"
+import type { World } from "./catTypes"
+import { createLoneMind, createWorld, shelf } from "./testWorld"
 
 // *********************************************************************************************************************
 // Tests ***************************************************************************************************************
@@ -17,7 +18,7 @@ test("a held cat hangs from the hand and does nothing else", () => {
 	const world = createWorld({})
 	const [cat] = world.cats
 	carry(cat, { x: 640, y: 200 }, world)
-	think(createMind(), world, half)
+	think(createLoneMind(), world, half)
 	move(cat, 1, world)
 	expect(cat).toMatchObject({ act: "held", perch: null, x: 640 })
 	expect(cat.y).toBeCloseTo(200 + 0.445 * 200)
@@ -27,7 +28,7 @@ test("a cat that is let go turns over in the air, lands on its feet and stares a
 	const world = createWorld({})
 	const [cat] = world.cats
 	carry(cat, { x: 300, y: 150 }, world)
-	drop(cat, createMind(), world)
+	drop(cat, createLoneMind(), world)
 	expect(cat.act).toBe("fall")
 	const rows = [0.15, 0.36, 0.44, 0.55].map((time) => choosePose(cat, { ...world, now: world.now + time }).column)
 	expect(rows).toEqual([1, 2, 3, 4])
@@ -39,17 +40,68 @@ test("a cat that is let go turns over in the air, lands on its feet and stares a
 	expect(cat).toMatchObject({ act: "glare", jump: null, perch: shelf.key, x: 300, y: 500 })
 })
 
+/**
+ * Lets the cats think and move for a while.
+ *
+ * @param world - The page
+ * @param mind - What the cats remember
+ * @param seconds - How long
+ */
+function wait(world: World, mind: Mind, seconds: number) {
+	for (let step = 0; step < seconds * 4; step++) {
+		world.now += 0.25
+		think(mind, world, half)
+		for (const cat of world.cats) move(cat, 0.25, world)
+	}
+}
+
+test("a cat falls straight down and stays there, even in front of text", () => {
+	const text = { bottom: 700, isPicture: false, left: 0, right: 1200, top: 600 }
+	const lower = { ...shelf, key: {}, top: 700 }
+	const world = createWorld({ perches: [shelf, lower], walls: [text] })
+	const mind = createLoneMind()
+	const [cat] = world.cats
+	carry(cat, { x: 470, y: 560 }, world)
+	drop(cat, mind, world)
+	wait(world, mind, 20)
+	expect(cat).toMatchObject({ perch: lower.key, x: 470, y: 700 })
+})
+
+test("a cat stays where it's let go when there's nothing below, and keeps its clothes", () => {
+	const world = createWorld({})
+	const mind = createLoneMind()
+	const [cat] = world.cats
+	cat.outfit = "graduate"
+	carry(cat, { x: 640, y: 620 }, world)
+	const { x, y } = cat
+	drop(cat, mind, world)
+	wait(world, mind, 20)
+	expect(cat).toMatchObject({ outfit: "graduate", x, y })
+})
+
+test("a cat that someone put down doesn't run after the cursor", () => {
+	const world = createWorld({})
+	const mind = createLoneMind()
+	const [cat] = world.cats
+	carry(cat, { x: 150, y: 300 }, world)
+	drop(cat, mind, world)
+	const { spot } = cat
+	world.mouse = { movedAt: Infinity, x: 640, y: 450 }
+	wait(world, mind, 20)
+	expect(cat.spot).toBe(spot)
+})
+
 test("a cat that is let go just above the ground has no time to turn over", () => {
 	const world = createWorld({})
 	const [cat] = world.cats
 	carry(cat, { x: 300, y: 380 }, world)
-	drop(cat, createMind(), world)
+	drop(cat, createLoneMind(), world)
 	expect(cat.act).toBe("jump")
 })
 
 test("a cat dropped next to another one stares first, and then they fight", () => {
 	const world = createWorld({})
-	const mind = createMind()
+	const mind = createLoneMind()
 	const [kaneki, , muffin] = world.cats
 	carry(muffin, { x: kaneki.x + 100, y: 300 }, world)
 	drop(muffin, mind, world)
@@ -68,6 +120,6 @@ test("reduced motion puts the cat down without a fall", () => {
 	const world = createWorld({ isStill: true })
 	const [cat] = world.cats
 	carry(cat, { x: 300, y: 150 }, world)
-	drop(cat, createMind(), world)
+	drop(cat, createLoneMind(), world)
 	expect(cat).toMatchObject({ act: "glare", jump: null, perch: shelf.key })
 })

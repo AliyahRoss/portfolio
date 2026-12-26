@@ -45,12 +45,12 @@ export function CatLayer() {
 function findElements(layer: HTMLElement): LayerElements | null {
 	const cloud = layer.querySelector<HTMLElement>("[data-cloud]")
 	const found: CatElements[] = []
-	for (const { name, traits } of cats) {
+	for (const { name, outfits, sprites, traits } of cats) {
 		const frame = layer.querySelector<HTMLElement>(`[data-cat="${name}"]`)
 		if (!frame) continue
 		const button = frame.querySelector("button")
-		const picture = frame.querySelector<HTMLElement>("[data-picture]")
-		if (button && picture) found.push({ button, frame, picture, traits })
+		const picture = frame.querySelector("canvas")
+		if (button && picture) found.push({ button, frame, outfits, picture, sprites, traits })
 	}
 	if (!cloud) return null
 	return {
@@ -79,7 +79,8 @@ function WalkingCats() {
 			controls.current = startCats(layer.current, elements)
 		}
 		// If the pictures can't load, the page is simply without cats.
-		loadPictures([...cats.map((cat) => cat.sprites), ...Object.values(sharedSprites)]).then(_start, () => {})
+		const own = cats.map(({ outfits, sprites }) => [sprites, ...Object.values(outfits)]).flat()
+		loadPictures(own, Object.values(sharedSprites)).then(_start, () => {})
 		return () => {
 			hasLeft = true
 			if (controls.current) controls.current.stop()
@@ -107,8 +108,8 @@ function WalkingCats() {
 					style={{ backgroundImage: `url(${sharedSprites.things})` }}
 				/>
 			))}
-			{cats.map(({ name, sound, sprites }, order) => (
-				<CatFigure key={name} name={name} onPet={() => _pet(order)} sound={sound} sprites={sprites} />
+			{cats.map(({ name, sound }, order) => (
+				<CatFigure key={name} name={name} onPet={() => _pet(order)} sound={sound} />
 			))}
 			{createToys().map(({ name }, order) => (
 				<button

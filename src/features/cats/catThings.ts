@@ -1,7 +1,7 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
-import { calmRoom, isClear } from "./catRules"
+import { calmRoom, isClear, roomyWidth } from "./catRules"
 import type { Perch, Thing, World } from "./catTypes"
 
 // *********************************************************************************************************************
@@ -46,8 +46,11 @@ export function createThings(): readonly NamedThing[] {
  */
 export function placeThings(things: readonly NamedThing[], world: World, random: () => number) {
 	const sorted = [...world.perches].sort((a, b) => b.top - a.top)
+	const highest = sorted[sorted.length - 1]
+	// The cats arrive on the highest perch, and all three need room there
+	const bowlPerches = sorted.slice(1).filter((perch) => perch !== highest || perch.width > world.size * roomyWidth)
 	for (const thing of things) {
-		const perches = thing.name === "litterBox" ? sorted.slice(0, 1) : sorted.slice(1)
+		const perches = thing.name === "litterBox" ? sorted.slice(0, 1) : bowlPerches
 		const current = perches.find(({ key }) => key === thing.perch)
 		if (current && hasRoom(thing, current, thing.share, world)) continue
 		thing.perch = null
@@ -91,6 +94,7 @@ function hasCat(thing: Thing, perch: Perch, share: number, { cats, size }: World
 function hasRoom(thing: Thing, perch: Perch, share: number, world: World) {
 	const { size, things } = world
 	const spot = share * perch.width
+	const isShared = perch.owner === null
 	const isInside = spot > size * thing.reach && spot < perch.width - size * thing.reach
 	// A cat's body takes up half of its picture, and isClear expects the size of the whole picture
 	const isFree = isClear(perch, spot, { ...world, size: size * thing.reach * 4 })
@@ -98,5 +102,5 @@ function hasRoom(thing: Thing, perch: Perch, share: number, world: World) {
 		const distance = Math.abs(other.share * perch.width - spot)
 		return other !== thing && other.perch === perch.key && distance < size * calmRoom
 	})
-	return isInside && isFree && !neighbor
+	return isShared && isInside && isFree && !neighbor
 }

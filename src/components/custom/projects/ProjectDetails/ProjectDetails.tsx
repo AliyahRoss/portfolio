@@ -32,7 +32,7 @@ export function ProjectDetails({ board, children, color, drawing, photos, specs 
 	return (
 		<div className={styles.details}>
 			{board || (
-				<Panel color={color}>
+				<Panel color={color} outfit="scholar">
 					<div className={styles.drawing}>{drawing}</div>
 				</Panel>
 			)}

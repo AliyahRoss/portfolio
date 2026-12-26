@@ -7,11 +7,12 @@ import { limit } from "@/shared/numbers"
 import { carry, drop } from "./catCarry"
 import { createMind, think } from "./catMind"
 import { createCat, move, pet } from "./catMoves"
+import { createCatPicture, type CatPicture } from "./catPicture"
 import { choosePose } from "./catPoses"
-import { feet } from "./catRules"
+import { feet, findPerch } from "./catRules"
 import { createThings, placeThings, type NamedThing } from "./catThings"
 import { createToys, letGo, moveToy, placeToys, tossToy, toyScale } from "./catToys"
-import type { Cat, Fight, Toy, Traits, World } from "./catTypes"
+import type { Cat, Fight, Outfit, Toy, Traits, World } from "./catTypes"
 import { readPage } from "./readPage"
 import { watchCarry } from "./watchCarry"
 
@@ -20,6 +21,9 @@ import { watchCarry } from "./watchCarry"
 // *********************************************************************************************************************
 /** The picture of a fight: how large it is compared to a cat's picture, and where the ground is in it. */
 const cloud = { ground: 0.69, scale: 1.55 }
+
+/** The last picture of the things. */
+const emptyBowl = 3
 
 const secondsBetweenThoughts = 0.25
 
@@ -30,7 +34,10 @@ const secondsBetweenThoughts = 0.25
 export type CatElements = {
 	button: HTMLElement
 	frame: HTMLElement
-	picture: HTMLElement
+	/** The addresses of its pictures in other clothes, and without them. */
+	outfits: Partial<Record<Outfit, string>>
+	picture: HTMLCanvasElement
+	sprites: string
 	traits: Traits
 }
 
@@ -66,6 +73,7 @@ export type CatControls = {
 export function startCats(layer: HTMLElement, elements: LayerElements): CatControls {
 	const cats = elements.cats.map(({ traits }, order) => createCat(order, traits))
 	const listening = new AbortController()
+	const pictures = elements.cats.map(({ picture }) => createCatPicture(picture))
 	const mind = createMind()
 	const things = createThings()
 	const toys = createToys()
@@ -84,19 +92,29 @@ export function startCats(layer: HTMLElement, elements: LayerElements): CatContr
 	let frame = 0
 	let lastFrame = performance.now()
 	let nextThought = 0
+	let pathname = ""
+	let width = 0
 
 	const _draw = (time: number) => {
 		// A hidden tab pauses the frames, so a long gap counts as a short one.
 		const elapsed = Math.min(0.05, (time - lastFrame) / 1000)
 		lastFrame = time
 		world.now += elapsed
-		if (world.now >= nextThought) {
+		// On a new page the cats don't wait
+		const isNewPage = location.pathname !== pathname
+		if (world.now >= nextThought || isNewPage) {
+			pathname = location.pathname
 			nextThought = world.now + secondsBetweenThoughts
 			Object.assign(world, readPage(layer), {
 				isNapping: isNapping(),
 				isStill: prefersStillness(),
 				isTyping: Boolean(document.querySelector("input:focus, textarea:focus"))
 			})
+			// A spot in the middle of a page means nothing on another page, or after everything moved
+			const isNewPlace = isNewPage || width !== world.width
+			width = world.width
+			const movedCats = isNewPlace ? cats : []
+			for (const cat of movedCats) cat.ledge = null
 			for (const [order, { button }] of elements.cats.entries())
 				Object.assign(cats[order] || {}, { isFocused: button.matches(":focus-visible") })
 			placeThings(things, world, Math.random)
@@ -105,8 +123,9 @@ export function startCats(layer: HTMLElement, elements: LayerElements): CatContr
 		}
 		for (const [order, cat] of cats.entries()) {
 			const element = elements.cats[order]
+			const picture = pictures[order]
 			move(cat, elapsed, world)
-			if (element) show(cat, element, world)
+			if (element && picture) show(cat, element, picture, world)
 		}
 		for (const [column, thing] of things.entries()) {
 			const element = elements.things[column]
@@ -163,6 +182,7 @@ export function startCats(layer: HTMLElement, elements: LayerElements): CatContr
 		stop: () => {
 			cancelAnimationFrame(frame)
 			listening.abort()
+			for (const picture of pictures) picture.stop()
 		},
 		toss: (order) => {
 			const toy = toys[order]
@@ -195,10 +215,16 @@ function findLean({ act, jump, x, y }: Cat) {
  *
  * @param cat - The cat
  * @param elements - Its page elements
+ * @param drawing - Draws it
  * @param world - The page
  */
-function show(cat: Cat, { button, frame, picture }: CatElements, world: World) {
-	const { column, isFlipped, row } = choosePose(cat, world)
+function show(cat: Cat, elements: CatElements, drawing: CatPicture, world: World) {
+	const { button, frame, outfits, picture, sprites } = elements
+	const clothes = (cat.outfit && outfits[cat.outfit]) || sprites
+	const perch = findPerch(cat, world.perches)
+	const nextClothes = (perch && perch.outfit && outfits[perch.outfit]) || sprites
+	const pose = choosePose(cat, world)
+	const isDrawn = drawing.show(clothes, pose)
 	const isFighting = cat.act === "fight"
 	const facing = cat.direction < 0 ? "left" : "right"
 	const isHeld = cat.act === "held"
@@ -206,14 +232,15 @@ function show(cat: Cat, { button, frame, picture }: CatElements, world: World) {
 	const layer = isHeld ? "1" : "auto"
 	const opacity = isFighting ? "0" : "1"
 	const pointerEvents = isMoving ? "none" : "auto"
-	const mirror = isFlipped ? "-1 1" : "none"
+	const mirror = pose.isFlipped ? "-1 1" : "none"
 	const size = world.size * cat.scale
 	const left = (cat.x - size / 2).toFixed(1)
 	const top = (cat.y - size * feet).toFixed(1)
 	const isStanding = !cat.jump && !isHeld && !cat.isInNook
-	frame.hidden = cat.isHidden
+	frame.hidden = cat.isHidden || !isDrawn
 	frame.dataset.facing = facing
 	frame.dataset.mood = cat.act
+	frame.dataset.wears = cat.outfit || ""
 	frame.toggleAttribute("data-held", isHeld)
 	frame.toggleAttribute("data-standing", isStanding)
 	frame.style.height = `${size}px`
@@ -221,7 +248,8 @@ function show(cat: Cat, { button, frame, picture }: CatElements, world: World) {
 	frame.style.translate = `${left}px ${top}px`
 	frame.style.width = `${size}px`
 	frame.style.zIndex = layer
-	picture.style.backgroundPosition = `${column / 7 * 100}% ${row / 8 * 100}%`
+	drawing.prepare(nextClothes)
+	picture.dataset.picture = clothes
 	picture.style.rotate = `${findLean(cat).toFixed(1)}deg`
 	picture.style.scale = mirror
 	// A moving cat lets clicks through to the page behind it.
@@ -254,7 +282,7 @@ function showFight(fight: Fight | null, element: HTMLElement, { now, size }: Wor
 }
 
 /**
- * Shows a bowl or the litter box in its place.
+ * Shows a bowl or the litter box in its place. Where the cats are hungry, the food is gone.
  *
  * @param thing - The thing
  * @param element - Its page element
@@ -265,10 +293,12 @@ function showThing(thing: NamedThing, element: HTMLElement, column: number, worl
 	const perch = world.perches.find(({ key }) => key === thing.perch)
 	element.hidden = !perch
 	if (!perch) return
+	const isEmpty = thing.name === "food" && perch.outfit === "hungry"
+	const picture = isEmpty ? emptyBowl : column
 	const width = world.size * thing.scale
 	const x = perch.left + thing.share * perch.width - width / 2
 	const y = perch.top - width * thing.ground
-	element.style.backgroundPosition = `${column * 50}% 0`
+	element.style.backgroundPosition = `${picture / emptyBowl * 100}% 0`
 	element.style.height = `${width}px`
 	element.style.translate = `${x.toFixed(1)}px ${y.toFixed(1)}px`
 	element.style.width = `${width}px`

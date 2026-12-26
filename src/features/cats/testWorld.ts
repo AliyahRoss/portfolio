@@ -1,6 +1,7 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
+import { createMind, type Mind } from "./catMind"
 import { createCat } from "./catMoves"
 import type { Cat, Perch, World } from "./catTypes"
 
@@ -13,7 +14,16 @@ type TestWorld = World & { cats: [Cat, Cat, Cat] }
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
 /** A wide perch in the middle of the screen, for tests. */
-export const shelf: Perch = { key: {}, left: 100, top: 500, width: 1000 }
+export const shelf: Perch = { key: {}, left: 100, outfit: null, owner: null, top: 500, width: 1000 }
+
+/**
+ * Creates an empty memory for tests about one cat. The others don't come over to play.
+ *
+ * @returns The memory
+ */
+export function createLoneMind(): Mind {
+	return { ...createMind(), friendsAfter: Infinity }
+}
 
 /**
  * Creates a page for tests: one shelf, with all three cats sitting on it and nothing in the way.

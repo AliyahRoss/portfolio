@@ -37,11 +37,15 @@ export function createCat(order: number, traits: Traits): Cat {
 		goal: null,
 		isChasing: false,
 		isFocused: false,
+		isFriendly: false,
 		isHidden: true,
 		isInNook: false,
+		isPlaced: false,
 		jump: null,
+		ledge: null,
 		missed: 0,
 		order,
+		outfit: null,
 		perch: null,
 		scale: 1,
 		spot: 0,
@@ -73,6 +77,7 @@ export function goTo(cat: Cat, perch: Perch, x: number, world: World) {
 	// A cat that is already on its way keeps its rhythm
 	if (cat.act !== act) startAct(cat, act, world.now, Infinity)
 	cat.goal = spot
+	cat.isPlaced = false
 }
 
 /**
@@ -91,8 +96,11 @@ export function jumpTo(cat: Cat, perch: Perch, spot: number, from: Point, now: n
 	const act = isClimb ? "climb" : "jump"
 	startAct(cat, act, now, Infinity)
 	cat.direction = landing.x >= from.x ? 1 : -1
+	// A cat that comes onto the page is already dressed for it
+	if (cat.isHidden) cat.outfit = perch.outfit
 	cat.isHidden = false
 	cat.isInNook = false
+	cat.isPlaced = false
 	cat.jump = {
 		duration: limit(distance / 1000, 0.45, 0.95),
 		from: { x: from.x, y: from.y },

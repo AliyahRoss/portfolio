@@ -2,16 +2,15 @@
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
 import { expect, test } from "vitest"
-import { createMind } from "./catMind"
 import { quarrel, visit } from "./catQuarrels"
-import { createWorld } from "./testWorld"
+import { createLoneMind, createWorld } from "./testWorld"
 
 // *********************************************************************************************************************
 // Tests ***************************************************************************************************************
 // *********************************************************************************************************************
 test("two cats that sit too close growl, then hiss, then fight, and one of them leaves", () => {
 	const world = createWorld({})
-	const mind = createMind()
+	const mind = createLoneMind()
 	const [kaneki, lady, muffin] = world.cats
 	muffin.spot = kaneki.spot + 100
 	quarrel(mind, world)
@@ -35,19 +34,19 @@ test("Lady hisses at a cat that walks by, but nobody else minds", () => {
 	const world = createWorld({})
 	const [kaneki, lady, muffin] = world.cats
 	Object.assign(kaneki, { act: "walk", goal: 900, spot: lady.spot - 100 })
-	quarrel(createMind(), world)
+	quarrel(createLoneMind(), world)
 	expect([kaneki.act, lady.act]).toEqual(["walk", "hiss"])
 	world.now += 1.3
-	quarrel(createMind(), world)
+	quarrel(createLoneMind(), world)
 	expect(world.fight).toBeNull()
 	kaneki.spot = muffin.spot - 100
-	quarrel(createMind(), world)
+	quarrel(createLoneMind(), world)
 	expect(muffin.act).toBe("sit")
 })
 
 test("a cat that is taken away in time doesn't fight", () => {
 	const world = createWorld({})
-	const mind = createMind()
+	const mind = createLoneMind()
 	const [kaneki, , muffin] = world.cats
 	muffin.spot = kaneki.spot + 100
 	quarrel(mind, world)
@@ -62,14 +61,14 @@ test("Lady stays after a fight", () => {
 	const world = createWorld({})
 	const [, lady, muffin] = world.cats
 	world.fight = { cats: [lady, muffin], end: 10, start: 7 }
-	quarrel(createMind(), world)
+	quarrel(createLoneMind(), world)
 	expect([lady.act, muffin.act]).toEqual(["glare", "jump"])
 })
 
 test("cats leave each other alone for a while after a fight", () => {
 	const world = createWorld({})
 	world.cats[2].spot = world.cats[0].spot + 100
-	quarrel({ ...createMind(), peaceUntil: 20 }, world)
+	quarrel({ ...createLoneMind(), peaceUntil: 20 }, world)
 	expect(world.cats.map((cat) => cat.act)).toEqual(["sit", "sit", "sit"])
 })
 

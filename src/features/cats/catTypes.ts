@@ -5,9 +5,13 @@ export type Act =
 	| "bat"
 	| "belly"
 	| "climb"
+	| "cuddle"
+	| "disrobe"
+	| "dress"
 	| "fall"
 	| "fight"
 	| "glare"
+	| "groom"
 	| "growl"
 	| "held"
 	| "hiss"
@@ -15,10 +19,15 @@ export type Act =
 	| "land"
 	| "loaf"
 	| "nap"
+	| "nuzzle"
+	| "patty"
+	| "robe"
 	| "run"
 	| "sit"
 	| "stretch"
 	| "sulk"
+	| "toss"
+	| "undress"
 	| "walk"
 	| "wash"
 	| "wiggle"
@@ -36,15 +45,23 @@ export type Cat = {
 	isChasing: boolean
 	/** Someone reached this cat with the keyboard, so it waits to be petted. */
 	isFocused: boolean
+	/** It's busy with another cat that it gets along with. */
+	isFriendly: boolean
 	/** There's nowhere to sit, so the cat isn't shown. */
 	isHidden: boolean
 	/** The cat sleeps in the small place that the page has for one cat. */
 	isInNook: boolean
+	/** Someone put the cat here, so it stays, even in front of text. */
+	isPlaced: boolean
 	jump: Jump | null
 	/** How many times in a row the cat noticed its perch was off the screen. */
 	missed: number
+	/** Where someone let go of the cat, if nothing was below it to land on. Only this cat can stand there. */
+	ledge: Perch | null
 	/** Tells the cats apart: 0, 1 or 2. */
 	order: number
+	/** What the cat wears or feels. It changes when the cat gets to a place with another outfit. */
+	outfit: Outfit | null
 	/** The page element the cat sits on. */
 	perch: object | null
 	/** How large the cat is, compared to its normal size. It's smaller in a nook. */
@@ -77,8 +94,19 @@ export type Nook = {
 	y: number
 }
 
+/** Graduates wear a cap and gown, scholars stand up with glasses and a book, and hungry cats beg. */
+export type Outfit = "graduate" | "hungry" | "scholar"
+
 /** The top edge of something a cat can sit on. */
-export type Perch = { key: object, left: number, top: number, width: number }
+export type Perch = {
+	key: object
+	left: number
+	outfit: Outfit | null
+	/** The number of the only cat that may sit here, if it belongs to one. */
+	owner: number | null
+	top: number
+	width: number
+}
 
 export type Point = { x: number, y: number }
 

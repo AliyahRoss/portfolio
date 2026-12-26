@@ -71,3 +71,20 @@ test("reduced motion shows one picture and holds it", () => {
 	const columns = [10, 11, 12.5, 14].map((now) => choosePose(cat, { ...world, now }).column)
 	expect(new Set(columns).size).toBe(1)
 })
+
+test("a hungry cat begs instead of sitting, and always faces the visitor", () => {
+	const world = createWorld({})
+	const [cat] = world.cats
+	Object.assign(cat, { direction: -1, outfit: "hungry" })
+	const pose = choosePose(cat, world)
+	expect(pose).toMatchObject({ isFlipped: false, row: 8 })
+	expect(pose.column).toBeGreaterThanOrEqual(4)
+})
+
+test("a graduate looks up at its flying cap, and then the gown comes off", () => {
+	const world = createWorld({})
+	const [cat] = world.cats
+	Object.assign(cat, { act: "undress", actStart: world.now, outfit: "graduate" })
+	const columns = [0.1, 0.9, 1.1, 1.64, 3].map((time) => choosePose(cat, { ...world, now: world.now + time }).column)
+	expect(columns).toEqual([1, 1, 7, 0, 0])
+})

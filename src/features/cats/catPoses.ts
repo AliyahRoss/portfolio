@@ -1,12 +1,21 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
+import { limit } from "@/shared/numbers"
+import { caplessShare, dressSeconds, swapSeconds, tossSeconds, undressSeconds } from "./catClothes"
 import type { Cat, World } from "./catTypes"
+
+// *********************************************************************************************************************
+// Constants ***********************************************************************************************************
+// *********************************************************************************************************************
+/** How many pictures show a cat getting dressed, and the one where a graduate has everything on but its cap. */
+const dressSteps = 16
+const caplessStep = dressSteps * caplessShare
 
 // *********************************************************************************************************************
 // Types ***************************************************************************************************************
 // *********************************************************************************************************************
-/** A picture on the sprite sheet, which has 8 columns and 9 rows. */
+/** A picture on the sprite sheet, which has 8 columns and up to 14 rows. */
 export type Pose = { column: number, isFlipped: boolean, row: number }
 
 // *********************************************************************************************************************
@@ -22,7 +31,9 @@ export type Pose = { column: number, isFlipped: boolean, row: number }
 export function choosePose(cat: Cat, world: World): Pose {
 	const [row, column] = findPicture(cat, world)
 	const isAngryFromTheSide = cat.act === "hiss"
-	const isFacingVisitor = row === 0 || row === 3 || (row === 6 && !isAngryFromTheSide)
+	const isBegging = row === 8 && column >= 4
+	const isChanging = row >= 10
+	const isFacingVisitor = isBegging || isChanging || row === 0 || row === 3 || (row === 6 && !isAngryFromTheSide)
 	return { column, isFlipped: cat.direction < 0 && !isFacingVisitor, row }
 }
 
@@ -47,14 +58,20 @@ function findPicture(cat: Cat, world: World): readonly [row: number, column: num
 	const glareColumn = time < 0.9 ? 2 : 3
 	const swatColumn = Math.floor(time * 7) % 2 ? 5 : 7
 	const hissPicture = time < 0.7 ? [7, 7] as const : [6, swatColumn] as const
+	const begPicture = [8, 4 + Math.floor(time * 2.5) % 4] as const
+	const sitPicture = cat.outfit === "hungry" ? begPicture : [0, findGaze(cat, world)] as const
 	switch (cat.act) {
 		case "bat": return [5, Math.floor(time * 8) % 4]
 		case "belly": return [4, 2 + Math.floor(time * 5) % 4]
 		case "climb": return [8, Math.floor(time * 7) % 4]
+		case "cuddle": return [9, 6 + Math.floor(time * 0.8) % 2]
+		case "disrobe": return findStep(12, Math.floor(time / swapSeconds * dressSteps))
+		case "dress": return findStep(10, Math.floor(time / dressSeconds * dressSteps))
 		case "fall": return [7, findTurn(cat, time)]
 		// The cloud covers fighting cats
 		case "fight": return [6, 4]
 		case "glare": return [6, glareColumn]
+		case "groom": return [9, 2 + Math.floor(time * 3) % 2]
 		case "growl": return [7, 6]
 		case "held": return [6, Math.floor(time * 4) % 2]
 		case "hiss": return hissPicture
@@ -62,10 +79,16 @@ function findPicture(cat: Cat, world: World): readonly [row: number, column: num
 		case "land": return [7, 5]
 		case "loaf": return [4, loafBlink]
 		case "nap": return [4, 6 + Math.floor(time * 0.9) % 2]
+		case "nuzzle": return [9, Math.floor(time * 1.6) % 2]
+		// The two cats take turns
+		case "patty": return [9, 4 + (Math.floor(time * 4) + cat.order) % 2]
+		case "robe": return findStep(12, dressSteps - 1 - Math.floor(time / swapSeconds * dressSteps))
 		case "run": return [2, Math.floor(time * 17) % 8]
-		case "sit": return [0, findGaze(cat, world)]
+		case "sit": return sitPicture
 		case "stretch": return [5, stretchColumn]
 		case "sulk": return [6, 6]
+		case "toss": return findStep(10, caplessStep)
+		case "undress": return findStep(10, findUndressed(cat, time))
 		case "walk": return [1, Math.floor(time * 11) % 8]
 		case "wash": return [3, washSide + Math.floor(time * 6) % 4]
 		case "wiggle": return [5, 6 + Math.floor(time * 9) % 2]
@@ -95,6 +118,18 @@ function findGaze(cat: Cat, { isStill, mouse, now, size }: World) {
 }
 
 /**
+ * Finds the picture for one step of changing clothes. All the steps together take up two rows.
+ *
+ * @param row - The first of the two rows
+ * @param step - The step. The first and the last one are also used before and after.
+ * @returns The row and the column
+ */
+function findStep(row: number, step: number): readonly [row: number, column: number] {
+	const kept = limit(step, 0, dressSteps - 1)
+	return [row + Math.floor(kept / 8), kept % 8]
+}
+
+/**
  * Finds how far a falling cat has turned over. It paddles on its back first, then twists until its feet point down.
  *
  * @param cat - The cat
@@ -107,4 +142,18 @@ function findTurn({ jump }: Cat, time: number) {
 	if (progress < 0.68) return 2
 	if (progress < 0.8) return 3
 	return 4
+}
+
+/**
+ * Finds how far a cat is with taking off its clothes. A graduate throws its cap first and looks up at it.
+ *
+ * @param cat - The cat
+ * @param time - How long it has been at it
+ * @returns The step. Lower ones have fewer clothes on.
+ */
+function findUndressed({ outfit }: Cat, time: number) {
+	if (outfit !== "graduate") return dressSteps - 1 - Math.floor(time / undressSeconds.scholar * dressSteps)
+	if (time < tossSeconds) return caplessStep
+	const progress = (time - tossSeconds) / (undressSeconds.graduate - tossSeconds)
+	return caplessStep - 1 - Math.floor(progress * caplessStep)
 }

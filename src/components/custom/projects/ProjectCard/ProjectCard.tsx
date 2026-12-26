@@ -35,7 +35,7 @@ export function ProjectCard({ acronym, color, diagram, href, name, tools }: Proj
 	const title = href ? <CardLink href={href}>{fullName}</CardLink> : fullName
 
 	return (
-		<Panel as="article" color={color}>
+		<Panel as="article" color={color} outfit="scholar">
 			<div className={styles.card}>
 				{diagram && <div className={styles.drawing}><Diagram kind={diagram} /></div>}
 				<div className={styles.bottom}>

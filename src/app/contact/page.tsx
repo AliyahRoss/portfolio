@@ -10,6 +10,7 @@ import { Page } from "@/components/custom/layout/Page/Page"
 import { PageHeader } from "@/components/custom/layout/PageHeader/PageHeader"
 import { ContactForm } from "@/features/contact/ContactForm"
 import { site } from "@/shared/site"
+import styles from "./page.module.css"
 
 // *********************************************************************************************************************
 // Constants ***********************************************************************************************************
@@ -41,11 +42,13 @@ export default function ContactPage() {
 						me, and I’ll get back to you.
 					</p>
 				</PageHeader>
-				<Columns side={<ContactList links={links} title="Or reach me here" />}>
-					<Card>
-						<ContactForm email={site.email} />
-					</Card>
-				</Columns>
+				<div className={styles.content}>
+					<Columns side={<ContactList links={links} title="Or reach me here" />}>
+						<Card>
+							<ContactForm email={site.email} />
+						</Card>
+					</Columns>
+				</div>
 			</Page>
 			<SiteFooter sheet="Contact" title={site.name} />
 		</>

@@ -50,7 +50,7 @@ export function Board({ children }: BoardProps) {
 	const hints = isUsed || !buttonSpots ? [] : buttonSpots
 
 	return (
-		<Panel as="section" color="night">
+		<Panel as="section" color="night" outfit="scholar">
 			<div className={styles.board}>
 				<div className={styles.show}>
 					<div className={styles.stage} ref={stage}>

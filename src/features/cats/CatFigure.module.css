@@ -16,8 +16,7 @@
 }
 
 .picture {
-	background-repeat: no-repeat;
-	background-size: 800% 900%;
+	display: block;
 	height: 100%;
 	position: relative;
 	width: 100%;
@@ -125,6 +124,67 @@
 
 .frame[data-mood="hiss"] .picture {
 	animation: shake 90ms linear infinite;
+}
+
+/* The cap that a graduate throws in the air */
+.cap {
+	background-size: contain;
+	display: none;
+	height: 50%;
+	left: 25%;
+	position: absolute;
+	top: -4%;
+	width: 50%;
+	z-index: 1;
+}
+
+.frame[data-cat="Muffin"] .cap {
+	top: 10%;
+}
+
+.frame[data-mood="toss"] .cap,
+.frame[data-mood="undress"][data-wears="graduate"] .cap {
+	animation: toss 1s both;
+	display: block;
+}
+
+/* Two cats that get along */
+.love {
+	display: none;
+	left: 62%;
+}
+
+.frame[data-facing="left"] .love {
+	left: 38%;
+}
+
+.frame[data-mood="cuddle"] .love,
+.frame[data-mood="groom"] .love,
+.frame[data-mood="nuzzle"] .love {
+	animation: float 2.2s ease-out infinite;
+	display: block;
+}
+
+/* Slows down on the way up and speeds up on the way down */
+@keyframes toss {
+	0% {
+		animation-timing-function: cubic-bezier(0.2, 0.7, 0.5, 1);
+		transform: translateY(0);
+	}
+
+	50% {
+		animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.4);
+		transform: translate(16px, -170px) rotate(400deg);
+	}
+
+	88% {
+		opacity: 1;
+	}
+
+	100% {
+		opacity: 0;
+		transform: translate(46px, 50px) rotate(760deg);
+	}
 }
 
 @keyframes grow {

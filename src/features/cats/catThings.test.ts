@@ -46,3 +46,11 @@ test("things are not shown when there's no room", () => {
 	placeThings(things, createWorld({ things, walls: [wall] }), createRandom())
 	expect(things.map((thing) => thing.perch)).toEqual([null, null, null])
 })
+
+test("bowls stay off a narrow perch at the top, where all three cats need the room", () => {
+	const bottom = { ...shelf, key: {}, top: 2000 }
+	const top = { ...shelf, width: 700 }
+	const things = createThings()
+	placeThings(things, createWorld({ perches: [bottom, top], things }), createRandom())
+	expect(things.map((thing) => thing.perch)).toEqual([bottom.key, null, null])
+})

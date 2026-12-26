@@ -2,8 +2,11 @@
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
 import { useEffect, useState } from "react"
+import { joinNames } from "@/shared/classNames"
 import { listenFor, sendSignal } from "@/shared/signals"
 import styles from "./CatFigure.module.css"
+import { pictureSize } from "./catPicture"
+import { sharedSprites } from "./cats"
 
 // *********************************************************************************************************************
 // Types ***************************************************************************************************************
@@ -12,7 +15,6 @@ type CatFigureProps = {
 	name: string
 	onPet: () => void
 	sound: string
-	sprites: string
 }
 
 // *********************************************************************************************************************
@@ -25,7 +27,7 @@ type CatFigureProps = {
  * @param props - The cat's name, pictures and sound, and what else happens when it's petted
  * @returns The cat
  */
-export function CatFigure({ name, onPet, sound, sprites }: CatFigureProps) {
+export function CatFigure({ name, onPet, sound }: CatFigureProps) {
 	const [pets, setPets] = useState(0)
 	const _answer = () => {
 		setPets((count) => count + 1)
@@ -44,11 +46,19 @@ export function CatFigure({ name, onPet, sound, sprites }: CatFigureProps) {
 
 	return (
 		<div className={styles.frame} data-cat={name} hidden>
-			<div className={styles.picture} data-picture style={{ backgroundImage: `url(${sprites})` }} />
+			<canvas
+				aria-hidden="true"
+				className={styles.picture}
+				data-picture
+				height={pictureSize}
+				width={pictureSize}
+			/>
 			<div aria-hidden="true" className={styles.mood}>
 				<span className={styles.growl}>Grrrr</span>
 				<span className={styles.hiss}>HSSSS!</span>
 			</div>
+			<i aria-hidden="true" className={styles.cap} style={{ backgroundImage: `url(${sharedSprites.cap})` }} />
+			<i aria-hidden="true" className={joinNames(styles.heart, styles.love)} />
 			<button aria-label={`Pet ${name}`} className={styles.button} onClick={_pet} type="button" />
 			<div aria-live="polite">
 				{pets > 0 && <p className={styles.sound} key={pets}>{sound}</p>}

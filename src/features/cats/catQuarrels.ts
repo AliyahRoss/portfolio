@@ -19,7 +19,7 @@ const peacefulActs: readonly Act[] = ["belly", "glare", "held", "land"]
 /** How long the cats leave each other alone after a fight. */
 const peaceSeconds = 25
 
-/** Cats closer than this get angry, compared to the size of their pictures. It has to be less than calmRoom. */
+/** Cats closer than this get angry, compared to the size of their pictures. It has to be less than closeRoom. */
 const tooClose = 0.72
 
 // *********************************************************************************************************************
@@ -61,6 +61,7 @@ export function visit(cat: Cat, world: World) {
 	if (!isRestful(cat, perch, spot, world) || !isPathClear(perch, cat.spot, spot, world)) return false
 	startAct(cat, "walk", now, Infinity)
 	cat.goal = spot
+	cat.isPlaced = false
 	return true
 }
 
@@ -108,7 +109,7 @@ function faceEachOther([first, second]: readonly [Cat, Cat]) {
  * @returns The cats, if there are any
  */
 function findAngryPair({ cats, size }: World): readonly [Cat, Cat] | undefined {
-	const _isThere = (cat: Cat) => !cat.isHidden && !cat.jump && !peacefulActs.includes(cat.act)
+	const _isThere = (cat: Cat) => !cat.isFriendly && !cat.isHidden && !cat.jump && !peacefulActs.includes(cat.act)
 	const present = cats.filter(_isThere)
 	for (const cat of present) {
 		const other = present.find((neighbor) => {

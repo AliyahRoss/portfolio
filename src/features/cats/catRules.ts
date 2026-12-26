@@ -10,6 +10,9 @@ import type { Act, Cat, Perch, Point, World } from "./catTypes"
 /** How much room cats leave when they choose where to sit, compared to the size of their pictures. */
 export const calmRoom = 0.8
 
+/** How much room they leave when a page is too narrow for that. Any closer, and they would fight. */
+export const closeRoom = 0.75
+
 /** Where a cat's feet are in its picture, from the top. */
 export const feet = 0.645
 
@@ -19,8 +22,26 @@ const chaseReach = 520
 /** Where to look for a free spot, in cat sizes from the best one. The closest come first. */
 const nearbySteps = [0, 0.5, -0.5, 1, -1, 1.5, -1.5, 2, -2, 3, -3, 4, -4]
 
+/** A perch wider than this has room for three cats and their things, compared to the size of a cat's picture. */
+export const roomyWidth = 4
+
 /** What a cat does when it has no time for the cursor. */
-const upsetActs: readonly Act[] = ["belly", "fall", "fight", "glare", "growl", "held", "hiss", "land", "sulk"]
+const upsetActs: readonly Act[] = [
+	"belly",
+	"disrobe",
+	"dress",
+	"fall",
+	"fight",
+	"glare",
+	"growl",
+	"held",
+	"hiss",
+	"land",
+	"robe",
+	"sulk",
+	"toss",
+	"undress"
+]
 
 // *********************************************************************************************************************
 // Exports *************************************************************************************************************
@@ -34,7 +55,7 @@ const upsetActs: readonly Act[] = ["belly", "fall", "fight", "glare", "growl", "
  */
 export function chooseChaser(mouse: Point, cats: readonly Cat[]): Cat | undefined {
 	return cats
-		.filter((cat) => !isUpset(cat) && !cat.isFocused && !cat.isHidden && !cat.isInNook)
+		.filter((cat) => !isUpset(cat) && !cat.isFocused && !cat.isFriendly && !cat.isHidden && !cat.isInNook)
 		.sort((a, b) => measureDistance(a, mouse) - measureDistance(b, mouse))[0]
 }
 
@@ -53,6 +74,17 @@ export function findCatUnder(mouse: Point, { cats, size }: World) {
 }
 
 /**
+ * Finds the perch that belongs to a cat, like its own photo.
+ *
+ * @param cat - The cat
+ * @param perches - The perches to choose from
+ * @returns The perch, if there is one
+ */
+export function findHome(cat: Cat, perches: readonly Perch[]) {
+	return perches.find((perch) => perch.owner === cat.order)
+}
+
+/**
  * Finds the perch a cat is on.
  *
  * @param cat - The cat
@@ -60,7 +92,26 @@ export function findCatUnder(mouse: Point, { cats, size }: World) {
  * @returns The perch, unless it's gone from the page
  */
 export function findPerch(cat: Cat, perches: readonly Perch[]) {
+	if (cat.ledge && cat.ledge.key === cat.perch) return cat.ledge
 	return perches.find((perch) => perch.key === cat.perch)
+}
+
+/**
+ * Finds where on a perch a cat lands when someone drops it. It only moves over for another cat.
+ *
+ * @param cat - The cat
+ * @param perch - The perch
+ * @param wanted - How far along the perch it would land
+ * @param room - How far to stay from other cats, compared to the size of their pictures
+ * @param world - The page
+ * @returns The spot
+ */
+export function findGap(cat: Cat, perch: Perch, wanted: number, room: number, { cats, size }: World) {
+	const free = nearbySteps
+		.map((step) => keepOnPerch(perch, wanted + step * size, size))
+		.find((spot) => !hasNeighbor(cat, perch, spot, size * room, cats))
+	if (free === undefined) return keepOnPerch(perch, wanted, size)
+	return free
 }
 
 /**
@@ -148,7 +199,7 @@ export function isRestful(cat: Cat, perch: Perch, spot: number, world: World) {
 }
 
 /**
- * Checks whether a cat is too busy with its feelings to do anything else.
+ * Checks whether a cat is too busy with its feelings or its clothes to do anything else.
  *
  * @param cat - The cat
  * @returns Whether to leave it alone
@@ -200,7 +251,25 @@ export function nearestPerch(mouse: Point, perches: readonly Perch[]): Perch | u
 // Internal functions **************************************************************************************************
 // *********************************************************************************************************************
 /**
- * Checks whether another cat is already there, or on the way. Bowls and the litter box need room too.
+ * Checks whether another cat is already there, or on the way.
+ *
+ * @param cat - The cat that wants the spot
+ * @param perch - The perch
+ * @param spot - How far along the perch
+ * @param distance - How far to stay from other cats
+ * @param cats - All the cats
+ * @returns Whether there's a cat
+ */
+function hasNeighbor(cat: Cat, perch: Perch, spot: number, distance: number, cats: readonly Cat[]) {
+	const neighbor = cats.find((other) => {
+		const place = other.goal === null ? other.spot : other.goal
+		return other !== cat && other.perch === perch.key && Math.abs(place - spot) <= distance
+	})
+	return Boolean(neighbor)
+}
+
+/**
+ * Checks whether a spot belongs to another cat, or has one on it or on the way. Bowls and the litter box need room too.
  *
  * @param cat - The cat that wants the spot
  * @param perch - The perch
@@ -213,11 +282,8 @@ function isTaken(cat: Cat, perch: Perch, spot: number, room: number, { cats, siz
 	const thing = things.find(({ perch: key, reach, share }) => {
 		return key === perch.key && Math.abs(share * perch.width - spot) < size * (reach + 0.24)
 	})
-	const neighbor = cats.find((other) => {
-		const place = other.goal === null ? other.spot : other.goal
-		return other !== cat && other.perch === perch.key && Math.abs(place - spot) <= size * room
-	})
-	return Boolean(neighbor || thing)
+	const isForeign = perch.owner !== null && perch.owner !== cat.order
+	return isForeign || Boolean(thing) || hasNeighbor(cat, perch, spot, size * room, cats)
 }
 
 /**

@@ -36,7 +36,7 @@ test("a toy keeps the speed of the hand that throws it", () => {
 })
 
 test("a toy at the end of a perch turns around, or falls if something can catch it", () => {
-	const lower = { key: {}, left: 0, top: 700, width: 1200 }
+	const lower = { key: {}, left: 0, outfit: null, owner: null, top: 700, width: 1200 }
 	const { toy, world } = holdYarn(600, 400)
 	const _rollOff = (page: World) => {
 		Object.assign(toy, { hand: null, perch: shelf.key, spot: 990, state: "resting", vx: 400 })
