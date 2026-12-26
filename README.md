@@ -14,7 +14,7 @@ On the site you can:
 The code is public, so it's part of the portfolio too. I wanted the site itself to show how I work: organized, tested, and
 with a bit of fun hidden inside.
 
-**Status:** being built. Some texts and photos are still placeholders.
+**Status:** being built. One photo is still missing.
 
 ## Structure
 

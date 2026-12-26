@@ -47,6 +47,13 @@ export const posts: readonly [Post, ...Post[]] = [
 		],
 		title: "Meet the kitties"
 	},
-	{ Body: Hobbies, photos: [{ alt: "Hobby photo" }], title: "When I’m not soldering" },
+	{
+		Body: Hobbies,
+		photos: [
+			{ ...photos.clayFlowers, position: "center 30%" },
+			{ ...photos.ceramicPainting, position: "center 80%" }
+		],
+		title: "When I’m not soldering"
+	},
 	{ Body: Lately, photos: [{ alt: "Anything I like" }], title: "Lately" }
 ]
