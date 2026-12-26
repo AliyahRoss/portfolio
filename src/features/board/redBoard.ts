@@ -12,9 +12,9 @@ import {
 	createVoxelMesh,
 	fillBox,
 	scatter,
-	type Part,
 	type Voxels
-} from "./voxels"
+} from "@/shared/voxels"
+import type { Part } from "./boardParts"
 
 // *********************************************************************************************************************
 // Constants ***********************************************************************************************************

@@ -1,7 +1,7 @@
 // *********************************************************************************************************************
 // Constants ***********************************************************************************************************
 // *********************************************************************************************************************
-/** A press that moves further than this many pixels turns the board instead. */
+/** A press that moves further than this many pixels is a drag instead. */
 const steadyHand = 5
 
 // *********************************************************************************************************************
@@ -10,7 +10,7 @@ const steadyHand = 5
 type Finger = { x: number, y: number }
 
 type Gestures = {
-	/** The mouse moved over the board without pressing anything. */
+	/** The mouse moved over the canvas without pressing anything. */
 	onHover: (x: number, y: number) => void
 	/** Two fingers moved: how much further apart they are, where they are now, and how far they went. */
 	onPinch: (growth: number, middle: Finger, moved: Finger) => void
@@ -69,7 +69,7 @@ export function watchGestures(canvas: HTMLElement, gestures: Gestures, signal: A
 	canvas.addEventListener("pointerdown", _onDown, { signal })
 	canvas.addEventListener("pointermove", _onMove, { signal })
 	canvas.addEventListener("pointerup", _onUp, { signal })
-	// One finger still scrolls the page up and down, but two fingers belong to the board
+	// One finger still scrolls the page up and down, but two fingers belong to the canvas
 	canvas.addEventListener("touchstart", (event) => {
 		if (event.touches.length > 1) event.preventDefault()
 	}, { passive: false, signal })
@@ -81,7 +81,7 @@ export function watchGestures(canvas: HTMLElement, gestures: Gestures, signal: A
 /**
  * Finds the middle of all fingers, and how far apart the first two are.
  *
- * @param fingers - The fingers on the board
+ * @param fingers - The fingers on the canvas
  * @returns The middle and the distance
  */
 function measureFingers(fingers: ReadonlyMap<number, Finger>) {

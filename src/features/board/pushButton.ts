@@ -3,7 +3,8 @@
 // *********************************************************************************************************************
 import { Group, type Object3D } from "three"
 import { boardColors } from "./boardColors"
-import { addVoxel, createVoxelMesh, fillBox, type Part, type Spot, type Voxels } from "./voxels"
+import { addVoxel, createVoxelMesh, fillBox, type Spot, type Voxels } from "@/shared/voxels"
+import type { Part } from "./boardParts"
 
 // *********************************************************************************************************************
 // Types ***************************************************************************************************************

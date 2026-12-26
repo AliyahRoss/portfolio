@@ -10,7 +10,6 @@ import {
 	MeshBasicMaterial,
 	MeshLambertMaterial
 } from "three"
-import type { boardParts } from "./boardParts"
 
 // *********************************************************************************************************************
 // Constants ***********************************************************************************************************
@@ -21,12 +20,9 @@ const neighbors: readonly Spot[] = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0]
 // *********************************************************************************************************************
 // Types ***************************************************************************************************************
 // *********************************************************************************************************************
-/** The name of a mesh says which part of the board it belongs to. */
-export type Part = keyof typeof boardParts | "buttons"
-
 export type Spot = readonly [x: number, y: number, z: number]
 
-type Paint = (...spot: Spot) => string
+export type Paint = (...spot: Spot) => string
 
 /** Small cubes, each with a color. */
 export type Voxels = Map<string, { color: string, spot: Spot }>
@@ -66,16 +62,16 @@ export function addVoxel(voxels: Voxels, spot: Spot, color: string) {
 /**
  * Creates one solid block, for large parts that don't need cubes.
  *
- * @param part - The part of the board it belongs to
+ * @param name - What it's part of
  * @param size - The width, height and depth
  * @param at - The place of its center
  * @param color - The color
  * @returns The block
  */
-export function createSlab(part: Part, size: Spot, at: Spot, color: string) {
+export function createSlab(name: string, size: Spot, at: Spot, color: string) {
 	const slab = new Mesh(new BoxGeometry(...size), new MeshLambertMaterial({ color }))
 	slab.castShadow = true
-	slab.name = part
+	slab.name = name
 	slab.position.set(...at)
 	slab.receiveShadow = true
 	return slab
@@ -84,15 +80,15 @@ export function createSlab(part: Part, size: Spot, at: Spot, color: string) {
 /**
  * Creates a block that always looks lit, like a small lamp.
  *
- * @param part - The part of the board it belongs to
+ * @param name - What it's part of
  * @param size - The width, height and depth
  * @param at - The place of its center
  * @param color - The color
  * @returns The block
  */
-export function createLamp(part: Part, size: Spot, at: Spot, color: string) {
+export function createLamp(name: string, size: Spot, at: Spot, color: string) {
 	const lamp = new Mesh(new BoxGeometry(...size), new MeshBasicMaterial({ color }))
-	lamp.name = part
+	lamp.name = name
 	lamp.position.set(...at)
 	return lamp
 }
@@ -101,10 +97,10 @@ export function createLamp(part: Part, size: Spot, at: Spot, color: string) {
  * Turns cubes into one mesh. Cubes with neighbors on every side can't be seen, so they're left out.
  *
  * @param voxels - The cubes
- * @param part - The part of the board they belong to
+ * @param name - What they're part of
  * @returns The mesh
  */
-export function createVoxelMesh(voxels: Voxels, part: Part) {
+export function createVoxelMesh(voxels: Voxels, name: string) {
 	const visible = [...voxels.values()].filter(({ spot }) => !isBuried(voxels, spot))
 	const mesh = new InstancedMesh(cube, new MeshLambertMaterial(), visible.length)
 	const place = new Matrix4()
@@ -115,7 +111,7 @@ export function createVoxelMesh(voxels: Voxels, part: Part) {
 		mesh.setColorAt(index, new Color(color).multiplyScalar(shade))
 	}
 	mesh.castShadow = true
-	mesh.name = part
+	mesh.name = name
 	mesh.receiveShadow = true
 	return mesh
 }

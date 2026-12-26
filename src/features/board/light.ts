@@ -3,7 +3,7 @@
 // *********************************************************************************************************************
 import { Color, PointLight, type MeshLambertMaterial } from "three"
 import type { lightColors } from "./boardColors"
-import { createVoxelMesh, type Spot, type Voxels } from "./voxels"
+import { createVoxelMesh, type Spot, type Voxels } from "@/shared/voxels"
 
 // *********************************************************************************************************************
 // Types ***************************************************************************************************************

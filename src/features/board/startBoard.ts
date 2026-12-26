@@ -2,10 +2,11 @@
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
 import type { Object3D } from "three"
+import { watchGestures } from "@/shared/gestures"
 import { prefersStillness } from "@/shared/motion"
+import { slide, zoomAt } from "@/shared/pictureZoom"
 import { sendSignal } from "@/shared/signals"
-import { slide, zoomAt, type Look } from "./boardCamera"
-import { watchGestures } from "./boardGestures"
+import type { Look } from "./boardCamera"
 import { boardParts, findPart } from "./boardParts"
 import {
 	boardButtons,

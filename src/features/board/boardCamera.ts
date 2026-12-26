@@ -1,7 +1,7 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
-import { limit } from "@/shared/numbers"
+import type { Zoomed } from "@/shared/pictureZoom"
 
 // *********************************************************************************************************************
 // Constants ***********************************************************************************************************
@@ -27,22 +27,15 @@ const corners = boxes.map(({ from: [left, bottom, back], to: [right, top, front]
 /** The middle of the board, which it turns around. */
 export const middle: Place = [0, 0, -2]
 
-const mostZoom = 5
-
 // *********************************************************************************************************************
 // Types ***************************************************************************************************************
 // *********************************************************************************************************************
 /** How the visitor is looking at the board. */
-export type Look = {
+export type Look = Zoomed & {
 	/** How far the board is tipped forward, in radians. */
 	pitch: number
-	/** How far the zoomed picture is moved to the left and up. At zoom 3, both go from 0 to 2. */
-	x: number
-	y: number
 	/** How far the board is turned, in radians. */
 	yaw: number
-	/** 1 shows the whole board. */
-	zoom: number
 }
 
 type Place = readonly [x: number, y: number, z: number]
@@ -80,35 +73,6 @@ export function fitDistance(look: Pick<Look, "pitch" | "yaw">, aspect: number, s
 		return measure(corner, from) + reach / slope
 	})
 	return Math.max(...distances)
-}
-
-/**
- * Moves the zoomed picture, without showing anything outside of it.
- *
- * @param look - How the visitor is looking at the board
- * @param across - How far to move to the right. 1 is the width of the picture.
- * @param down - How far to move down. 1 is the height of the picture.
- * @returns The new look
- */
-export function slide(look: Look, across: number, down: number): Look {
-	const most = look.zoom - 1
-	return { ...look, x: limit(look.x - across, 0, most), y: limit(look.y - down, 0, most) }
-}
-
-/**
- * Zooms in or out, and keeps one place where it is.
- *
- * @param look - How the visitor is looking at the board
- * @param factor - How much larger the board gets
- * @param spot - The place that stays, from 0 to 1 across and down
- * @returns The new look
- */
-export function zoomAt(look: Look, factor: number, spot: { x: number, y: number }) {
-	const zoom = limit(look.zoom * factor, 1, mostZoom)
-	const growth = zoom / look.zoom
-	const x = (look.x + spot.x) * growth - spot.x
-	const y = (look.y + spot.y) * growth - spot.y
-	return slide({ ...look, x, y, zoom }, 0, 0)
 }
 
 // *********************************************************************************************************************

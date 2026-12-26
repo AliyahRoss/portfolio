@@ -5,7 +5,7 @@ import { Group } from "three"
 import { boardColors, lightColors } from "./boardColors"
 import { createLight } from "./light"
 import { createPushButton } from "./pushButton"
-import { addLine, addVoxel, createSlab, createVoxelMesh, fillBox, type Spot, type Voxels } from "./voxels"
+import { addLine, addVoxel, createSlab, createVoxelMesh, fillBox, type Spot, type Voxels } from "@/shared/voxels"
 
 // *********************************************************************************************************************
 // Constants ***********************************************************************************************************
