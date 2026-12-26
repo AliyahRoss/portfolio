@@ -48,7 +48,6 @@ const supplyRows = [
 	{ count: 4, left: 221 }
 ]
 
-const ticks = [0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330]
 const vanes = [30, 90, 150, 210, 270, 330]
 
 // *********************************************************************************************************************
@@ -63,26 +62,20 @@ type KibbleProps = {
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
 /**
- * A look inside my pet feeder: at mealtime the controller turns a wheel, and one portion falls into the bowl.
+ * A look inside my pet feeder: a motor turns a wheel, and a beam of light checks that food really fell into the bowl.
  *
  * @returns The drawing
  */
 export function PetFeeder() {
-	const label = "A look inside the pet feeder. At seven o’clock the controller turns a wheel, and one portion of food "
-		+ "falls into the bowl."
+	const label = "A look inside the pet feeder. The controller turns a wheel, and a beam of light checks that food "
+		+ "fell into the bowl. If nothing fell, the wheel backs up and tries again."
 
 	return (
 		<Drawing height={230} label={label}>
-			<circle className={styles.clock} cx="40" cy="40" r="30" />
-			{ticks.map((angle) => (
-				<path className={styles.tick} d="M40 13 v2" key={angle} transform={`rotate(${angle} 40 40)`} />
-			))}
-			<path className={styles.part} d="M40 20 V40 L32.5 53" />
-			<path className={styles.signal} d="M40 72 V95 M35 90 l5 6 l5 -6" />
-			<path className={styles.legs} d="M9 107 H71 M9 114 H71 M9 121 H71 M9 128 H71 M9 135 H71" />
-			<rect className={styles.chip} height="40" rx="4" width="52" x="14" y="101" />
-			<text className={styles.name} textAnchor="middle" x="40" y="126">STM32</text>
-			<path className={styles.signal} d="M76 121 H200 M194 116 l6 5 l-6 5" />
+			<path className={styles.legs} d="M9 46 H71 M9 53 H71 M9 60 H71 M9 67 H71 M9 74 H71" />
+			<rect className={styles.chip} height="40" rx="4" width="52" x="14" y="40" />
+			<text className={styles.name} textAnchor="middle" x="40" y="65">STM32</text>
+			<path className={styles.signal} d="M76 60 H156 V121 H200 M194 116 l6 5 l-6 5" />
 			<rect height="8" rx="4" width="116" x="178" y="8" />
 			{supplyRows.map(({ count, left }, row) => Array.from({ length: count }, (_, index) => (
 				<Kibble key={`${row} ${index}`} x={left + index * 9.5} y={36 + row * 8.2} />
@@ -95,10 +88,14 @@ export function PetFeeder() {
 			))}
 			<circle cx="236" cy="120" r="5" />
 			<path className={styles.signal} d="M270 101 a39 39 0 0 1 0 38 M279 133 l-9 7 l-2 -11" />
+			<path className={styles.beam} d="M216 169 H256" />
+			<path className={styles.sensor} d="M206 162 h10 v14 h-10 z M256 162 h10 v14 h-10 z" />
+			<path className={styles.signal} d="M202 169 H40 V86 M35 92 l5 -6 l5 6" />
 			<path className={styles.bowl} d="M184 202 H288 L278 224 H194 Z" />
-			<text className={styles.name} x="80" y="44">1. It’s 7 o’clock</text>
-			<text className={styles.name} x="78" y="111">2. The motor turns</text>
-			<text className={styles.name} x="78" y="196">3. One portion</text>
+			<text className={styles.name} x="0" y="26">1. The motor turns</text>
+			<text className={styles.name} x="50" y="160">2. A beam checks</text>
+			<text className={styles.name} x="0" y="198">3. Nothing fell?</text>
+			<text className={styles.name} x="14" y="215">Back up, try again</text>
 		</Drawing>
 	)
 }

@@ -17,7 +17,7 @@
 	stroke-width: 1px;
 }
 
-/* A dark edge, so the voice stands out from the noise */
+/* A dark edge, so the clean sound stands out from the noise */
 .gap {
 	stroke: var(--panel-wine);
 	stroke-width: 5px;
@@ -27,7 +27,7 @@
 	stroke: var(--accent);
 }
 
-.voice {
+.kept {
 	fill: var(--accent);
 }
 
@@ -39,6 +39,12 @@
 	fill: none;
 	stroke: var(--drawing-quiet);
 	stroke-dasharray: 2 2;
+}
+
+.limit {
+	stroke: var(--text);
+	stroke-dasharray: 3 3;
+	stroke-width: 1.5px;
 }
 
 .line {

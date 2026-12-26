@@ -11,8 +11,7 @@ import { ProjectGrid } from "@/components/custom/home/ProjectGrid/ProjectGrid"
 import { ProjectIndex } from "@/components/custom/home/ProjectIndex/ProjectIndex"
 import { ProjectCard } from "@/components/custom/projects/ProjectCard/ProjectCard"
 import { photos } from "@/content/photos"
-import { catText } from "@/content/placeholder"
-import { projects, projectsWithPages } from "@/content/projects/projects"
+import { mainProjects, projects } from "@/content/projects/projects"
 import { TestPoint } from "@/features/easterEggs/TestPoint"
 import { site } from "@/shared/site"
 import styles from "./page.module.css"
@@ -20,7 +19,9 @@ import styles from "./page.module.css"
 // *********************************************************************************************************************
 // Constants ***********************************************************************************************************
 // *********************************************************************************************************************
-const smallProjects = projects.filter(({ details }) => !details)
+const smallProjects = projects
+	.filter((project) => !mainProjects.includes(project))
+	.map(({ name, slug, tools }) => ({ href: `/projects/${slug}`, name, tools }))
 
 // *********************************************************************************************************************
 // Exports *************************************************************************************************************
@@ -50,7 +51,7 @@ export default function HomePage() {
 						</div>
 					</Hero>
 					<ProjectGrid more={<ProjectIndex projects={smallProjects} />}>
-						{projectsWithPages.map(({ acronym, color, diagram, name, slug, tools }) => (
+						{mainProjects.map(({ acronym, color, diagram, name, slug, tools }) => (
 							<ProjectCard
 								acronym={acronym}
 								color={color}
@@ -64,7 +65,13 @@ export default function HomePage() {
 					</ProjectGrid>
 				</div>
 				<AboutSummary photo={<Photo {...photos.graduationDiploma} isBlock ratio="4 / 3" sizes="(max-width: 900px) 100vw, 560px" />}>
-					<p>{catText(5)}</p>
+					<p>
+						I’m Aliyah, a computer engineer who likes working close to the hardware. I design digital
+						logic for FPGAs, write the firmware that runs alongside it, and test both until I know what
+						they’re really doing. I graduated from the University of Texas at Arlington in 2026 with a
+						minor in History, and I’m as curious about how things came to be as I am about how they
+						work. At home I have three cats: Kaneki, Lady and Muffin.
+					</p>
 				</AboutSummary>
 			</main>
 			<SiteFooter sheet="Home" />

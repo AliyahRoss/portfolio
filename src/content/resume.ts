@@ -1,7 +1,6 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
-import { catText } from "@/content/placeholder"
 import { i2cController } from "@/content/projects/i2cController"
 import { operatingSystem } from "@/content/projects/operatingSystem"
 import { petFeeder } from "@/content/projects/petFeeder"
@@ -30,11 +29,57 @@ export const resume = {
 	],
 	headline: "Computer engineer: FPGA, SoC, embedded systems and hardware validation",
 	projects: [
-		{ bullets: [catText(1), catText(2), catText(3)], project: riscvProcessor },
-		{ bullets: [catText(1), catText(2), catText(3)], project: i2cController },
-		{ bullets: [catText(1), catText(2), catText(3)], project: operatingSystem },
-		{ bullets: [catText(1), catText(2), catText(3)], project: seniorDesign },
-		{ bullets: [catText(2)], project: petFeeder }
+		{
+			bullets: [
+				"Built a 32-bit processor in SystemVerilog with five pipeline stages, 32 registers and 128 "
+					+ "KiB of dual-port memory.",
+				"Implemented forwarding, load-use stalls and branch flushes, so that overlapping "
+					+ "instructions still give the right results.",
+				"Debugged it on the FPGA with Vivado ILA by tracing the program counter, datapath and "
+					+ "control signals."
+			],
+			project: riscvProcessor
+		},
+		{
+			bullets: [
+				"Designed an I2C controller as an AXI4-Lite peripheral, with memory-mapped registers and "
+					+ "separate 15-byte send and receive buffers.",
+				"Wrote the state machine for start and stop, addressing, reads, writes, acknowledgments and "
+					+ "transfers of several bytes.",
+				"Found and fixed a one-clock delay in the buffer readback, then confirmed from Linux that "
+					+ "all 15 test bytes came back in order."
+			],
+			project: i2cController
+		},
+		{
+			bullets: [
+				"Implemented task creation, context switching and scheduling with eight priority levels on "
+					+ "an ARM Cortex-M4F, in C and assembly.",
+				"Added semaphores, mutexes, a memory allocator, and memory protection that isolates each "
+					+ "task’s stack.",
+				"Built a UART command line for inspecting and controlling tasks, with diagnostics for four "
+					+ "kinds of processor faults."
+			],
+			project: operatingSystem
+		},
+		{
+			bullets: [
+				"Led the technical work on the hardware and firmware of a wireless system with many devices, "
+					+ "alongside frontend and backend teams.",
+				"Implemented TDMA scheduling with a coordinator, assigned time slots and requests for "
+					+ "missing messages.",
+				"Tested stability, range and interference, contributed to the circuit board layout in KiCad, "
+					+ "and documented the results."
+			],
+			project: seniorDesign
+		},
+		{
+			bullets: [
+				"Wrote bare-metal C for an STM32 that drives the dispenser motor, checks a beam sensor, and "
+					+ "reverses and retries when food jams."
+			],
+			project: petFeeder
+		}
 	],
 	skills: [
 		{

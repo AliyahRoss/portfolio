@@ -5,7 +5,7 @@ import { existsSync, globSync, readFileSync, statSync } from "node:fs"
 import { describe, expect, test } from "vitest"
 import { photos } from "@/content/photos"
 import { areas } from "@/content/projects/projectType"
-import { findNextProject, findProject, projects, projectsWithPages } from "@/content/projects/projects"
+import { findNextProject, findProject, mainProjects, projects, projectsWithPages } from "@/content/projects/projects"
 import { findHiddenData } from "../scripts/cleanPhoto.ts"
 
 // *********************************************************************************************************************
@@ -30,8 +30,8 @@ describe("projects", () => {
 		expect(findProject(project.slug)).toBe(project)
 	})
 
-	test("the first four have a drawing and their own page", () => {
-		for (const project of projects.slice(0, 4)) {
+	test("the ones on the home page have a drawing and their own page", () => {
+		for (const project of mainProjects) {
 			expect(project.details, project.name).toBeDefined()
 			expect(project.diagram, project.name).toBeDefined()
 		}

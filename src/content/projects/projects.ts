@@ -34,7 +34,7 @@ export function findNextProject(slug: string) {
 	return projectsWithPages[(index + 1) % projectsWithPages.length]
 }
 
-/** Every project, in the order the site shows them. The first four get a block on the home page. */
+/** Every project, in the order the site shows them. */
 export const projects: readonly Project[] = [
 	riscvProcessor,
 	i2cController,
@@ -44,6 +44,9 @@ export const projects: readonly Project[] = [
 	noiseReduction,
 	digitalLogicLabs
 ]
+
+/** The ones that get a block on the home page. */
+export const mainProjects = projects.slice(0, 4)
 
 /** The projects with enough to fill their own page. */
 export const projectsWithPages = projects.filter((project) => project.details)

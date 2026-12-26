@@ -8,7 +8,6 @@ import { ContactList } from "@/components/custom/contact/ContactList/ContactList
 import { Columns } from "@/components/custom/layout/Columns/Columns"
 import { Page } from "@/components/custom/layout/Page/Page"
 import { PageHeader } from "@/components/custom/layout/PageHeader/PageHeader"
-import { catText } from "@/content/placeholder"
 import { ContactForm } from "@/features/contact/ContactForm"
 import { site } from "@/shared/site"
 
@@ -37,7 +36,10 @@ export default function ContactPage() {
 		<>
 			<Page>
 				<PageHeader title="Get in touch">
-					<p>{catText(2)}</p>
+					<p>
+						Have a job in mind, a question about a project, or a strong opinion about cats? Write to
+						me, and I’ll get back to you.
+					</p>
 				</PageHeader>
 				<Columns side={<ContactList links={links} title="Or reach me here" />}>
 					<Card>

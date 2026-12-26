@@ -1,7 +1,6 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
-import { catText } from "@/content/placeholder"
 import type { Project } from "./projectType"
 
 // *********************************************************************************************************************
@@ -13,10 +12,32 @@ export const i2cController: Project = {
 	details: {
 		photos: [],
 		sections: [
-			{ text: catText(4), title: "What I built" },
-			{ text: catText(3), title: "The hard part" },
-			{ text: catText(3), title: "How I tested it" },
-			{ text: catText(2), title: "The history" }
+			{
+				text: "I2C is a simple way for chips to talk over two wires: one for the clock and one for "
+					+ "data. I designed a controller that handles the whole conversation, from the start signal "
+					+ "and the address to the reply after every byte. To the processor it looks like a few memory "
+					+ "addresses, so a program on Linux can use it by reading and writing them. Two small buffers "
+					+ "hold up to 15 bytes in each direction.",
+				title: "What I built"
+			},
+			{
+				text: "My favorite bug was exactly one clock cycle long. Bytes coming back out of the buffer "
+					+ "were read a moment too early, so the data was off. Once I accounted for that single cycle, "
+					+ "all 15 test bytes came back in order.",
+				title: "The hard part"
+			},
+			{
+				text: "I tested it from both ends. From Linux, I wrote bytes into the controller and read "
+					+ "them back. On the board, I watched the clock and data lines with an oscilloscope and a "
+					+ "logic analyzer, and looked inside the FPGA with Vivado’s ILA.",
+				title: "How I tested it"
+			},
+			{
+				text: "Philips came up with I2C in 1982 so the chips inside a TV could talk without a mess "
+					+ "of wiring. More than forty years later, it’s still one of the first things to look for on a "
+					+ "circuit board.",
+				title: "The history"
+			}
 		],
 		specs: [
 			{ label: "Language", value: "SystemVerilog" },
@@ -29,6 +50,8 @@ export const i2cController: Project = {
 	diagram: "oscilloscope",
 	name: "I2C controller",
 	slug: "i2c-controller",
-	summary: catText(2),
+	summary: "A piece of hardware that lets a Linux system talk to small chips, like sensors, over just two "
+		+ "wires. I designed it, put it on a Zynq board, connected it to an MCP23008, a chip that adds extra pins, "
+		+ "and followed the signals with an oscilloscope.",
 	tools: ["SystemVerilog", "Zynq", "AXI4-Lite", "Linux"]
 }

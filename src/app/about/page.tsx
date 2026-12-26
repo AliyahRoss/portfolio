@@ -10,7 +10,6 @@ import { Columns } from "@/components/custom/layout/Columns/Columns"
 import { Page } from "@/components/custom/layout/Page/Page"
 import { PageHeader } from "@/components/custom/layout/PageHeader/PageHeader"
 import { photos } from "@/content/photos"
-import { catText } from "@/content/placeholder"
 import { posts } from "@/content/posts/posts"
 import { certificate } from "@/content/resume"
 import { TodayInHistory } from "@/features/live/TodayInHistory"
@@ -44,7 +43,10 @@ export default function AboutPage() {
 		<>
 			<Page>
 				<PageHeader title="Off the bench">
-					<p>{catText(3)}</p>
+					<p>
+						This is the part of the site without circuit diagrams. Here’s a bit about who I am when I’m
+						not holding a probe. The cats are in charge of this page, so please be polite.
+					</p>
 				</PageHeader>
 				<div className={styles.latest}>
 					<Columns side={side}>

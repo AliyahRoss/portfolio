@@ -4,8 +4,8 @@
 
 .bowl,
 .chip,
-.clock,
 .part,
+.sensor,
 .signal,
 .wheel {
 	fill: none;
@@ -15,7 +15,7 @@
 	stroke-width: 2.4px;
 }
 
-.clock,
+.sensor,
 .wheel {
 	fill: var(--tint);
 }
@@ -38,9 +38,10 @@
 	stroke-width: 3px;
 }
 
-.tick {
-	stroke: var(--text);
-	stroke-width: 1.6px;
+.beam {
+	stroke: var(--accent);
+	stroke-dasharray: 4 3;
+	stroke-width: 2px;
 }
 
 .kibble {

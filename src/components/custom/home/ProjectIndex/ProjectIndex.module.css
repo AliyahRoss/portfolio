@@ -9,7 +9,7 @@
 	border-top: 1px solid var(--divider);
 	display: grid;
 	gap: 0 var(--space-5);
-	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 200px;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 	min-height: 60px;
 	padding: var(--space-3) 0;
 }

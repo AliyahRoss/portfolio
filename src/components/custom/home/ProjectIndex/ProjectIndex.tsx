@@ -10,7 +10,7 @@ import styles from "./ProjectIndex.module.css"
 // *********************************************************************************************************************
 type ProjectIndexProps = {
 	projects: readonly {
-		link?: { href: string, label: string }
+		href: string
 		name: string
 		tools: readonly string[]
 	}[]
@@ -20,7 +20,7 @@ type ProjectIndexProps = {
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
 /**
- * A short list of my smaller projects, under a shelf.
+ * A short list of my smaller projects, under a shelf. Each name leads to the project's page.
  *
  * @param props - The projects
  * @returns The list
@@ -30,11 +30,10 @@ export function ProjectIndex({ projects }: ProjectIndexProps) {
 		<div>
 			<div className={styles.shelf}><BlockSides /></div>
 			<ul>
-				{projects.map(({ link, name, tools }) => (
+				{projects.map(({ href, name, tools }) => (
 					<li className={styles.project} key={name}>
-						<h3 className={styles.name}>{name}</h3>
+						<h3 className={styles.name}><TextLink href={href} isStandalone>{name}</TextLink></h3>
 						<p className={styles.tools}>{tools.join(", ")}</p>
-						{link && <TextLink href={link.href} isStandalone>{link.label}</TextLink>}
 					</li>
 				))}
 			</ul>

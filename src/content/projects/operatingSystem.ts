@@ -1,7 +1,6 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
-import { catText } from "@/content/placeholder"
 import type { Project } from "./projectType"
 
 // *********************************************************************************************************************
@@ -15,10 +14,34 @@ export const operatingSystem: Project = {
 		boardText: "I built this board to prove that the operating system works on real hardware.",
 		photos: [],
 		sections: [
-			{ text: catText(4), title: "What I built" },
-			{ text: catText(3), title: "The hard part" },
-			{ text: catText(3), title: "How I tested it" },
-			{ text: catText(2), title: "The history" }
+			{
+				text: "This project started from a framework we got in class, and I wrote the parts that "
+					+ "make it an operating system. It creates tasks, switches between them, and gives each one a "
+					+ "turn based on eight priority levels. Tasks can share things safely with semaphores and "
+					+ "mutexes, and memory protection keeps them out of each other’s space. There’s also a small "
+					+ "command line for looking at the tasks and controlling them while they run.",
+				title: "What I built"
+			},
+			{
+				text: "Switching tasks means stopping one in the middle of its work and bringing it back "
+					+ "later as if nothing happened. Every register has to be exactly where the task left it, and "
+					+ "that part is written in assembly. If one is off, the crash often shows up somewhere else "
+					+ "entirely.",
+				title: "The hard part"
+			},
+			{
+				text: "I built a board with lights and buttons, and gave the tasks something you can see. If "
+					+ "a light stops flashing on time, a task isn’t getting its turn. For everything a light can’t "
+					+ "show, the system reports over a serial cable, and it explains what happened when a task "
+					+ "does something it shouldn’t.",
+				title: "How I tested it"
+			},
+			{
+				text: "During the Apollo 11 landing, the guidance computer had more work than it could "
+					+ "handle. It dropped the less important jobs, kept the critical ones running, and the landing "
+					+ "went on. Priorities matter.",
+				title: "The history"
+			}
 		],
 		specs: [
 			{ label: "Languages", value: "C, ARM assembly" },
@@ -31,6 +54,9 @@ export const operatingSystem: Project = {
 	diagram: "taskTimeline",
 	name: "Real-time operating system",
 	slug: "real-time-operating-system",
-	summary: catText(2),
+	summary: "An operating system I built on bare metal, down to the assembly that switches between tasks. "
+		+ "It schedules by priority, with semaphores, mutexes and its own memory allocator, and it uses the "
+		+ "processor’s memory protection to keep one bad task from taking down the rest. It even has its own "
+		+ "command line.",
 	tools: ["C", "ARM assembly", "TM4C123GH6PM"]
 }
