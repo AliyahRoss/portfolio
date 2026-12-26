@@ -1,0 +1,75 @@
+/* The title and the poses on the left, the cat on the right. The cat takes the height that's left on the screen. */
+.studio {
+	column-gap: var(--space-8);
+	display: grid;
+	grid-template-areas: "title show" "poses show";
+	grid-template-columns: minmax(260px, 1fr) minmax(0, 1.8fr);
+	grid-template-rows: auto minmax(0, 1fr);
+	padding-bottom: var(--space-4);
+	row-gap: var(--space-5);
+}
+
+.show {
+	display: grid;
+	grid-area: show;
+	grid-template-columns: minmax(0, 1fr);
+	grid-template-rows: auto minmax(120px, 1fr) auto;
+	justify-items: center;
+	max-height: 820px;
+}
+
+.stage {
+	position: relative;
+	width: 100%;
+}
+
+.stage canvas {
+	border-radius: var(--radius-medium);
+	cursor: grab;
+	height: 100%;
+	inset: 0;
+	position: absolute;
+	touch-action: none;
+	width: 100%;
+}
+
+/* Room for two lines, so the cat doesn't move */
+.note {
+	font-weight: var(--weight-strong);
+	line-height: 1.4;
+	min-height: 2.8em;
+	text-align: center;
+}
+
+.poses {
+	grid-area: poses;
+}
+
+@media (max-width: 800px) {
+	.studio {
+		grid-template-areas: "title" "show" "poses";
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-rows: auto minmax(0, 1fr) auto;
+		padding-bottom: 0;
+		row-gap: var(--space-3);
+	}
+
+	/* One row that slides sideways, so the cat keeps most of the screen */
+	.poses {
+		margin-inline: calc(-1 * var(--page-margin));
+		overflow-x: auto;
+		padding-inline: var(--page-margin);
+		scrollbar-width: none;
+	}
+
+	.poses > * {
+		width: max-content;
+	}
+}
+
+@media (max-height: 640px) {
+	.studio {
+		padding-bottom: 0;
+		row-gap: var(--space-2);
+	}
+}

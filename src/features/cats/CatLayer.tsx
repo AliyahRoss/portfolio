@@ -3,6 +3,7 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
+import { usePathname } from "next/navigation"
 import { useEffect, useRef } from "react"
 import { CatFigure } from "./CatFigure"
 import styles from "./CatLayer.module.css"
@@ -13,15 +14,60 @@ import { createToys } from "./catToys"
 import { startCats, type CatControls, type CatElements, type LayerElements } from "./startCats"
 
 // *********************************************************************************************************************
+// Constants ***********************************************************************************************************
+// *********************************************************************************************************************
+/** Where the cats can be seen up close. */
+const ownPage = "/kitties"
+
+// *********************************************************************************************************************
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
 /**
- * My cats, on top of every page. The pages don't know about them: the cats find places to sit by themselves, and
- * they bring their own bowls and toys.
+ * My cats, on top of every page but their own, where they already are.
+ *
+ * @returns The cats, or nothing
+ */
+export function CatLayer() {
+	const pathname = usePathname()
+	if (pathname === ownPage) return null
+	return <WalkingCats />
+}
+
+// *********************************************************************************************************************
+// Internal functions **************************************************************************************************
+// *********************************************************************************************************************
+/**
+ * Finds the elements that startCats moves around.
+ *
+ * @param layer - The layer the cats are in
+ * @returns The elements, or null if something is missing
+ */
+function findElements(layer: HTMLElement): LayerElements | null {
+	const cloud = layer.querySelector<HTMLElement>("[data-cloud]")
+	const found: CatElements[] = []
+	for (const { name, traits } of cats) {
+		const frame = layer.querySelector<HTMLElement>(`[data-cat="${name}"]`)
+		if (!frame) continue
+		const button = frame.querySelector("button")
+		const picture = frame.querySelector<HTMLElement>("[data-picture]")
+		if (button && picture) found.push({ button, frame, picture, traits })
+	}
+	if (!cloud) return null
+	return {
+		cats: found,
+		cloud,
+		things: [...layer.querySelectorAll<HTMLElement>("[data-thing]")],
+		toys: [...layer.querySelectorAll<HTMLElement>("[data-toy]")]
+	}
+}
+
+/**
+ * The cats that walk around. The pages don't know about them: the cats find places to sit by themselves, and they bring
+ * their own bowls and toys.
  *
  * @returns The layer, which is empty until the cats arrive
  */
-export function CatLayer() {
+function WalkingCats() {
 	const controls = useRef<CatControls>(null)
 	const layer = useRef<HTMLDivElement>(null)
 
@@ -50,7 +96,7 @@ export function CatLayer() {
 	}
 
 	return (
-		<div aria-label="My cats" className={styles.layer} ref={layer} role="group">
+		<div aria-label="My kitties" className={styles.layer} ref={layer} role="group">
 			{createThings().map(({ name }) => (
 				<div
 					aria-hidden="true"
@@ -85,32 +131,4 @@ export function CatLayer() {
 			/>
 		</div>
 	)
-}
-
-// *********************************************************************************************************************
-// Internal functions **************************************************************************************************
-// *********************************************************************************************************************
-/**
- * Finds the elements that startCats moves around.
- *
- * @param layer - The layer the cats are in
- * @returns The elements, or null if something is missing
- */
-function findElements(layer: HTMLElement): LayerElements | null {
-	const cloud = layer.querySelector<HTMLElement>("[data-cloud]")
-	const found: CatElements[] = []
-	for (const { name, traits } of cats) {
-		const frame = layer.querySelector<HTMLElement>(`[data-cat="${name}"]`)
-		if (!frame) continue
-		const button = frame.querySelector("button")
-		const picture = frame.querySelector<HTMLElement>("[data-picture]")
-		if (button && picture) found.push({ button, frame, picture, traits })
-	}
-	if (!cloud) return null
-	return {
-		cats: found,
-		cloud,
-		things: [...layer.querySelectorAll<HTMLElement>("[data-thing]")],
-		toys: [...layer.querySelectorAll<HTMLElement>("[data-toy]")]
-	}
 }

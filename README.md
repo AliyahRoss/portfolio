@@ -8,7 +8,7 @@ My portfolio. I'm a computer engineer focused on FPGA design, embedded systems a
 
 - [Next.js](https://nextjs.org), React and TypeScript
 - CSS Modules and CSS variables
-- [three.js](https://threejs.org) for the 3D board
+- [three.js](https://threejs.org) for the 3D board and the 3D kitties
 
 ## Run it
 
@@ -50,7 +50,7 @@ Without a key the site works as usual, and the form says the message couldn't be
 portfolio/
 ├── .github/workflows/        checks that run on every push
 ├── eslint/                   the coding rules, one file per topic
-├── public/                   photos, cat sprites, résumé PDF
+├── public/                   photos, kitty sprites, résumé PDF
 ├── scripts/                  photo clean-up
 ├── src/
 │   ├── app/                  pages and API routes, kept thin
@@ -58,6 +58,7 @@ portfolio/
 │   │   ├── api/              contact, github, today
 │   │   ├── contact/
 │   │   ├── design-system/    every color and shared part on one page
+│   │   ├── kitties/          my kitties in 3D. Only the footer leads here
 │   │   ├── projects/
 │   │   │   └── [slug]/       one page design, shared by every project
 │   │   └── resume/
@@ -90,7 +91,8 @@ portfolio/
 │   │   └── projects/         one file per project
 │   ├── features/             larger interactive parts, each on its own
 │   │   ├── board/            the 3D circuit board: turning, zooming, buttons and lights
-│   │   ├── cats/             my cats, their bowls, toys and fights
+│   │   ├── cats/             my kitties, their bowls, toys and fights
+│   │   ├── catStudio/        my kitties in 3D: turning, zooming, poses and petting
 │   │   ├── contact/          the contact form
 │   │   ├── easterEggs/       hidden surprises. The list is in eggs.ts
 │   │   └── live/             today in history, and my newest changes on GitHub

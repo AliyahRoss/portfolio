@@ -4,6 +4,7 @@
 import type { ReactNode } from "react"
 import { Heading } from "@/components/core/Heading/Heading"
 import { BlockSides } from "@/components/core/BlockSides/BlockSides"
+import { SiteLink } from "@/components/core/SiteLink/SiteLink"
 import { ContactLinks } from "@/components/custom/layout/ContactLinks/ContactLinks"
 import { NapButton } from "@/components/custom/layout/NapButton/NapButton"
 import styles from "./TitleBlock.module.css"
@@ -42,7 +43,10 @@ export function TitleBlock({ children, details, sheet, title = "Get in touch" }:
 						<NapButton />
 						{children}
 					</div>
-					<p>Drawing: {sheet}. {details.location}. Cats not drawn to scale.</p>
+					<p>
+						Drawing: {sheet}. {details.location}.{" "}
+						<SiteLink className={styles.secret} href="/kitties">Kitties not drawn to scale.</SiteLink>
+					</p>
 				</div>
 			</div>
 		</footer>

@@ -25,6 +25,19 @@
 	color: var(--text-muted);
 }
 
+/* The way to the secret page. It only looks like a link up close. */
+.secret {
+	color: inherit;
+	padding-block: 14px;
+	text-decoration: none;
+}
+
+.secret:focus-visible,
+.secret:hover {
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}
+
 @media print {
 	.footer {
 		display: none;
