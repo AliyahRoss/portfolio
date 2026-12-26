@@ -1,9 +1,11 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
+
 import type { ReactNode } from "react"
-import { Heading } from "@/components/core/Heading/Heading"
 import { BlockSides } from "@/components/core/BlockSides/BlockSides"
+import { Heading } from "@/components/core/Heading/Heading"
+import { HeadingSize } from "@/components/core/Heading/headingSize"
 import { SiteLink } from "@/components/core/SiteLink/SiteLink"
 import { ContactLinks } from "@/components/custom/layout/ContactLinks/ContactLinks"
 import { NapButton } from "@/components/custom/layout/NapButton/NapButton"
@@ -12,9 +14,9 @@ import styles from "./TitleBlock.module.css"
 // *********************************************************************************************************************
 // Types ***************************************************************************************************************
 // *********************************************************************************************************************
+
 type TitleBlockProps = {
-	/** Something small beside the cats' button. */
-	children?: ReactNode
+	children?: ReactNode // Something small beside the cats' button.
 	details: { email: string, github: string, linkedIn: string, location: string }
 	sheet: string
 	title?: string
@@ -23,6 +25,7 @@ type TitleBlockProps = {
 // *********************************************************************************************************************
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
+
 /**
  * The bottom of every page: contact links and a few notes, like the title block of an engineering drawing.
  *
@@ -35,7 +38,7 @@ export function TitleBlock({ children, details, sheet, title = "Get in touch" }:
 			<BlockSides isEndless />
 			<div className={styles.content}>
 				<div>
-					<Heading level={2} size="feature">{title}</Heading>
+					<Heading level={2} size={HeadingSize.feature}>{title}</Heading>
 					<ContactLinks details={details} />
 				</div>
 				<div className={styles.notes}>

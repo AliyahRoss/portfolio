@@ -1,26 +1,41 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
+
 import { Drawing } from "@/components/custom/diagrams/Drawing/Drawing"
 import styles from "./RadioSchedule.module.css"
 
 // *********************************************************************************************************************
+// Enums ***************************************************************************************************************
+// *********************************************************************************************************************
+
+enum TurnLook {
+	all = "all", // The message to every radio.
+	later = "later",
+	now = "now"
+}
+
+// *********************************************************************************************************************
 // Constants ***********************************************************************************************************
 // *********************************************************************************************************************
+
+// The four radios, and the line from each one to the base.
 const radios = [
 	{ link: "M56 49 L146 82", name: "1", x: 34, y: 44 },
 	{ link: "", name: "2", x: 326, y: 44 },
 	{ link: "M56 123 L146 102", name: "3", x: 34, y: 128 },
 	{ link: "M304 123 L214 102", name: "4", x: 326, y: 128 }
 ]
-const rounds = [4, 184]
-const sending = "2"
+const sending = "2" // The radio whose turn it is.
+
+const rounds = [4, 184] // Where each round starts.
 const turnWidth = 34.4
-const turns = ["All", "1", "2", "3", "4"]
+const turns = ["All", "1", "2", "3", "4"] // Who sends in each round, in order.
 
 // *********************************************************************************************************************
 // Types ***************************************************************************************************************
 // *********************************************************************************************************************
+
 type TurnProps = {
 	name: string
 	tone: string | undefined
@@ -30,6 +45,7 @@ type TurnProps = {
 // *********************************************************************************************************************
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
+
 /**
  * Four radios and a base that share one channel. Each round starts with a message to all, then every radio gets a turn.
  *
@@ -61,8 +77,8 @@ export function RadioSchedule() {
 			{rounds.map((start, round) => turns.map((name, index) => {
 				const isNow = round === 0 && name === sending
 				const isBase = index === 0
-				const tone = pickTone(isNow, isBase)
-				return <Turn key={`${start} ${name}`} name={name} tone={styles[tone]} x={start + index * turnWidth} />
+				const look = pickLook(isNow, isBase)
+				return <Turn key={`${start} ${name}`} name={name} tone={styles[look]} x={start + index * turnWidth} />
 			}))}
 			<path d="M90 174 l-5 -8 h10 z" />
 			<text className={styles.name} x="101" y="171">now</text>
@@ -74,9 +90,8 @@ export function RadioSchedule() {
 // *********************************************************************************************************************
 // Internal functions **************************************************************************************************
 // *********************************************************************************************************************
+
 /**
- * One turn in the time line.
- *
  * @param props - Whose turn it is, its look and its place
  * @returns A box with the name
  */
@@ -90,14 +105,12 @@ function Turn({ name, tone, x }: TurnProps) {
 }
 
 /**
- * Picks the look of a turn.
- *
  * @param isNow - Whether it's happening now
  * @param isBase - Whether it's the message to all
- * @returns The name of the look
+ * @returns The look
  */
-function pickTone(isNow: boolean, isBase: boolean) {
-	if (isNow) return "now"
-	if (isBase) return "all"
-	return "later"
+function pickLook(isNow: boolean, isBase: boolean) {
+	if (isNow) return TurnLook.now
+	if (isBase) return TurnLook.all
+	return TurnLook.later
 }

@@ -1,14 +1,22 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
+
+import { Area, DiagramKind, PanelColor } from "@/shared/projects/projectKinds"
 import type { Project } from "./projectType"
 
 // *********************************************************************************************************************
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
+
 export const i2cController: Project = {
-	areas: ["FPGA", "Testing"],
-	color: "cerulean",
+	name: "I2C controller",
+	slug: "i2c-controller",
+
+	areas: [Area.fpga, Area.testing],
+	color: PanelColor.cerulean,
+	diagram: DiagramKind.oscilloscope,
+
 	details: {
 		photos: [],
 		sections: [
@@ -47,9 +55,6 @@ export const i2cController: Project = {
 			{ label: "Source code", value: "Private" }
 		]
 	},
-	diagram: "oscilloscope",
-	name: "I2C controller",
-	slug: "i2c-controller",
 	summary: "A piece of hardware that lets a Linux system talk to small chips, like sensors, over just two "
 		+ "wires. I designed it, put it on a Zynq board, connected it to an MCP23008, a chip that adds extra pins, "
 		+ "and followed the signals with an oscilloscope.",

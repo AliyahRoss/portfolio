@@ -1,12 +1,15 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
+
 import { Button } from "@/components/core/Button/Button"
+import { ButtonSize, ButtonVariant } from "@/components/core/Button/buttonLook"
 import styles from "./FilterBar.module.css"
 
 // *********************************************************************************************************************
 // Types ***************************************************************************************************************
 // *********************************************************************************************************************
+
 type FilterBarProps<Option extends string> = {
 	label: string
 	onChange: (option: Option) => void
@@ -17,9 +20,8 @@ type FilterBarProps<Option extends string> = {
 // *********************************************************************************************************************
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
+
 /**
- * A row of choices where one is always selected.
- *
  * @param props - The options, the selected one, and what to do when it changes
  * @returns The filter bar
  */
@@ -31,8 +33,8 @@ export function FilterBar<Option extends string>({ label, onChange, options, sel
 					aria-pressed={option === selected}
 					key={option}
 					onClick={() => onChange(option)}
-					size="small"
-					variant="tab"
+					size={ButtonSize.small}
+					variant={ButtonVariant.tab}
 				>
 					{option}
 				</Button>

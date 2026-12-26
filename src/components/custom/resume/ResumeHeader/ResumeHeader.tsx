@@ -1,13 +1,16 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
+
 import { Heading } from "@/components/core/Heading/Heading"
+import { HeadingSize } from "@/components/core/Heading/headingSize"
 import { TextLink } from "@/components/core/TextLink/TextLink"
 import styles from "./ResumeHeader.module.css"
 
 // *********************************************************************************************************************
 // Types ***************************************************************************************************************
 // *********************************************************************************************************************
+
 type ResumeHeaderProps = {
 	details: { email: string, github: string, linkedIn: string, location: string, name: string }
 	headline: string
@@ -16,9 +19,8 @@ type ResumeHeaderProps = {
 // *********************************************************************************************************************
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
+
 /**
- * The top of my resume: who I am and how to reach me.
- *
  * @param props - My contact details and a one-line summary
  * @returns The header
  */
@@ -26,7 +28,7 @@ export function ResumeHeader({ details, headline }: ResumeHeaderProps) {
 	const { email, github, linkedIn, location, name } = details
 	return (
 		<div className={styles.header}>
-			<Heading level={2} size="section">{name}</Heading>
+			<Heading level={2} size={HeadingSize.section}>{name}</Heading>
 			<p className={styles.headline}>{headline}</p>
 			<ul className={styles.contact}>
 				<li>{location}</li>
@@ -41,6 +43,7 @@ export function ResumeHeader({ details, headline }: ResumeHeaderProps) {
 // *********************************************************************************************************************
 // Internal functions **************************************************************************************************
 // *********************************************************************************************************************
+
 /**
  * Shortens a web address, so it reads well on paper.
  *

@@ -1,15 +1,23 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
+
+import { Area, DiagramKind, PanelColor } from "@/shared/projects/projectKinds"
 import type { Project } from "./projectType"
 
 // *********************************************************************************************************************
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
+
 export const operatingSystem: Project = {
 	acronym: "RTOS",
-	areas: ["Embedded"],
-	color: "espresso",
+	name: "Real-time operating system",
+	slug: "real-time-operating-system",
+
+	areas: [Area.embedded],
+	color: PanelColor.espresso,
+	diagram: DiagramKind.taskTimeline,
+
 	details: {
 		boardText: "I built this board to prove that the operating system works on real hardware.",
 		photos: [],
@@ -51,9 +59,6 @@ export const operatingSystem: Project = {
 			{ label: "Source code", value: "Private" }
 		]
 	},
-	diagram: "taskTimeline",
-	name: "Real-time operating system",
-	slug: "real-time-operating-system",
 	summary: "An operating system I built on bare metal, down to the assembly that switches between tasks. "
 		+ "It schedules by priority, with semaphores, mutexes and its own memory allocator, and it uses the "
 		+ "processor’s memory protection to keep one bad task from taking down the rest. It even has its own "

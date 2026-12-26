@@ -1,13 +1,26 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
+
 import { Drawing } from "@/components/custom/diagrams/Drawing/Drawing"
 import styles from "./LogicGates.module.css"
 
 // *********************************************************************************************************************
+// Enums ***************************************************************************************************************
+// *********************************************************************************************************************
+
+// The kinds of gates. Their values are the names in the drawing.
+enum GateKind {
+	and = "AND",
+	or = "OR",
+	xor = "XOR"
+}
+
+// *********************************************************************************************************************
 // Constants ***********************************************************************************************************
 // *********************************************************************************************************************
-/** The numbers that go in and come out. All of them are on. */
+
+// The numbers that go in and come out. All of them are on.
 const bits = [
 	{ width: 30, x: 0, y: 30 },
 	{ width: 30, x: 0, y: 52 },
@@ -16,20 +29,22 @@ const bits = [
 	{ width: 38, x: 322, y: 140 }
 ]
 
-const joints = [[54, 40], [70, 62], [190, 96]] as const
+const joints = [[54, 40], [70, 62], [190, 96]] as const // Where one wire splits into two.
 
-const shapes = {
-	AND: "M0 -18 H18 A18 18 0 0 1 18 18 H0 Z",
-	OR: "M0 -18 Q24 -18 38 0 Q24 18 0 18 Q9 0 0 -18 Z",
-	XOR: "M0 -18 Q24 -18 38 0 Q24 18 0 18 Q9 0 0 -18 Z M-6 -18 Q3 0 -6 18"
+// The outline of each kind of gate.
+const shapes: Readonly<Record<GateKind, string>> = {
+	[GateKind.and]: "M0 -18 H18 A18 18 0 0 1 18 18 H0 Z",
+	[GateKind.or]: "M0 -18 Q24 -18 38 0 Q24 18 0 18 Q9 0 0 -18 Z",
+	[GateKind.xor]: "M0 -18 Q24 -18 38 0 Q24 18 0 18 Q9 0 0 -18 Z M-6 -18 Q3 0 -6 18"
 }
 
 // *********************************************************************************************************************
 // Types ***************************************************************************************************************
 // *********************************************************************************************************************
+
 type GateProps = {
 	isOn?: boolean
-	kind: keyof typeof shapes
+	kind: GateKind
 	x: number
 	y: number
 }
@@ -37,6 +52,7 @@ type GateProps = {
 // *********************************************************************************************************************
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
+
 /**
  * An adder built from logic gates, while it works out 1 + 1 + 1. The wires that are on light up.
  *
@@ -53,11 +69,11 @@ export function LogicGates() {
 					M254 62 H322 M250 176 H268 V159 H281 M314 150 H322"
 			/>
 			{joints.map(([x, y]) => <circle className={styles.joint} cx={x} cy={y} key={x} r="3.4" />)}
-			<Gate kind="XOR" x={112} y={51} />
-			<Gate isOn kind="XOR" x={216} y={62} />
-			<Gate kind="AND" x={214} y={120} />
-			<Gate isOn kind="AND" x={214} y={176} />
-			<Gate isOn kind="OR" x={276} y={150} />
+			<Gate kind={GateKind.xor} x={112} y={51} />
+			<Gate isOn kind={GateKind.xor} x={216} y={62} />
+			<Gate kind={GateKind.and} x={214} y={120} />
+			<Gate isOn kind={GateKind.and} x={214} y={176} />
+			<Gate isOn kind={GateKind.or} x={276} y={150} />
 			{bits.map(({ width, x, y }) => (
 				<g key={`${x} ${y}`}>
 					<rect className={styles.joint} height="20" rx="4" width={width} x={x} y={y} />
@@ -75,14 +91,13 @@ export function LogicGates() {
 // *********************************************************************************************************************
 // Internal functions **************************************************************************************************
 // *********************************************************************************************************************
+
 /**
- * One logic gate.
- *
  * @param props - Its kind, its place and whether its output is on
  * @returns The gate with its name
  */
 function Gate({ isOn = false, kind, x, y }: GateProps) {
-	const middle = kind === "AND" ? 17 : 20
+	const middle = kind === GateKind.and ? 17 : 20
 	const tone = isOn ? styles.onGate : styles.gate
 
 	return (

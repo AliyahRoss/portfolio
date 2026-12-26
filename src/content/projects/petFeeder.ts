@@ -1,14 +1,22 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
+
+import { Area, DiagramKind, PanelColor } from "@/shared/projects/projectKinds"
 import type { Project } from "./projectType"
 
 // *********************************************************************************************************************
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
+
 export const petFeeder: Project = {
-	areas: ["Embedded"],
-	color: "cerulean",
+	name: "Automatic pet feeder",
+	slug: "automatic-pet-feeder",
+
+	areas: [Area.embedded],
+	color: PanelColor.cerulean,
+	diagram: DiagramKind.petFeeder,
+
 	details: {
 		photos: [],
 		sections: [
@@ -46,9 +54,6 @@ export const petFeeder: Project = {
 			{ label: "Controls", value: "I2C keypad and character LCD" }
 		]
 	},
-	diagram: "petFeeder",
-	name: "Automatic pet feeder",
-	slug: "automatic-pet-feeder",
 	summary: "A prototype that serves food with a small motor and checks that it really came out. If the "
 		+ "food jams, it backs up and tries again, because my kitties don’t accept excuses.",
 	tools: ["C", "STM32"]

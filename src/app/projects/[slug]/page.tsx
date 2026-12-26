@@ -1,6 +1,7 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
+
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { SiteFooter } from "@/app/SiteFooter"
@@ -13,23 +14,23 @@ import { ProjectDetails } from "@/components/custom/projects/ProjectDetails/Proj
 import { ProjectHeader } from "@/components/custom/projects/ProjectHeader/ProjectHeader"
 import { ProjectSections } from "@/components/custom/projects/ProjectSections/ProjectSections"
 import { SpecList } from "@/components/custom/projects/SpecList/SpecList"
-import { findNextProject, findProject, projectsWithPages } from "@/content/projects/projects"
+import { findNextProject, findProject, projectAddress, projectsWithPages } from "@/content/projects/projects"
 import type { Project } from "@/content/projects/projectType"
-import { Board } from "@/features/board/Board"
+import { Board } from "@/features/board/Board/Board"
 import styles from "./page.module.css"
 
 // *********************************************************************************************************************
 // Constants ***********************************************************************************************************
 // *********************************************************************************************************************
-/** Everything on this page depends on the project, so there's nothing to show before Next.js knows which one it is. */
+
+// Everything on this page depends on the project, so there's nothing to show before Next.js knows which one it is.
 export const instant = false
 
 // *********************************************************************************************************************
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
+
 /**
- * Names the browser tab after the project.
- *
  * @param props - The page's address
  * @returns The page's details
  */
@@ -40,8 +41,6 @@ export async function generateMetadata({ params }: PageProps<"/projects/[slug]">
 }
 
 /**
- * Lists the project pages to build ahead of time.
- *
  * @returns The last part of each page's address
  */
 export function generateStaticParams() {
@@ -79,7 +78,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
 				</ProjectDetails>
 				{next && (
 					<p className={styles.next}>
-						Next project: <TextLink href={`/projects/${next.slug}`} isStandalone>{next.name}</TextLink>
+						Next project: <TextLink href={projectAddress(next.slug)} isStandalone>{next.name}</TextLink>
 					</p>
 				)}
 			</Page>
@@ -91,6 +90,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
 // *********************************************************************************************************************
 // Internal functions **************************************************************************************************
 // *********************************************************************************************************************
+
 /**
  * Picks the drawing for a project's page. The processor gets one you can explore.
  *

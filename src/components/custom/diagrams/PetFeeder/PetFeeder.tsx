@@ -1,13 +1,15 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
+
 import { Drawing } from "@/components/custom/diagrams/Drawing/Drawing"
 import styles from "./PetFeeder.module.css"
 
 // *********************************************************************************************************************
 // Constants ***********************************************************************************************************
 // *********************************************************************************************************************
-/** The food in the bowl, in the wheel and on its way down. */
+
+// The food in the wheel and on its way down, and then the food in the bowl.
 const portion = [
 	[233, 158],
 	[240, 168],
@@ -23,6 +25,7 @@ const portion = [
 	[255, 125],
 	[249, 133],
 	[246, 126],
+
 	[199, 203],
 	[206, 201],
 	[214, 199],
@@ -36,7 +39,10 @@ const portion = [
 	[273, 203]
 ] as const
 
-/** The food in the container, in rows that get shorter toward the bottom. */
+// The space between the pieces in the container, and how far down the first row is.
+const supply = { across: 9.5, down: 8.2, top: 36 }
+
+// The food in the container, in rows that get shorter toward the bottom.
 const supplyRows = [
 	{ count: 10, left: 193 },
 	{ count: 10, left: 193 },
@@ -48,11 +54,12 @@ const supplyRows = [
 	{ count: 4, left: 221 }
 ]
 
-const vanes = [30, 90, 150, 210, 270, 330]
+const vanes = [30, 90, 150, 210, 270, 330] // The angles of the wheel's blades, in degrees.
 
 // *********************************************************************************************************************
 // Types ***************************************************************************************************************
 // *********************************************************************************************************************
+
 type KibbleProps = {
 	x: number
 	y: number
@@ -61,6 +68,7 @@ type KibbleProps = {
 // *********************************************************************************************************************
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
+
 /**
  * A look inside my pet feeder: a motor turns a wheel, and a beam of light checks that food really fell into the bowl.
  *
@@ -78,7 +86,7 @@ export function PetFeeder() {
 			<path className={styles.signal} d="M76 60 H156 V121 H200 M194 116 l6 5 l-6 5" />
 			<rect height="8" rx="4" width="116" x="178" y="8" />
 			{supplyRows.map(({ count, left }, row) => Array.from({ length: count }, (_, index) => (
-				<Kibble key={`${row} ${index}`} x={left + index * 9.5} y={36 + row * 8.2} />
+				<Kibble key={`${row} ${index}`} x={left + index * supply.across} y={supply.top + row * supply.down} />
 			)))}
 			<path className={styles.part} d="M184 18 V54 L217 102 M288 18 V54 L255 102 M222 146 V160 M250 146 V160" />
 			<circle className={styles.wheel} cx="236" cy="120" r="28" />
@@ -103,6 +111,7 @@ export function PetFeeder() {
 // *********************************************************************************************************************
 // Internal functions **************************************************************************************************
 // *********************************************************************************************************************
+
 /**
  * One piece of food. Its place decides how it lies, so no two look the same.
  *

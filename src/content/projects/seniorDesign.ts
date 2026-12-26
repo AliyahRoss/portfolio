@@ -1,14 +1,22 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
+
+import { Area, DiagramKind, PanelColor } from "@/shared/projects/projectKinds"
 import type { Project } from "./projectType"
 
 // *********************************************************************************************************************
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
+
 export const seniorDesign: Project = {
-	areas: ["Embedded", "Testing"],
-	color: "navy",
+	name: "Wireless senior design project",
+	slug: "wireless-senior-design",
+
+	areas: [Area.embedded, Area.testing],
+	color: PanelColor.navy,
+	diagram: DiagramKind.radioSchedule,
+
 	details: {
 		photos: [],
 		sections: [
@@ -43,9 +51,6 @@ export const seniorDesign: Project = {
 			{ label: "Worked with", value: "Frontend and backend teams" }
 		]
 	},
-	diagram: "radioSchedule",
-	name: "Wireless senior design project",
-	slug: "wireless-senior-design",
 	summary: "I was the technical lead for a wireless system where many devices share one radio channel, "
 		+ "each in its own split-second time slot. I led it from the first hardware and firmware through the final "
 		+ "reliability tests. That meant writing the firmware, designing the timing that keeps every device in "

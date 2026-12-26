@@ -1,27 +1,29 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
+
 import type { ReactNode } from "react"
 import { BlockSides } from "@/components/core/BlockSides/BlockSides"
-import { joinNames } from "@/shared/classNames"
+import { joinNames } from "@/shared/helpers/classNames"
+import type { Outfit } from "@/shared/cats/outfit"
+import type { PanelColor } from "@/shared/projects/projectKinds"
 import styles from "./Panel.module.css"
 
 // *********************************************************************************************************************
 // Types ***************************************************************************************************************
 // *********************************************************************************************************************
-export type PanelColor = "cerulean" | "espresso" | "navy" | "night" | "wine"
 
 type PanelProps = {
 	as?: "article" | "div" | "section"
 	children: ReactNode
 	color: PanelColor
-	/** What the kitties wear when they sit on it. */
-	outfit?: "scholar"
+	outfit?: Outfit // What the kitties wear when they sit on it.
 }
 
 // *********************************************************************************************************************
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
+
 /**
  * A solid block of color. Everything inside switches to light colors by itself. It looks
  * solid, seen a little from above.

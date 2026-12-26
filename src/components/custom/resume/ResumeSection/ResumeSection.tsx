@@ -1,13 +1,16 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
+
 import type { ReactNode } from "react"
 import { Heading } from "@/components/core/Heading/Heading"
+import { HeadingSize } from "@/components/core/Heading/headingSize"
 import styles from "./ResumeSection.module.css"
 
 // *********************************************************************************************************************
 // Types ***************************************************************************************************************
 // *********************************************************************************************************************
+
 type ResumeSectionProps = {
 	children: ReactNode
 	title: string
@@ -16,9 +19,8 @@ type ResumeSectionProps = {
 // *********************************************************************************************************************
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
+
 /**
- * One part of my resume, with a line under its title.
- *
  * @param props - The title and the entries
  * @returns The section
  */
@@ -26,7 +28,7 @@ export function ResumeSection({ children, title }: ResumeSectionProps) {
 	return (
 		<section className={styles.section}>
 			<div className={styles.title}>
-				<Heading level={3} size="card">{title}</Heading>
+				<Heading level={3} size={HeadingSize.card}>{title}</Heading>
 			</div>
 			{children}
 		</section>

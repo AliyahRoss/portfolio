@@ -1,30 +1,38 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
+
+import { Area, DiagramKind, PanelColor, PipelinePart } from "@/shared/projects/projectKinds"
 import type { Project } from "./projectType"
 
 // *********************************************************************************************************************
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
+
 export const riscvProcessor: Project = {
-	areas: ["FPGA"],
-	color: "wine",
+	name: "Five-stage RISC-\u2060V processor", // The hidden character after the dash keeps RISC-V on one line.
+	slug: "risc-v-processor",
+
+	areas: [Area.fpga],
+	color: PanelColor.wine,
+	diagram: DiagramKind.pipeline,
+
 	details: {
 		photos: [],
 		pipelineNotes: {
-			"Decode": "This stage works out what the instruction is asking for. It also reads the values it "
+			[PipelinePart.decode]: "This stage works out what the instruction is asking for. It also reads the values it "
 				+ "needs from the 32 registers.",
-			"Execute": "The arithmetic unit does the actual work here: adding, comparing, shifting. For a "
+			[PipelinePart.execute]: "The arithmetic unit does the actual work here: adding, comparing, shifting. For a "
 				+ "load or a store, it works out the memory address instead. The blue wires bring in results that "
 				+ "are too new to be in the registers yet.",
-			"Fetch": "The program counter says which instruction is next, and this stage reads it from memory.",
-			"Forwarding": "An instruction often needs the result of the one right before it, which isn’t "
+			[PipelinePart.fetch]: "The program counter says which instruction is next, and this stage reads it from memory.",
+			[PipelinePart.forwarding]: "An instruction often needs the result of the one right before it, which isn’t "
 				+ "saved yet. These wires hand it over early, so the processor doesn’t have to wait. The one "
 				+ "exception is a value that is still being loaded from memory, which costs one short stall.",
-			"Memory": "Loads and stores reach the data memory here, and everything else just passes through.",
-			"Overview": "Every instruction moves through five stages, from left to right. The tall bars hold "
+			[PipelinePart.memory]: "Loads and stores reach the data memory here, and everything else just passes through.",
+			[PipelinePart.overview]: "Every instruction moves through five stages, from left to right. The tall bars hold "
 				+ "each one’s work until the next clock tick. Pick a stage to see what it does.",
-			"Write back": "The result goes back into the registers, where later instructions can find it. "
+			[PipelinePart.writeBack]: "The result goes back into the registers, where later instructions can find it. "
 				+ "That’s the end of the line."
 		},
 		sections: [
@@ -64,10 +72,6 @@ export const riscvProcessor: Project = {
 			{ label: "Source code", value: "Private" }
 		]
 	},
-	diagram: "pipeline",
-	// The hidden character after the dash keeps RISC-V on one line
-	name: "Five-stage RISC-\u2060V processor",
-	slug: "risc-v-processor",
 	summary: "A 32-bit processor that works on five instructions at once, like an assembly line. I built it "
 		+ "in SystemVerilog and ran it on an FPGA.",
 	tools: ["SystemVerilog", "Xilinx FPGA", "Vivado"]

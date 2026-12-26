@@ -1,12 +1,15 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
+
 import { Heading } from "@/components/core/Heading/Heading"
+import { HeadingSize } from "@/components/core/Heading/headingSize"
 import styles from "./ProjectSections.module.css"
 
 // *********************************************************************************************************************
 // Types ***************************************************************************************************************
 // *********************************************************************************************************************
+
 type ProjectSectionsProps = {
 	sections: readonly { text: string, title: string }[]
 }
@@ -14,9 +17,8 @@ type ProjectSectionsProps = {
 // *********************************************************************************************************************
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
+
 /**
- * The story of a project, one titled part at a time.
- *
  * @param props - The title and text of each part
  * @returns The sections
  */
@@ -25,7 +27,7 @@ export function ProjectSections({ sections }: ProjectSectionsProps) {
 		<div>
 			{sections.map(({ text, title }) => (
 				<section className={styles.section} key={title}>
-					<Heading level={2} size="card">{title}</Heading>
+					<Heading level={2} size={HeadingSize.card}>{title}</Heading>
 					<p>{text}</p>
 				</section>
 			))}

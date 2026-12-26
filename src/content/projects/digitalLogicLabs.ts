@@ -1,14 +1,22 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
+
+import { Area, DiagramKind, PanelColor } from "@/shared/projects/projectKinds"
 import type { Project } from "./projectType"
 
 // *********************************************************************************************************************
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
+
 export const digitalLogicLabs: Project = {
-	areas: ["FPGA"],
-	color: "navy",
+	name: "Digital logic labs",
+	slug: "digital-logic-labs",
+
+	areas: [Area.fpga],
+	color: PanelColor.navy,
+	diagram: DiagramKind.logicGates,
+
 	details: {
 		photos: [],
 		sections: [
@@ -44,9 +52,6 @@ export const digitalLogicLabs: Project = {
 			{ label: "Board", value: "Terasic DE10-Lite" }
 		]
 	},
-	diagram: "logicGates",
-	name: "Digital logic labs",
-	slug: "digital-logic-labs",
 	summary: "Where it all started: counters, shifters, blinking lights and number displays, built from "
 		+ "logic gates up. I learned to debug here, one switch and one waveform at a time.",
 	tools: ["SystemVerilog", "Quartus", "Vivado"]

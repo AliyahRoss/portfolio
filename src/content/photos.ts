@@ -1,16 +1,17 @@
 // *********************************************************************************************************************
 // Types ***************************************************************************************************************
 // *********************************************************************************************************************
+
 export type PhotoInfo = {
-	/** What the photo shows, for people who can't see it. */
-	alt: string
+	alt: string // What the photo shows, for people who can't see it.
 	src: string
 }
 
 // *********************************************************************************************************************
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
-/** Photos of me. Add new ones with "npm run photo", which removes the location and other hidden data. */
+
+// Photos of me. Add new ones with "npm run photo", which removes the location and other hidden data.
 export const photos = {
 	graduationCap: { alt: "Smiling in a blue graduation cap", src: "/photos/graduation-cap.jpg" },
 	graduationDiploma: {

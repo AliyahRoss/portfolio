@@ -1,6 +1,7 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
+
 import type { Metadata } from "next"
 import { SiteFooter } from "@/app/SiteFooter"
 import { Photo } from "@/components/core/Photo/Photo"
@@ -12,13 +13,14 @@ import { PageHeader } from "@/components/custom/layout/PageHeader/PageHeader"
 import { photos } from "@/content/photos"
 import { posts } from "@/content/posts/posts"
 import { certificate, degree } from "@/content/resume"
-import { TodayInHistory } from "@/features/live/TodayInHistory"
-import { joinNames } from "@/shared/classNames"
+import { TodayInHistory } from "@/features/live/TodayInHistory/TodayInHistory"
+import { joinNames } from "@/shared/helpers/classNames"
 import styles from "./page.module.css"
 
 // *********************************************************************************************************************
 // Constants ***********************************************************************************************************
 // *********************************************************************************************************************
+
 export const metadata: Metadata = { title: "About" }
 
 const [newest, ...others] = posts
@@ -26,9 +28,8 @@ const [newest, ...others] = posts
 // *********************************************************************************************************************
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
+
 /**
- * The About page: posts about my life outside of work.
- *
  * @returns The page
  */
 export default function AboutPage() {

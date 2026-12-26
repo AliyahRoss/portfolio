@@ -1,20 +1,23 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
+
 import styles from "./ScopeScreen.module.css"
 
 // *********************************************************************************************************************
 // Constants ***********************************************************************************************************
 // *********************************************************************************************************************
-const bitWidth = 224 / 12
-/** Seven address bits, the write bit and the acknowledge. */
-const bits = [0, 1, 0, 0, 0, 0, 0, 0, 0]
-const clock = { high: 44, low: 84 }
+
+// The grid on the screen: its corner, and the space between its lines.
+const grid = { across: 22.4, down: 17.25, left: 20, top: 34 }
 const columns = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
-const data = { high: 114, low: 154 }
-const firstBit = 20 + 1.75 * bitWidth
+const rows = [0, 1, 2, 3, 4, 5, 6, 7, 8]
+
+const bitWidth = 224 / 12
+const bits = [0, 1, 0, 0, 0, 0, 0, 0, 0] // Seven address bits, the write bit and the acknowledge.
+const firstBit = grid.left + 1.75 * bitWidth
 const lastBit = firstBit + bits.length * bitWidth
-/** What the oscilloscope reads in the signals. */
+// What the oscilloscope reads in the signals.
 const meanings = [
 	{ text: "S", width: 13, x: firstBit - 15 },
 	{ text: "Address 20", width: 7 * bitWidth - 2, x: firstBit },
@@ -22,19 +25,22 @@ const meanings = [
 	{ text: "A", width: bitWidth - 2, x: firstBit + 8 * bitWidth },
 	{ text: "P", width: 14, x: lastBit + 1 }
 ]
-const rows = [0, 1, 2, 3, 4, 5, 6, 7, 8]
+
+const clock: Levels = { high: 44, low: 84 } // How far down the clock's two levels are.
+const data: Levels = { high: 114, low: 154 } // How far down the data's two levels are.
+const signalEnd = 244 // Where the signals end.
 
 // *********************************************************************************************************************
 // Types ***************************************************************************************************************
 // *********************************************************************************************************************
+
 type Levels = { high: number, low: number }
 
 // *********************************************************************************************************************
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
+
 /**
- * The screen of the oscilloscope: the clock above the data, and what they mean.
- *
  * @returns The screen
  */
 export function ScopeScreen() {
@@ -42,9 +48,9 @@ export function ScopeScreen() {
 		<g className={styles.screen}>
 			<rect className={styles.glass} height="184" rx="4" width="240" x="12" y="12" />
 			{columns.map((column) => (
-				<path className={styles.grid} d={`M${20 + column * 22.4} 34 v138`} key={column} />
+				<path className={styles.grid} d={`M${grid.left + column * grid.across} ${grid.top} v138`} key={column} />
 			))}
-			{rows.map((row) => <path className={styles.grid} d={`M20 ${34 + row * 17.25} h224`} key={row} />)}
+			{rows.map((row) => <path className={styles.grid} d={`M${grid.left} ${grid.top + row * grid.down} h224`} key={row} />)}
 			<path className={styles.middle} d="M132 34 v138 M20 103 h224" />
 			<path className={styles.clock} d={drawClock()} />
 			<path className={styles.data} d={drawData()} />
@@ -67,9 +73,8 @@ export function ScopeScreen() {
 // *********************************************************************************************************************
 // Internal functions **************************************************************************************************
 // *********************************************************************************************************************
+
 /**
- * Draws the clock, with one pulse for each bit.
- *
  * @returns The path
  */
 function drawClock() {
@@ -77,8 +82,8 @@ function drawClock() {
 		const x = firstBit + index * bitWidth
 		return `H${x + 5} ${rise(clock)} H${x + 14} l0.8 ${clock.low - clock.high}`
 	})
-	return `M20 ${clock.high} H${firstBit - 5} l1 ${clock.low - clock.high} ${pulses.join(" ")} H${lastBit + 5} `
-		+ `${rise(clock)} H244`
+	return `M${grid.left} ${clock.high} H${firstBit - 5} l1 ${clock.low - clock.high} ${pulses.join(" ")} H${lastBit + 5} `
+		+ `${rise(clock)} H${signalEnd}`
 }
 
 /**
@@ -95,7 +100,8 @@ function drawData() {
 		const change = bit ? rise(data) : fall
 		return `H${firstBit + index * bitWidth} ${change}`
 	})
-	return `M20 ${data.high} H${firstBit - 13} ${fall} ${changes.join(" ")} H${lastBit + 12} ${rise(data)} H244`
+	return `M${grid.left} ${data.high} H${firstBit - 13} ${fall} ${changes.join(" ")} H${lastBit + 12} ${rise(data)} `
+		+ `H${signalEnd}`
 }
 
 /**

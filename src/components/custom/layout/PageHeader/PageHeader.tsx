@@ -1,13 +1,16 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
+
 import type { ReactNode } from "react"
 import { Heading } from "@/components/core/Heading/Heading"
+import { HeadingSize } from "@/components/core/Heading/headingSize"
 import styles from "./PageHeader.module.css"
 
 // *********************************************************************************************************************
 // Types ***************************************************************************************************************
 // *********************************************************************************************************************
+
 type PageHeaderProps = {
 	children?: ReactNode
 	title: string
@@ -16,9 +19,8 @@ type PageHeaderProps = {
 // *********************************************************************************************************************
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
+
 /**
- * The title of a page, with room beside it for an introduction.
- *
  * @param props - The title and the introduction
  * @returns The header
  */
@@ -26,7 +28,7 @@ export function PageHeader({ children, title }: PageHeaderProps) {
 	return (
 		<div className={styles.header}>
 			<div className={styles.title}>
-				<Heading level={1} size="title">{title}</Heading>
+				<Heading level={1} size={HeadingSize.title}>{title}</Heading>
 			</div>
 			{children && <div className={styles.introduction}>{children}</div>}
 		</div>

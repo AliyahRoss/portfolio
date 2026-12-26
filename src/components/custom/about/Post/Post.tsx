@@ -1,26 +1,30 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
+
 import type { ReactNode } from "react"
 import { Heading } from "@/components/core/Heading/Heading"
+import { HeadingSize } from "@/components/core/Heading/headingSize"
 import { Photo } from "@/components/core/Photo/Photo"
+import type { CatName } from "@/shared/cats/catName"
 import styles from "./Post.module.css"
 
 // *********************************************************************************************************************
 // Types ***************************************************************************************************************
 // *********************************************************************************************************************
+
 type PostProps = {
 	children: ReactNode
-	/** The first photo can be seen right away, so it shouldn't wait to load. */
-	isFirstOnPage?: boolean
-	/** A photo with an owner is that kitty's own place to sit. */
-	photos: readonly { alt: string, owner?: string, src?: string }[]
+	isFirstOnPage?: boolean // The first photo can be seen right away, so it shouldn't wait to load.
+	// A photo with an owner is that kitty's own place to sit.
+	photos: readonly { alt: string, owner?: CatName, src?: string }[]
 	title: string
 }
 
 // *********************************************************************************************************************
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
+
 /**
  * A post on the About page. One photo gets the full width, and several sit side by side as squares.
  *
@@ -46,7 +50,7 @@ export function Post({ children, isFirstOnPage = false, photos, title }: PostPro
 					</div>
 				))}
 			</div>
-			<Heading level={2} size="feature">{title}</Heading>
+			<Heading level={2} size={HeadingSize.feature}>{title}</Heading>
 			{children}
 		</article>
 	)

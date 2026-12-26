@@ -1,6 +1,7 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
+
 import { digitalLogicLabs } from "./digitalLogicLabs"
 import { i2cController } from "./i2cController"
 import { noiseReduction } from "./noiseReduction"
@@ -13,9 +14,8 @@ import type { Project } from "./projectType"
 // *********************************************************************************************************************
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
+
 /**
- * Finds the project a page is about.
- *
  * @param slug - The last part of the page's address
  * @returns The project, or undefined if there isn't one
  */
@@ -34,7 +34,15 @@ export function findNextProject(slug: string) {
 	return projectsWithPages[(index + 1) % projectsWithPages.length]
 }
 
-/** Every project, in the order the site shows them. */
+/**
+ * @param slug - The last part of the address
+ * @returns The address on this site
+ */
+export function projectAddress(slug: string) {
+	return `/projects/${slug}`
+}
+
+// Every project, in the order the site shows them.
 export const projects: readonly Project[] = [
 	riscvProcessor,
 	i2cController,
@@ -45,8 +53,8 @@ export const projects: readonly Project[] = [
 	digitalLogicLabs
 ]
 
-/** The ones that get a block on the home page. */
+// The ones that get a block on the home page.
 export const mainProjects = projects.slice(0, 4)
 
-/** The projects with enough to fill their own page. */
+// The projects with enough to fill their own page.
 export const projectsWithPages = projects.filter((project) => project.details)

@@ -3,34 +3,46 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
+
 import { useState } from "react"
 import { FilterBar } from "@/components/core/FilterBar/FilterBar"
-import { PipelineMap, type PipelinePart } from "./PipelineMap"
+import { PipelinePart } from "@/shared/projects/projectKinds"
+import { PipelineMap } from "./PipelineMap"
 import styles from "./PipelineExplorer.module.css"
 
 // *********************************************************************************************************************
 // Constants ***********************************************************************************************************
 // *********************************************************************************************************************
-const parts = ["Overview", "Fetch", "Decode", "Execute", "Memory", "Write back", "Forwarding"] as const
+
+// The buttons, in order.
+const parts = [
+	PipelinePart.overview,
+	PipelinePart.fetch,
+	PipelinePart.decode,
+	PipelinePart.execute,
+	PipelinePart.memory,
+	PipelinePart.writeBack,
+	PipelinePart.forwarding
+]
 
 // *********************************************************************************************************************
 // Types ***************************************************************************************************************
 // *********************************************************************************************************************
+
 type PipelineExplorerProps = {
-	notes: Record<PipelinePart, string>
+	notes: Readonly<Record<PipelinePart, string>>
 }
 
 // *********************************************************************************************************************
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
+
 /**
- * A detailed drawing of my processor, with buttons that point out each part and explain it.
- *
  * @param props - What to say about each part
  * @returns The drawing, buttons and explanation
  */
 export function PipelineExplorer({ notes }: PipelineExplorerProps) {
-	const [selected, setSelected] = useState<PipelinePart>("Overview")
+	const [selected, setSelected] = useState(PipelinePart.overview)
 
 	return (
 		<div className={styles.explorer}>

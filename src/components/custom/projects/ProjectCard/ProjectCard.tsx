@@ -1,22 +1,25 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
+
 import { CardLink } from "@/components/core/CardLink/CardLink"
 import { Heading } from "@/components/core/Heading/Heading"
-import { Diagram, type DiagramKind } from "@/components/custom/diagrams/Diagram/Diagram"
-import { Panel, type PanelColor } from "@/components/custom/layout/Panel/Panel"
+import { HeadingSize } from "@/components/core/Heading/headingSize"
+import { Diagram } from "@/components/custom/diagrams/Diagram/Diagram"
+import { Panel } from "@/components/custom/layout/Panel/Panel"
+import { Outfit } from "@/shared/cats/outfit"
+import type { DiagramKind, PanelColor } from "@/shared/projects/projectKinds"
 import styles from "./ProjectCard.module.css"
 
 // *********************************************************************************************************************
 // Types ***************************************************************************************************************
 // *********************************************************************************************************************
+
 type ProjectCardProps = {
-	/** The short name, shown after the full one. */
-	acronym?: string
+	acronym?: string // The short name, shown after the full one.
 	color: PanelColor
 	diagram?: DiagramKind
-	/** Where the card leads, if there's more to see. */
-	href?: string
+	href?: string // Where the card leads, if there's more to see.
 	name: string
 	tools: readonly string[]
 }
@@ -24,6 +27,7 @@ type ProjectCardProps = {
 // *********************************************************************************************************************
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
+
 /**
  * A project as a block of color with its drawing. If it leads somewhere, the whole card can be clicked.
  *
@@ -35,12 +39,12 @@ export function ProjectCard({ acronym, color, diagram, href, name, tools }: Proj
 	const title = href ? <CardLink href={href}>{fullName}</CardLink> : fullName
 
 	return (
-		<Panel as="article" color={color} outfit="scholar">
+		<Panel as="article" color={color} outfit={Outfit.scholar}>
 			<div className={styles.card}>
 				{diagram && <div className={styles.drawing}><Diagram kind={diagram} /></div>}
 				<div className={styles.bottom}>
 					<div>
-						<Heading level={2} size="feature">{title}</Heading>
+						<Heading level={2} size={HeadingSize.feature}>{title}</Heading>
 						<p>{tools.join(", ")}</p>
 					</div>
 					{href && (

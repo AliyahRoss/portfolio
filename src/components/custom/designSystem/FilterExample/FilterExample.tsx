@@ -3,23 +3,27 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
+
 import { useState } from "react"
 import { FilterBar } from "@/components/core/FilterBar/FilterBar"
+import { Area } from "@/shared/projects/projectKinds"
 
 // *********************************************************************************************************************
 // Constants ***********************************************************************************************************
 // *********************************************************************************************************************
-const options = ["All", "FPGA", "Testing", "Embedded", "Software"] as const
+
+const everything = "All"
+
+const options = [everything, ...Object.values(Area)]
 
 // *********************************************************************************************************************
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
+
 /**
- * A working filter bar for the design system page.
- *
  * @returns The filter bar
  */
 export function FilterExample() {
-	const [selected, setSelected] = useState<(typeof options)[number]>("All")
+	const [selected, setSelected] = useState(everything)
 	return <FilterBar label="Example filter" onChange={setSelected} options={options} selected={selected} />
 }

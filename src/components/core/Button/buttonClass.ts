@@ -1,26 +1,19 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
-import { joinNames } from "@/shared/classNames"
-import styles from "./Button.module.css"
 
-// *********************************************************************************************************************
-// Types ***************************************************************************************************************
-// *********************************************************************************************************************
-export type ButtonLook = {
-	size?: "medium" | "small"
-	variant?: "primary" | "secondary" | "tab" | "text"
-}
+import { joinNames } from "@/shared/helpers/classNames"
+import styles from "./Button.module.css"
+import { ButtonSize, ButtonVariant, type ButtonLook } from "./buttonLook"
 
 // *********************************************************************************************************************
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
+
 /**
- * Picks the styles that a button and a link that looks like a button share.
- *
  * @param look - The size and variant
  * @returns The class names
  */
-export function buttonClass({ size = "medium", variant = "primary" }: ButtonLook) {
+export function buttonClass({ size = ButtonSize.medium, variant = ButtonVariant.primary }: ButtonLook) {
 	return joinNames(styles.button, styles[size], styles[variant])
 }

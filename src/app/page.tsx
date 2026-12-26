@@ -1,8 +1,10 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
-import { SiteFooter } from "@/app/SiteFooter"
+
+import { SiteFooter } from "./SiteFooter"
 import { ButtonLink } from "@/components/core/Button/ButtonLink"
+import { ButtonVariant } from "@/components/core/Button/buttonLook"
 import { Photo } from "@/components/core/Photo/Photo"
 import { PhotoChip } from "@/components/custom/circuit/PhotoChip/PhotoChip"
 import { AboutSummary } from "@/components/custom/home/AboutSummary/AboutSummary"
@@ -11,24 +13,25 @@ import { ProjectGrid } from "@/components/custom/home/ProjectGrid/ProjectGrid"
 import { ProjectIndex } from "@/components/custom/home/ProjectIndex/ProjectIndex"
 import { ProjectCard } from "@/components/custom/projects/ProjectCard/ProjectCard"
 import { photos } from "@/content/photos"
-import { mainProjects, projects } from "@/content/projects/projects"
-import { TestPoint } from "@/features/easterEggs/TestPoint"
-import { site } from "@/shared/site"
+import { mainProjects, projectAddress, projects } from "@/content/projects/projects"
+import { TestPoint } from "@/features/easterEggs/TestPoint/TestPoint"
+import { contentID } from "@/shared/site/navigation"
+import { site } from "@/shared/site/site"
 import styles from "./page.module.css"
 
 // *********************************************************************************************************************
 // Constants ***********************************************************************************************************
 // *********************************************************************************************************************
+
 const smallProjects = projects
 	.filter((project) => !mainProjects.includes(project))
-	.map(({ name, slug, tools }) => ({ href: `/projects/${slug}`, name, tools }))
+	.map(({ name, slug, tools }) => ({ href: projectAddress(slug), name, tools }))
 
 // *********************************************************************************************************************
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
+
 /**
- * The home page: what I do, my photo, my projects and a few words about me.
- *
  * @returns The page
  */
 export default function HomePage() {
@@ -41,28 +44,16 @@ export default function HomePage() {
 
 	return (
 		<>
-			<main className={styles.page} id="content">
+			<main className={styles.page} id={contentID}>
 				<div>
 					<Hero photo={portrait} subtitle={site.studies} title={site.role}>
 						<p className={styles.lead}>I focus on {site.focus}.</p>
 						<div className={styles.actions}>
 							<ButtonLink href="/resume">Read my resume</ButtonLink>
-							<ButtonLink href="/projects" variant="secondary">See my projects</ButtonLink>
+							<ButtonLink href="/projects" variant={ButtonVariant.secondary}>See my projects</ButtonLink>
 						</div>
 					</Hero>
-					<ProjectGrid more={<ProjectIndex projects={smallProjects} />}>
-						{mainProjects.map(({ acronym, color, diagram, name, slug, tools }) => (
-							<ProjectCard
-								acronym={acronym}
-								color={color}
-								diagram={diagram}
-								href={`/projects/${slug}`}
-								key={slug}
-								name={name}
-								tools={tools}
-							/>
-						))}
-					</ProjectGrid>
+					<HomeProjects />
 				</div>
 				<AboutSummary photo={<Photo {...photos.graduationDiploma} isBlock ratio="4 / 3" sizes="(max-width: 900px) 100vw, 560px" />}>
 					<p>
@@ -76,5 +67,30 @@ export default function HomePage() {
 			</main>
 			<SiteFooter sheet="Home" />
 		</>
+	)
+}
+
+// *********************************************************************************************************************
+// Internal functions **************************************************************************************************
+// *********************************************************************************************************************
+
+/**
+ * @returns The section
+ */
+function HomeProjects() {
+	return (
+		<ProjectGrid more={<ProjectIndex projects={smallProjects} />}>
+			{mainProjects.map(({ acronym, color, diagram, name, slug, tools }) => (
+				<ProjectCard
+					acronym={acronym}
+					color={color}
+					diagram={diagram}
+					href={projectAddress(slug)}
+					key={slug}
+					name={name}
+					tools={tools}
+				/>
+			))}
+		</ProjectGrid>
 	)
 }

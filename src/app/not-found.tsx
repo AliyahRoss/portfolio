@@ -1,23 +1,28 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
+
 import type { Metadata } from "next"
-import { SiteFooter } from "@/app/SiteFooter"
+import { SiteFooter } from "./SiteFooter"
 import { ButtonLink } from "@/components/core/Button/ButtonLink"
 import { Heading } from "@/components/core/Heading/Heading"
+import { HeadingSize } from "@/components/core/Heading/headingSize"
 import { Trace } from "@/components/custom/circuit/Trace/Trace"
 import { Via } from "@/components/custom/circuit/Via/Via"
 import { Wiring } from "@/components/custom/circuit/Wiring/Wiring"
+import { contentID } from "@/shared/site/navigation"
 import styles from "./not-found.module.css"
 
 // *********************************************************************************************************************
 // Constants ***********************************************************************************************************
 // *********************************************************************************************************************
+
 export const metadata: Metadata = { title: "Page not found" }
 
 // *********************************************************************************************************************
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
+
 /**
  * Shows when a page doesn't exist: a trace with a gap in it.
  *
@@ -26,7 +31,7 @@ export const metadata: Metadata = { title: "Page not found" }
 export default function NotFoundPage() {
 	return (
 		<>
-			<main className={styles.page} id="content">
+			<main className={styles.page} id={contentID}>
 				<Wiring height={60} width={280}>
 					<Trace points={[[8, 48], [54, 48], [90, 12], [112, 12]]} />
 					<Trace points={[[168, 12], [190, 12], [226, 48], [272, 48]]} />
@@ -35,7 +40,7 @@ export default function NotFoundPage() {
 					<Via x={168} y={12} />
 					<Via x={272} y={48} />
 				</Wiring>
-				<Heading level={1} size="title">No connection</Heading>
+				<Heading level={1} size={HeadingSize.title}>No connection</Heading>
 				<p>This page moved, or I haven’t built it yet.</p>
 				<ButtonLink href="/">Go to the home page</ButtonLink>
 			</main>

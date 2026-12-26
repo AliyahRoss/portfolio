@@ -1,40 +1,48 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
+
 import { Drawing } from "@/components/custom/diagrams/Drawing/Drawing"
 import styles from "./Pipeline.module.css"
 
 // *********************************************************************************************************************
+// Enums ***************************************************************************************************************
+// *********************************************************************************************************************
+
+enum StageLook {
+	busy = "busy", // It works in the cycle that the drawing points out.
+	plain = "plain",
+	shared = "shared" // It gives or gets a result early.
+}
+
+// *********************************************************************************************************************
 // Constants ***********************************************************************************************************
 // *********************************************************************************************************************
-/** The cycle in which every stage has work to do, counted from 0. */
-const busyCycle = 4
 
-const column = 28.4
+const busyCycle = 4 // The cycle in which every stage has work to do, counted from 0.
 const cycles = [1, 2, 3, 4, 5, 6, 7, 8, 9]
 const instructions = ["add x5,x1,x2", "sub x6,x5,x3", "and x7,x1,x4", "or x8,x2,x3", "xor x9,x3,x4"]
-const left = 104
-const row = 30
+const stages = ["F", "D", "E", "M", "W"] // Fetch, decode, execute, memory and write.
 
-/** Fetch, decode, execute, memory and write. */
-const stages = ["F", "D", "E", "M", "W"]
-
-const top = 32
+const column = 28.4 // From one cycle to the next.
+const left = 104 // Where the first stage of the first instruction goes, counted from the left.
+const row = 30 // From one instruction to the next.
+const top = 32 // How far down the first instruction is.
 
 // *********************************************************************************************************************
 // Types ***************************************************************************************************************
 // *********************************************************************************************************************
+
 type StageProps = {
-	/** Which instruction it belongs to, from 0. */
-	instruction: number
+	instruction: number // Which instruction it belongs to, from 0.
 	name: string
-	/** Which stage it is, from 0. */
-	stage: number
+	stage: number // Which stage it is, from 0.
 }
 
 // *********************************************************************************************************************
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
+
 /**
  * Five instructions on their way through my processor. Each one starts before the last one is done, and the second one
  * gets the result of the first one early.
@@ -69,19 +77,18 @@ export function Pipeline() {
 // *********************************************************************************************************************
 // Internal functions **************************************************************************************************
 // *********************************************************************************************************************
+
 /**
- * One stage of one instruction.
- *
  * @param props - The stage and the instruction
  * @returns A box with the letter of the stage
  */
 function Stage({ instruction, name, stage }: StageProps) {
-	const tone = pickTone(instruction, stage)
+	const look = pickLook(instruction, stage)
 	const x = left + (instruction + stage) * column
 	const y = top + instruction * row
 
 	return (
-		<g className={styles[tone]}>
+		<g className={styles[look]}>
 			<rect height="23" rx="4" width="24" x={x} y={y} />
 			<text className={styles.letter} textAnchor="middle" x={x + 12} y={y + 16}>{name}</text>
 		</g>
@@ -89,14 +96,12 @@ function Stage({ instruction, name, stage }: StageProps) {
 }
 
 /**
- * Picks the look of a stage.
- *
  * @param instruction - Which instruction, from 0
  * @param stage - Which stage, from 0
- * @returns The name of the look
+ * @returns The look
  */
-function pickTone(instruction: number, stage: number) {
-	if (instruction + stage === busyCycle) return "busy"
-	if (instruction < 2 && stage === 2) return "shared"
-	return "plain"
+function pickLook(instruction: number, stage: number) {
+	if (instruction + stage === busyCycle) return StageLook.busy
+	if (instruction < 2 && stage === 2) return StageLook.shared
+	return StageLook.plain
 }

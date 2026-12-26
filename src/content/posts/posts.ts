@@ -1,8 +1,11 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
+
 import type { MDXContent } from "mdx/types"
 import { photos } from "@/content/photos"
+import { CatName } from "@/shared/cats/catName"
+import { Outfit } from "@/shared/cats/outfit"
 import Cats from "./cats.mdx"
 import Graduation from "./graduation.mdx"
 import Hobbies from "./hobbies.mdx"
@@ -11,37 +14,35 @@ import Lately from "./lately.mdx"
 // *********************************************************************************************************************
 // Types ***************************************************************************************************************
 // *********************************************************************************************************************
+
 export type PostPhoto = {
 	alt: string
-	/** The kitty that sits on top of its own photo. */
-	owner?: string
+	owner?: CatName // The kitty that sits on top of its own photo.
 	src?: string
 }
 
 export type Post = {
 	Body: MDXContent
-	/** A photo without a src holds the space until the real one is ready. */
-	photos: readonly PostPhoto[]
-	/** What the kitties wear around the post, if it's the first one. */
-	outfit?: "graduate"
-	/** Takes the full width of the page. */
-	isWide?: boolean
+	photos: readonly PostPhoto[] // A photo without a src holds the space until the real one is ready.
+	outfit?: Outfit // What the kitties wear around the post, if it's the first one.
+	isWide?: boolean // Takes the full width of the page.
 	title: string
 }
 
 // *********************************************************************************************************************
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
-/** My posts, in the order the About page shows them. The first one goes at the top. */
+
+// My posts, in the order the About page shows them. The first one goes at the top.
 export const posts: readonly [Post, ...Post[]] = [
-	{ Body: Graduation, outfit: "graduate", photos: [photos.graduationDiploma], title: "I graduated!" },
+	{ Body: Graduation, outfit: Outfit.graduate, photos: [photos.graduationDiploma], title: "I graduated!" },
 	{
 		Body: Cats,
 		isWide: true,
 		photos: [
-			{ ...photos.kaneki, owner: "Kaneki" },
-			{ ...photos.lady, owner: "Lady" },
-			{ ...photos.muffin, owner: "Muffin" }
+			{ ...photos.kaneki, owner: CatName.kaneki },
+			{ ...photos.lady, owner: CatName.lady },
+			{ ...photos.muffin, owner: CatName.muffin }
 		],
 		title: "Meet the kitties"
 	},

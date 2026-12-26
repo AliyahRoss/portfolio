@@ -1,6 +1,7 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
+
 import { i2cController } from "@/content/projects/i2cController"
 import { noiseReduction } from "@/content/projects/noiseReduction"
 import { operatingSystem } from "@/content/projects/operatingSystem"
@@ -11,21 +12,22 @@ import { seniorDesign } from "@/content/projects/seniorDesign"
 // *********************************************************************************************************************
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
-/** My certificate, and where anyone can check that it's real. */
+
+// My certificate, and where anyone can check that it's real.
 export const certificate = {
 	href: "https://www.parchment.com/lp/award/94784c67-977d-4d05-8c48-424cdba6ac1a",
 	issuer: "University of Texas at Arlington",
 	name: "Undergraduate Certificate in Embedded Systems"
 } as const
 
-/** My degree, and where anyone can check that it's real. */
+// My degree, and where anyone can check that it's real.
 export const degree = {
 	href: "https://www.parchment.com/lp/award/77fa6eb2-c1ea-44e9-bc40-f36134fa946d",
 	issuer: "University of Texas at Arlington",
 	name: "Bachelor of Science in Computer Engineering"
 } as const
 
-/** Everything on the resume page except my contact details, which are in site.ts. The PDF is a print of that page. */
+// Everything on the resume page except my contact details, which are in site.ts. The PDF is a print of that page.
 export const resume = {
 	education: [
 		{

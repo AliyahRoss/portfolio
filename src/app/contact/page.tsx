@@ -1,6 +1,7 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
+
 import type { Metadata } from "next"
 import { SiteFooter } from "@/app/SiteFooter"
 import { Card } from "@/components/core/Card/Card"
@@ -8,13 +9,14 @@ import { ContactList } from "@/components/custom/contact/ContactList/ContactList
 import { Columns } from "@/components/custom/layout/Columns/Columns"
 import { Page } from "@/components/custom/layout/Page/Page"
 import { PageHeader } from "@/components/custom/layout/PageHeader/PageHeader"
-import { ContactForm } from "@/features/contact/ContactForm"
-import { site } from "@/shared/site"
+import { ContactForm } from "@/features/contact/ContactForm/ContactForm"
+import { site } from "@/shared/site/site"
 import styles from "./page.module.css"
 
 // *********************************************************************************************************************
 // Constants ***********************************************************************************************************
 // *********************************************************************************************************************
+
 const links = [
 	{ href: `mailto:${site.email}`, label: "Email", text: site.email },
 	{ href: site.github, label: "GitHub", text: "AliyahRoss" },
@@ -27,9 +29,8 @@ export const metadata: Metadata = { title: "Contact" }
 // *********************************************************************************************************************
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
+
 /**
- * The contact page: a form that emails me, and my other links.
- *
  * @returns The page
  */
 export default function ContactPage() {

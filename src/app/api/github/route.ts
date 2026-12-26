@@ -1,15 +1,16 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
+
 import { connection } from "next/server"
-import { findUpdates } from "@/server/gitHub"
+import { findUpdates } from "@/server/news/gitHub"
+import { StatusCode } from "@/shared/requests/statusCode"
 
 // *********************************************************************************************************************
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
+
 /**
- * Answers with my newest changes on GitHub.
- *
  * @returns The changes
  */
 export async function GET() {
@@ -19,6 +20,6 @@ export async function GET() {
 		return Response.json(await findUpdates())
 	} catch (error) {
 		console.error("The GitHub updates couldn't be loaded.", error)
-		return Response.json(null, { status: 502 })
+		return Response.json(null, { status: StatusCode.badGateway })
 	}
 }

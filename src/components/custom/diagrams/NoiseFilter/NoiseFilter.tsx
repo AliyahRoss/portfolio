@@ -1,27 +1,30 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
+
 import { Drawing } from "@/components/custom/diagrams/Drawing/Drawing"
 import styles from "./NoiseFilter.module.css"
 
 // *********************************************************************************************************************
 // Constants ***********************************************************************************************************
 // *********************************************************************************************************************
-/** How many of the notes the filter keeps, counted from the lowest. */
-const keptNotes = 10
 
-/** How loud each note is, from low to high. The last ones are the noise. */
+const keptNotes = 10 // How many of the notes the filter keeps, counted from the lowest.
+// How loud each note is, from low to high. The last ones are the noise.
 const notes = [24, 38, 62, 74, 58, 66, 42, 30, 20, 10, 26, 34, 30, 38, 28, 33]
+const noteWidth = 9.9 // From one note to the next.
 
-const noteWidth = 9.9
-const rightSide = 202
+const floor = 200 // The bottom of the notes.
+const rightSide = 202 // Where the recording after the filter starts.
+const limit = rightSide + keptNotes * noteWidth - 1.5 // The line between what stays and what goes.
 
-/** The line between what stays and what goes. */
-const limit = rightSide + keptNotes * noteWidth - 1.5
+// The recordings: how high their middle is, how many points they have, and how far apart those are.
+const wave = { gap: 0.79, middle: 68, points: 201 }
 
 // *********************************************************************************************************************
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
+
 /**
  * A recording before and after my filter: the sound wave above, and how loud each note is below. Everything above 2 kHz
  * goes.
@@ -47,7 +50,7 @@ export function NoiseFilter() {
 				const before = isKept ? styles.kept : styles.noise
 				const after = isKept ? styles.kept : styles.removed
 				const x = index * noteWidth
-				const y = 200 - loudness
+				const y = floor - loudness
 				return (
 					<g key={x}>
 						<rect className={before} height={loudness} width="7" x={x} y={y} />
@@ -71,17 +74,16 @@ export function NoiseFilter() {
 // *********************************************************************************************************************
 // Internal functions **************************************************************************************************
 // *********************************************************************************************************************
+
 /**
- * Draws the recording as a sound wave, with noise on top.
- *
  * @param left - Where it starts
  * @param noise - How much the noise moves the wave, at each point across
  * @returns The points of the line
  */
 function drawWave(left: number, noise: (x: number) => number) {
-	return Array.from({ length: 201 }, (_, index) => {
-		const x = index * 0.79
+	return Array.from({ length: wave.points }, (_, index) => {
+		const x = index * wave.gap
 		const sound = 19 * Math.sin(x * 0.12) + 10 * Math.sin(x * 0.24 + 0.6)
-		return `${(left + x).toFixed(1)},${(68 - sound - noise(x)).toFixed(1)}`
+		return `${(left + x).toFixed(1)},${(wave.middle - sound - noise(x)).toFixed(1)}`
 	}).join(" ")
 }

@@ -1,14 +1,18 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
+
 import type { ReactNode } from "react"
 import { ButtonLink } from "@/components/core/Button/ButtonLink"
+import { ButtonVariant } from "@/components/core/Button/buttonLook"
 import { Heading } from "@/components/core/Heading/Heading"
+import { HeadingSize } from "@/components/core/Heading/headingSize"
 import styles from "./AboutSummary.module.css"
 
 // *********************************************************************************************************************
 // Types ***************************************************************************************************************
 // *********************************************************************************************************************
+
 type AboutSummaryProps = {
 	children: ReactNode
 	photo: ReactNode
@@ -17,9 +21,8 @@ type AboutSummaryProps = {
 // *********************************************************************************************************************
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
+
 /**
- * A short introduction to me on the home page, which leads to the About page.
- *
  * @param props - The text and the photo
  * @returns The section
  */
@@ -28,9 +31,9 @@ export function AboutSummary({ children, photo }: AboutSummaryProps) {
 		<section className={styles.summary}>
 			<div>{photo}</div>
 			<div className={styles.text}>
-				<Heading level={2} size="section">About me</Heading>
+				<Heading level={2} size={HeadingSize.section}>About me</Heading>
 				{children}
-				<ButtonLink href="/about" variant="secondary">More about me</ButtonLink>
+				<ButtonLink href="/about" variant={ButtonVariant.secondary}>More about me</ButtonLink>
 			</div>
 		</section>
 	)

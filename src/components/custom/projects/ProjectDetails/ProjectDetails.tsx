@@ -1,17 +1,20 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
+
 import type { ReactNode } from "react"
 import { Columns } from "@/components/custom/layout/Columns/Columns"
-import { Panel, type PanelColor } from "@/components/custom/layout/Panel/Panel"
+import { Panel } from "@/components/custom/layout/Panel/Panel"
+import { Outfit } from "@/shared/cats/outfit"
+import type { PanelColor } from "@/shared/projects/projectKinds"
 import styles from "./ProjectDetails.module.css"
 
 // *********************************************************************************************************************
 // Types ***************************************************************************************************************
 // *********************************************************************************************************************
+
 type ProjectDetailsProps = {
-	/** Takes the place of the drawing. */
-	board?: ReactNode
+	board?: ReactNode // Takes the place of the drawing.
 	children: ReactNode
 	color: PanelColor
 	drawing: ReactNode
@@ -22,6 +25,7 @@ type ProjectDetailsProps = {
 // *********************************************************************************************************************
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
+
 /**
  * The main part of a project's page: the drawing in the project's color, the story beside the specs, then the photos.
  *
@@ -32,7 +36,7 @@ export function ProjectDetails({ board, children, color, drawing, photos, specs 
 	return (
 		<div className={styles.details}>
 			{board || (
-				<Panel color={color} outfit="scholar">
+				<Panel color={color} outfit={Outfit.scholar}>
 					<div className={styles.drawing}>{drawing}</div>
 				</Panel>
 			)}

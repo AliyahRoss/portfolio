@@ -3,16 +3,17 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
+
 import { useCallback, useState } from "react"
 import { Button } from "@/components/core/Button/Button"
+import { ButtonVariant } from "@/components/core/Button/buttonLook"
 import { Toast } from "@/components/core/Toast/Toast"
 
 // *********************************************************************************************************************
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
+
 /**
- * A button that shows a toast, for the design system page.
- *
  * @returns The button and its toast
  */
 export function ToastExample() {
@@ -22,7 +23,7 @@ export function ToastExample() {
 
 	return (
 		<>
-			<Button onClick={_show} variant="secondary">Show a toast</Button>
+			<Button onClick={_show} variant={ButtonVariant.secondary}>Show a toast</Button>
 			<Toast message={message} onClose={_hide} />
 		</>
 	)

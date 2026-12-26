@@ -1,13 +1,16 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
+
 import { TitleBlock } from "@/components/custom/layout/TitleBlock/TitleBlock"
-import { EggSpot } from "@/features/easterEggs/EggSpot"
-import { site } from "@/shared/site"
+import { EggName } from "@/features/easterEggs/eggs/eggs"
+import { EggSpot } from "@/features/easterEggs/EggSpot/EggSpot"
+import { site } from "@/shared/site/site"
 
 // *********************************************************************************************************************
 // Types ***************************************************************************************************************
 // *********************************************************************************************************************
+
 type SiteFooterProps = {
 	sheet: string
 	title?: string
@@ -16,16 +19,15 @@ type SiteFooterProps = {
 // *********************************************************************************************************************
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
+
 /**
- * The bottom of every page, with my details filled in.
- *
  * @param props - The name of the page, and another heading if it needs one
  * @returns The footer
  */
 export function SiteFooter({ sheet, title }: SiteFooterProps) {
 	return (
 		<TitleBlock details={site} sheet={sheet} title={title}>
-			<EggSpot name="binary">01000001 01010010</EggSpot>
+			<EggSpot name={EggName.binary}>01000001 01010010</EggSpot>
 		</TitleBlock>
 	)
 }

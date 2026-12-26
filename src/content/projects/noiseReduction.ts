@@ -1,14 +1,22 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
+
+import { Area, DiagramKind, PanelColor } from "@/shared/projects/projectKinds"
 import type { Project } from "./projectType"
 
 // *********************************************************************************************************************
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
+
 export const noiseReduction: Project = {
-	areas: ["Software"],
-	color: "wine",
+	name: "Audio noise reduction",
+	slug: "audio-noise-reduction",
+
+	areas: [Area.software],
+	color: PanelColor.wine,
+	diagram: DiagramKind.noiseFilter,
+
 	details: {
 		photos: [],
 		sections: [
@@ -45,9 +53,6 @@ export const noiseReduction: Project = {
 			{ label: "Removes", value: "From 2.5 kHz, by 30.96 dB" }
 		]
 	},
-	diagram: "noiseFilter",
-	name: "Audio noise reduction",
-	slug: "audio-noise-reduction",
 	summary: "A filter that takes high-pitched noise out of a recording and leaves the low sounds alone. I "
 		+ "designed it in MATLAB and compared the sound before and after.",
 	tools: ["MATLAB"]

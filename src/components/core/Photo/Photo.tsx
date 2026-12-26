@@ -1,18 +1,19 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
+
 import Image, { type StaticImageData } from "next/image"
 import { BlockSides } from "@/components/core/BlockSides/BlockSides"
-import { joinNames } from "@/shared/classNames"
+import { joinNames } from "@/shared/helpers/classNames"
 import styles from "./Photo.module.css"
 
 // *********************************************************************************************************************
 // Types ***************************************************************************************************************
 // *********************************************************************************************************************
+
 type PhotoProps = {
 	alt: string
-	/** Makes the photo look like a solid block that stands on the page. */
-	isBlock?: boolean
+	isBlock?: boolean // Makes the photo look like a solid block that stands on the page.
 	isFirstOnPage?: boolean
 	position?: string
 	ratio: string
@@ -23,6 +24,7 @@ type PhotoProps = {
 // *********************************************************************************************************************
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
+
 /**
  * A photo cropped to a set shape. Without a photo, it holds the space and shows what goes there.
  *
