@@ -1,5 +1,4 @@
 .panel {
-	border-radius: var(--radius-block);
 	color: var(--text);
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
@@ -10,29 +9,34 @@
 .cerulean {
 	background: var(--panel-cerulean);
 
-	--ledge: color-mix(in srgb, var(--panel-cerulean) 74%, var(--white));
+	--block-side: color-mix(in srgb, var(--panel-cerulean) 66%, var(--ink-wine));
+	--block-top: color-mix(in srgb, var(--panel-cerulean) 74%, var(--white));
 }
 
 .espresso {
 	background: var(--panel-espresso);
 
-	--ledge: color-mix(in srgb, var(--panel-espresso) 74%, var(--white));
+	--block-side: color-mix(in srgb, var(--panel-espresso) 66%, var(--ink-wine));
+	--block-top: color-mix(in srgb, var(--panel-espresso) 74%, var(--white));
 }
 
 .navy {
 	background: var(--panel-navy);
 
-	--ledge: color-mix(in srgb, var(--panel-navy) 74%, var(--white));
+	--block-side: color-mix(in srgb, var(--panel-navy) 66%, var(--ink-wine));
+	--block-top: color-mix(in srgb, var(--panel-navy) 74%, var(--white));
 }
 
 .night {
 	background: var(--panel-night);
 
-	--ledge: color-mix(in srgb, var(--panel-night) 74%, var(--white));
+	--block-side: color-mix(in srgb, var(--panel-night) 84%, var(--white));
+	--block-top: color-mix(in srgb, var(--panel-night) 74%, var(--white));
 }
 
 .wine {
 	background: var(--panel-wine);
 
-	--ledge: color-mix(in srgb, var(--panel-wine) 74%, var(--white));
+	--block-side: color-mix(in srgb, var(--panel-wine) 66%, var(--ink-wine));
+	--block-top: color-mix(in srgb, var(--panel-wine) 74%, var(--white));
 }

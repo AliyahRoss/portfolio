@@ -3,7 +3,6 @@
 // *********************************************************************************************************************
 import type { ReactNode } from "react"
 import { Heading } from "@/components/core/Heading/Heading"
-import { TextLink } from "@/components/core/TextLink/TextLink"
 import styles from "./ProjectGrid.module.css"
 
 // *********************************************************************************************************************
@@ -29,7 +28,6 @@ export function ProjectGrid({ children, more }: ProjectGridProps) {
 		<section>
 			<div className={styles.top}>
 				<Heading level={2} size="section">Projects</Heading>
-				<TextLink href="/projects" isStandalone>See all projects</TextLink>
 			</div>
 			<div className={styles.cards}>{children}</div>
 			{more}

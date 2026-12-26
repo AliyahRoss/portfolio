@@ -1,0 +1,59 @@
+.endless,
+.shadow,
+.side,
+.top {
+	pointer-events: none;
+	position: absolute;
+}
+
+.endless,
+.top {
+	background: var(--block-top);
+	bottom: 100%;
+	height: var(--block-depth);
+	left: 0;
+	right: 0;
+}
+
+/* The back is as wide as the front, but further to the right */
+.top {
+	clip-path: polygon(var(--block-depth) 0, 100% 0, calc(100% - var(--block-depth)) 100%, 0 100%);
+	right: calc(-1 * var(--block-depth));
+}
+
+.side {
+	background: var(--block-side);
+	bottom: 0;
+	clip-path: polygon(0 var(--block-depth), 100% 0, 100% calc(100% - var(--block-depth)), 0 100%);
+	left: 100%;
+	top: calc(-1 * var(--block-depth));
+	width: var(--block-depth);
+}
+
+/* Lies on the ground. It starts at the bottom edges and falls to the right, going back at the same angle as the side. */
+.shadow {
+	bottom: -3px;
+	filter: blur(3px);
+	height: calc(var(--block-depth) + 3px);
+	left: 0;
+	right: calc(-1 * var(--block-depth) - var(--block-shadow-length));
+	z-index: -1;
+}
+
+/* The shape is cut in here, because the blur has to come after the cut */
+.shadow::before {
+	background: var(--block-shadow);
+	clip-path: polygon(var(--block-depth) 0, 100% 0, calc(100% - var(--block-depth)) 100%, 3px 100%);
+	content: "";
+	inset: 0;
+	position: absolute;
+}
+
+@media print {
+	.endless,
+	.shadow,
+	.side,
+	.top {
+		display: none;
+	}
+}

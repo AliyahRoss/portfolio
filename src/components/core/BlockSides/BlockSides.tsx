@@ -1,25 +1,34 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
-import type { ComponentProps } from "react"
+import styles from "./BlockSides.module.css"
 
 // *********************************************************************************************************************
 // Types ***************************************************************************************************************
 // *********************************************************************************************************************
-type NewTabLinkProps = ComponentProps<"a"> & { href: string }
+type BlockSidesProps = {
+	/** Goes from one edge of the screen to the other, so its right side can't be seen. */
+	isEndless?: boolean
+}
 
 // *********************************************************************************************************************
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
 /**
- * A link that opens in a new tab. Every other link is built on this one. Email links open the mail app, and links to a
- * place on the same page stay on it.
+ * Makes its parent look like a solid block: the top, the right side and the shadow on the ground. Every block is seen
+ * from the same direction, a little from above and from the right. The top is marked as a perch, a place to sit.
  *
- * @param props - Anything a normal link takes
- * @returns The link
+ * @param props - Whether the block fills the width of the screen
+ * @returns The sides
  */
-export function NewTabLink({ href, ...rest }: NewTabLinkProps) {
-	const isPage = !href.startsWith("mailto:") && !href.startsWith("#")
-	const target = isPage ? "_blank" : undefined
-	return <a href={href} rel="noopener" target={target} {...rest} />
+export function BlockSides({ isEndless = false }: BlockSidesProps) {
+	if (isEndless) return <span aria-hidden="true" className={styles.endless} data-perch />
+
+	return (
+		<>
+			<span aria-hidden="true" className={styles.shadow} />
+			<span aria-hidden="true" className={styles.side} />
+			<span aria-hidden="true" className={styles.top} data-perch />
+		</>
+	)
 }

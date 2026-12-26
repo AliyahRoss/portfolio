@@ -63,15 +63,15 @@ portfolio/
 │   │   └── resume/
 │   ├── components/
 │   │   ├── core/             building blocks that would work on any site
+│   │   │   ├── BlockSides/
 │   │   │   ├── Button/
 │   │   │   ├── Card/
 │   │   │   ├── CardLink/
 │   │   │   ├── Field/
 │   │   │   ├── FilterBar/
 │   │   │   ├── Heading/
-│   │   │   ├── Ledge/
-│   │   │   ├── NewTabLink/
 │   │   │   ├── Photo/
+│   │   │   ├── SiteLink/
 │   │   │   ├── SkipLink/
 │   │   │   ├── TextLink/
 │   │   │   └── Toast/

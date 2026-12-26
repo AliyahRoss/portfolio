@@ -2,13 +2,13 @@
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
 import type { ComponentProps } from "react"
-import { NewTabLink } from "@/components/core/NewTabLink/NewTabLink"
+import { SiteLink } from "@/components/core/SiteLink/SiteLink"
 import styles from "./CardLink.module.css"
 
 // *********************************************************************************************************************
 // Types ***************************************************************************************************************
 // *********************************************************************************************************************
-type CardLinkProps = Omit<ComponentProps<typeof NewTabLink>, "className" | "style">
+type CardLinkProps = Omit<ComponentProps<typeof SiteLink>, "className" | "style">
 
 // *********************************************************************************************************************
 // Exports *************************************************************************************************************
@@ -20,5 +20,5 @@ type CardLinkProps = Omit<ComponentProps<typeof NewTabLink>, "className" | "styl
  * @returns The link
  */
 export function CardLink(props: CardLinkProps) {
-	return <NewTabLink className={styles.link} {...props} />
+	return <SiteLink className={styles.link} {...props} />
 }

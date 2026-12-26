@@ -7,7 +7,7 @@
 
 .photos {
 	display: grid;
-	gap: 14px;
+	gap: calc(14px + var(--block-depth));
 	grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
 	padding-bottom: var(--space-2);
 }

@@ -4,13 +4,16 @@
 	grid-template-columns: minmax(0, 1fr);
 }
 
-/* On small screens the drawing keeps a readable size and scrolls sideways */
-.scroller {
-	overflow-x: auto;
-}
+/* On a phone the drawing keeps a readable size, and a finger moves it sideways */
+@media (max-width: 600px) {
+	.scroller {
+		overflow-x: auto;
+		scrollbar-width: none;
+	}
 
-.scroller > svg {
-	min-width: 760px;
+	.scroller > svg {
+		min-width: 600px;
+	}
 }
 
 .note {

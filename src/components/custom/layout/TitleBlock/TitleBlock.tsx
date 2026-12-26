@@ -2,7 +2,7 @@
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
 import { Heading } from "@/components/core/Heading/Heading"
-import { Ledge } from "@/components/core/Ledge/Ledge"
+import { BlockSides } from "@/components/core/BlockSides/BlockSides"
 import { ContactLinks } from "@/components/custom/layout/ContactLinks/ContactLinks"
 import { NapButton } from "@/components/custom/layout/NapButton/NapButton"
 import styles from "./TitleBlock.module.css"
@@ -28,7 +28,7 @@ type TitleBlockProps = {
 export function TitleBlock({ details, sheet, title = "Get in touch" }: TitleBlockProps) {
 	return (
 		<footer className={styles.footer}>
-			<Ledge />
+			<BlockSides isEndless />
 			<div className={styles.content}>
 				<div>
 					<Heading level={2} size="feature">{title}</Heading>

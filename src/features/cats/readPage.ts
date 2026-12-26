@@ -6,7 +6,7 @@ import type { Nook, Perch, Wall, World } from "./catTypes"
 // *********************************************************************************************************************
 // Constants ***********************************************************************************************************
 // *********************************************************************************************************************
-/** Where cats put their feet on a ledge: this much of its depth behind the front edge. */
+/** Where cats put their feet on a block: this much of its depth behind the front edge. */
 const footing = 0.4
 
 const largeCat = 150
@@ -53,7 +53,8 @@ function findNook(page: DOMRect): Nook | null {
 }
 
 /**
- * Finds every place a cat can sit. Hidden and very narrow ones don't count.
+ * Finds every place a cat can sit. Hidden and very narrow ones don't count. The top of a block leans to the right, so
+ * the line where cats put their feet starts a little further in and is shorter than the whole top.
  *
  * @param page - The position of the page
  * @returns The perches
@@ -62,7 +63,8 @@ function findPerches(page: DOMRect): Perch[] {
 	return [...document.querySelectorAll("[data-perch]")]
 		.map((key) => {
 			const { bottom, height, left, width } = key.getBoundingClientRect()
-			return { key, left: left - page.left, top: bottom - page.top - height * footing, width }
+			const top = bottom - page.top - height * footing
+			return { key, left: left - page.left + height * footing, top, width: width - height }
 		})
 		.filter(({ width }) => width > 60)
 }

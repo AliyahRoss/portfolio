@@ -25,7 +25,7 @@
 
 .panels {
 	display: grid;
-	gap: var(--space-4);
+	gap: calc(var(--space-4) + var(--block-depth));
 	grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
 	/* Room for the cats, so they don't cover the colors */
 	padding-top: 72px;

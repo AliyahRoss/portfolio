@@ -1,7 +1,7 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
-import { Ledge } from "@/components/core/Ledge/Ledge"
+import { BlockSides } from "@/components/core/BlockSides/BlockSides"
 import { TextLink } from "@/components/core/TextLink/TextLink"
 import styles from "./ProjectIndex.module.css"
 
@@ -27,8 +27,8 @@ type ProjectIndexProps = {
  */
 export function ProjectIndex({ projects }: ProjectIndexProps) {
 	return (
-		<div className={styles.shelf}>
-			<Ledge />
+		<div>
+			<div className={styles.shelf}><BlockSides /></div>
 			<ul>
 				{projects.map(({ link, name, tools }) => (
 					<li className={styles.project} key={name}>

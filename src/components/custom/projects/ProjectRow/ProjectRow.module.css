@@ -1,10 +1,10 @@
-/* The traces are as tall as the space between two rows. They end behind the ledge of the next card. */
+/* The traces are as tall as the space between two rows. They end behind the top of the next card. */
 .row {
 	align-items: center;
 	display: grid;
 	gap: 22px 88px;
 	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-	padding-bottom: calc(84px + var(--ledge-depth));
+	padding-bottom: calc(84px + var(--block-depth));
 	position: relative;
 }
 
@@ -28,7 +28,7 @@
 }
 
 .traces {
-	bottom: var(--ledge-depth);
+	bottom: var(--block-depth);
 	left: calc(50% - 88px);
 	position: absolute;
 }

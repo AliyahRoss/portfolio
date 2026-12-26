@@ -11,7 +11,7 @@
 
 .grid {
 	display: grid;
-	gap: var(--space-5);
+	gap: calc(var(--space-5) + var(--block-depth));
 	grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
 }
 

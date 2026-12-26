@@ -7,7 +7,7 @@
 	padding-bottom: var(--space-below);
 
 	/* The traces go on past the heading of the projects, down to the first cards */
-	--space-below: calc(142px + max(var(--touch-target), 1.05 * var(--size-section)));
+	--space-below: calc(142px + 1.05 * var(--size-section));
 }
 
 .text {

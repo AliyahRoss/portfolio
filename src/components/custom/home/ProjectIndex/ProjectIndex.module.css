@@ -1,15 +1,7 @@
 .shelf {
-	padding-top: 10px;
-	position: relative;
-}
-
-/* The front of the shelf */
-.shelf::before {
 	background: var(--card);
-	content: "";
 	height: 10px;
-	inset: 0 0 auto;
-	position: absolute;
+	position: relative;
 }
 
 .project {

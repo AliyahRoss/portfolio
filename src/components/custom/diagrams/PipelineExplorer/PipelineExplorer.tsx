@@ -34,7 +34,7 @@ export function PipelineExplorer({ notes }: PipelineExplorerProps) {
 
 	return (
 		<div className={styles.explorer}>
-			<div aria-label="Processor drawing" className={styles.scroller} role="group" tabIndex={0}>
+			<div className={styles.scroller}>
 				<PipelineMap selected={selected} />
 			</div>
 			<FilterBar label="Parts of the processor" onChange={setSelected} options={parts} selected={selected} />

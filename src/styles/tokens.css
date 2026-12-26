@@ -80,14 +80,16 @@
 
 	/* Shape */
 	--line: 1.5px;
-	/* The top of a block. Panels mix their own. */
-	--ledge: light-dark(var(--mist), var(--cocoa));
-	/* How much of the top of a block can be seen */
-	--ledge-depth: 18px;
+	/* The sides of a block, with light from the top left. Panels mix their own. */
+	--block-shadow: rgb(0 0 0 / 35%);
+	--block-side: light-dark(#b9a3a8, var(--espresso));
+	--block-top: light-dark(var(--mist), var(--cocoa));
+	/* How far the shadow of a block reaches. On a phone there's only a little room next to it. */
+	--block-shadow-length: clamp(0px, var(--page-margin) - var(--block-depth), 14px);
+	/* How far blocks go back */
+	--block-depth: 18px;
 	/* The empty space on each side of the page: 20% of a computer screen, and almost nothing on a phone */
 	--page-margin: clamp(20px, 45.6vw - 333px, 20vw);
-	/* The top corners of a block are square, because its ledge starts there */
-	--radius-block: 0 0 6px 6px;
 	--radius-large: 14px;
 	--radius-medium: 8px;
 	--touch-target: 44px;

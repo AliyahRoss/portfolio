@@ -1,15 +1,10 @@
 .top {
-	align-items: end;
-	display: flex;
-	flex-wrap: wrap;
-	gap: var(--space-2) var(--space-6);
-	justify-content: space-between;
 	padding-bottom: 42px;
 }
 
 .cards {
 	display: grid;
-	gap: calc(var(--space-5) + var(--ledge-depth)) var(--space-5);
+	gap: calc(var(--space-5) + var(--block-depth));
 	grid-template-columns: repeat(2, minmax(0, 1fr));
 	padding-bottom: 60px;
 }

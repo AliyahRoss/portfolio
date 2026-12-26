@@ -2,7 +2,7 @@
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
 import Image, { type StaticImageData } from "next/image"
-import { Ledge } from "@/components/core/Ledge/Ledge"
+import { BlockSides } from "@/components/core/BlockSides/BlockSides"
 import { joinNames } from "@/shared/classNames"
 import styles from "./Photo.module.css"
 
@@ -39,7 +39,7 @@ export function Photo({
 	src
 }: PhotoProps) {
 	const filling = src ? styles.frame : styles.placeholder
-	const shape = isBlock ? styles.block : styles.flat
+	const shape = isBlock ? undefined : styles.flat
 	const photo = src && (
 		<Image
 			alt={alt}
@@ -54,7 +54,7 @@ export function Photo({
 
 	return (
 		<div className={styles.photo}>
-			{isBlock && <Ledge />}
+			{isBlock && <BlockSides />}
 			<div className={joinNames(shape, filling)} style={{ aspectRatio: ratio }}>
 				{photo || alt}
 			</div>

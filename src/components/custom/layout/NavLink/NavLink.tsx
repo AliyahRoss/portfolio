@@ -4,7 +4,7 @@
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
 import { usePathname } from "next/navigation"
-import { NewTabLink } from "@/components/core/NewTabLink/NewTabLink"
+import { SiteLink } from "@/components/core/SiteLink/SiteLink"
 import styles from "./NavLink.module.css"
 
 // *********************************************************************************************************************
@@ -26,7 +26,7 @@ type NavLinkProps = {
  */
 export function NavLink({ href, label }: NavLinkProps) {
 	const current = currentState(href, usePathname())
-	return <NewTabLink aria-current={current} className={styles.link} href={href}>{label}</NewTabLink>
+	return <SiteLink aria-current={current} className={styles.link} href={href}>{label}</SiteLink>
 }
 
 // *********************************************************************************************************************
