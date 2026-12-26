@@ -33,14 +33,16 @@ export const boardColors = {
 	ring: "#e9d9c6",
 	silk: "#c9d6e6",
 	silver: "#d5d0c6",
+	spark: "#ffffff",
 	wire: "#b5382f",
 	wireLight: "#d9776f"
 } as const
 
-/** Each light, from left to right: its color when it's off, and the light it gives. */
-export const lightColors = [
-	{ glow: "#4dff9a", off: "#1f9d55" },
-	{ glow: "#fff04a", off: "#d8b400" },
-	{ glow: "#ffa53a", off: "#d9730d" },
-	{ glow: "#ff4b55", off: "#c0202a" }
-] as const
+/** Each light: its color when it's off, and the light it gives. */
+export const lightColors = {
+	blue: { glow: "#4d9dff", off: "#dfe8f2" },
+	green: { glow: "#4dff9a", off: "#1f9d55" },
+	orange: { glow: "#ffa53a", off: "#d9730d" },
+	red: { glow: "#ff4b55", off: "#c0202a" },
+	yellow: { glow: "#fff04a", off: "#d8b400" }
+} as const

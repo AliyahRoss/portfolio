@@ -11,6 +11,8 @@ import styles from "./ProjectCard.module.css"
 // Types ***************************************************************************************************************
 // *********************************************************************************************************************
 type ProjectCardProps = {
+	/** The short name, shown after the full one. */
+	acronym?: string
 	color: PanelColor
 	diagram?: DiagramKind
 	/** Where the card leads, if there's more to see. */
@@ -28,13 +30,14 @@ type ProjectCardProps = {
  * @param props - The project's name, tools, drawing, color and link
  * @returns The card
  */
-export function ProjectCard({ color, diagram, href, name, tools }: ProjectCardProps) {
-	const title = href ? <CardLink href={href}>{name}</CardLink> : name
+export function ProjectCard({ acronym, color, diagram, href, name, tools }: ProjectCardProps) {
+	const fullName = acronym ? `${name} (${acronym})` : name
+	const title = href ? <CardLink href={href}>{fullName}</CardLink> : fullName
 
 	return (
 		<Panel as="article" color={color}>
 			<div className={styles.card}>
-				{diagram && <Diagram kind={diagram} />}
+				{diagram && <div className={styles.drawing}><Diagram kind={diagram} /></div>}
 				<div className={styles.bottom}>
 					<div>
 						<Heading level={2} size="feature">{title}</Heading>

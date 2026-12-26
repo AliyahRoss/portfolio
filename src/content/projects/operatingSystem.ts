@@ -8,9 +8,11 @@ import type { Project } from "./projectType"
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
 export const operatingSystem: Project = {
+	acronym: "RTOS",
 	areas: ["Embedded"],
 	color: "espresso",
 	details: {
+		boardText: "I built this board to prove that the operating system works on real hardware.",
 		photos: [],
 		sections: [
 			{ text: catText(4), title: "What I built" },

@@ -1,0 +1,48 @@
+.screen {
+	fill: var(--scope-body);
+	font-size: 11.5px;
+	font-weight: var(--weight-bold);
+}
+
+.glass {
+	fill: var(--scope-screen);
+}
+
+.grid {
+	stroke: var(--scope-grid);
+}
+
+.middle {
+	stroke: var(--scope-grid-middle);
+}
+
+.clock,
+.data {
+	fill: none;
+	stroke-linejoin: round;
+	stroke-width: 2px;
+}
+
+.clock {
+	stroke: var(--drawing-yellow);
+}
+
+.data {
+	stroke: var(--maya-blue);
+}
+
+.clockMark {
+	fill: var(--drawing-yellow);
+}
+
+.dataMark {
+	fill: var(--maya-blue);
+}
+
+.ready {
+	fill: var(--drawing-green);
+}
+
+.meaning {
+	fill: var(--scope-chip);
+}

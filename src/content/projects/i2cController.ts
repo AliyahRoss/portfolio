@@ -26,7 +26,7 @@ export const i2cController: Project = {
 			{ label: "Source code", value: "Private" }
 		]
 	},
-	diagram: "i2cTiming",
+	diagram: "oscilloscope",
 	name: "I2C controller",
 	slug: "i2c-controller",
 	summary: catText(2),

@@ -2,7 +2,8 @@
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
 import { Group, PointLight } from "three"
-import { boardColors } from "./boardColors"
+import { boardColors, lightColors } from "./boardColors"
+import { createLight } from "./light"
 import { createPushButton } from "./pushButton"
 import {
 	addVoxel,
@@ -38,7 +39,7 @@ const smallParts = [
 /**
  * Creates the red board with the processor, a TI LaunchPad. It stands on the blue board.
  *
- * @returns The board and its three switches
+ * @returns The board, its blue light, its reset switch and the two switches my program doesn't use
  */
 export function createRedBoard() {
 	const debug = createChip("debug", 4)
@@ -50,11 +51,11 @@ export function createRedBoard() {
 	const powerGlow = new PointLight(boardColors.powerLight, 10, 14, 1.6)
 	powerGlow.position.set(-4, 5, -18)
 
-	const switches = [
-		createPushButton("switches", [13, 1, -16]),
-		createPushButton("switches", [-14, 1, 17]),
-		createPushButton("switches", [11, 1, 17])
-	]
+	const bulb: Voxels = new Map()
+	fillBox(bulb, [0, 0, 0], [1, 1, 1], lightColors.blue.off)
+	const blueLight = createLight("blue", lightColors.blue.glow, bulb, [6, 1, 15])
+	const resetSwitch = createPushButton("switches", [13, 1, -16])
+	const userSwitches = [createPushButton("switches", [-14, 1, 17]), createPushButton("switches", [11, 1, 17])]
 	const group = new Group()
 	group.add(
 		createVoxelMesh(createFace(), "launchpad"),
@@ -62,14 +63,16 @@ export function createRedBoard() {
 		createVoxelMesh(createPins(), "pins"),
 		createVoxelMesh(createSmallParts(), "launchpad"),
 		createVoxelMesh(createPorts(), "usb"),
+		blueLight.bulb,
+		blueLight.lamp,
 		createLamp("usb", [2, 1.4, 1.4], [-4, 1.6, -18], boardColors.powerLight),
 		debug,
 		powerGlow,
 		processor
 	)
-	for (const button of switches) group.add(button.group)
+	for (const button of [resetSwitch, ...userSwitches]) group.add(button.group)
 	group.position.set(-1, 8, -29)
-	return { group, switches }
+	return { blueLight, group, resetSwitch }
 }
 
 // *********************************************************************************************************************

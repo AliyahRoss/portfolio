@@ -1,37 +1,33 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
-import type { CSSProperties } from "react"
-import { joinNames } from "@/shared/classNames"
-import styles from "./PartPopup.module.css"
+import styles from "./BoardNote.module.css"
 import type { PartNote } from "./startBoard"
 
 // *********************************************************************************************************************
 // Types ***************************************************************************************************************
 // *********************************************************************************************************************
-type PartPopupProps = {
-	onClose: () => void
-	part: PartNote
+type BoardNoteProps = {
+	/** Missing until the visitor clicks on something. */
+	part: PartNote | null
 }
 
 // *********************************************************************************************************************
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
 /**
- * A few words about a part of the board, next to that part.
+ * A few words about what the visitor clicked on. It has its own place under the board, so it never covers anything.
  *
- * @param props - The part, and what to do when the visitor closes it
- * @returns The popup
+ * @param props - The part
+ * @returns The note
  */
-export function PartPopup({ onClose, part: { name, text, x, y } }: PartPopupProps) {
-	const side = y > 0.5 ? styles.above : styles.below
-	const place = { "--x": `${x * 100}%`, "--y": `${y * 100}%` }
+export function BoardNote({ part }: BoardNoteProps) {
+	const { name, text } = part || { name: "Try it", text: "Press a button, or click any part to see what it does. Drag to turn." }
 
 	return (
-		<div className={joinNames(styles.popup, side)} style={place as CSSProperties}>
+		<div aria-live="polite" className={styles.note}>
 			<p className={styles.name}>{name}</p>
 			<p>{text}</p>
-			<button aria-label="Close" className={styles.close} onClick={onClose} type="button">×</button>
 		</div>
 	)
 }

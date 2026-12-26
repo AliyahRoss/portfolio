@@ -3,9 +3,14 @@
 	gap: var(--space-6);
 	grid-template-columns: minmax(0, 1fr);
 	justify-self: center;
-	max-width: var(--width-page);
-	padding: var(--space-7) var(--space-4) 0;
+	max-width: calc(var(--width-page) + 2 * var(--page-margin));
+	padding: var(--space-7) var(--page-margin) 0;
 	width: 100%;
+}
+
+.drawing {
+	align-self: center;
+	padding: var(--space-5);
 }
 
 .lead {

@@ -1,16 +1,41 @@
+.name {
+	fill: var(--text);
+	font-weight: var(--weight-bold);
+}
+
+.priority {
+	fill: var(--text);
+	font-size: 12px;
+}
+
 .line {
 	stroke: var(--divider);
-	stroke-width: 1.5px;
 }
 
-.High {
-	fill: var(--signal);
-}
-
-.Medium {
+/* Each task has the color of its light */
+.blue {
+	color: var(--accent);
 	fill: var(--accent);
 }
 
-.Low {
-	fill: var(--text-muted);
+.coral {
+	color: var(--drawing-coral);
+	fill: var(--drawing-coral);
+}
+
+.green {
+	color: var(--drawing-green);
+	fill: var(--drawing-green);
+}
+
+.yellow {
+	color: var(--drawing-yellow);
+	fill: var(--drawing-yellow);
+}
+
+.wait {
+	fill: none;
+	stroke: currentcolor;
+	stroke-dasharray: 3 3;
+	stroke-width: 1.4px;
 }

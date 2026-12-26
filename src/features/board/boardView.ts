@@ -23,8 +23,16 @@ import {
 import { createBlueBoard } from "./blueBoard"
 import { aimCamera, fitDistance, middle, type Look } from "./boardCamera"
 import { boardColors } from "./boardColors"
+import type { Lights } from "./boardProgram"
 import type { PushButton } from "./pushButton"
 import { createRedBoard } from "./redBoard"
+import { createSparks, type Effect } from "./spark"
+
+// *********************************************************************************************************************
+// Constants ***********************************************************************************************************
+// *********************************************************************************************************************
+/** How much light is left on the board while a button's effect shows. */
+const dimmed = 0.35
 
 // *********************************************************************************************************************
 // Types ***************************************************************************************************************
@@ -47,17 +55,26 @@ export function createBoardView(canvas: HTMLCanvasElement) {
 
 	const blueBoard = createBlueBoard()
 	const redBoard = createRedBoard()
+	const bulbs = [["blue", redBoard.blueLight] as const, ...blueBoard.lights]
 	const camera = new PerspectiveCamera(26, 1, 1, 1500)
 	const center = new Vector3(...middle)
 	const highlight = new Color(boardColors.outline)
 	const ray = new Raycaster()
 	const scene = new Scene()
-	scene.add(new HemisphereLight("#ffffff", "#8a7a80", 2.26), createSun(), createGlow(), blueBoard.group, redBoard.group)
+	const sparks = createSparks()
+	const lamps = [new HemisphereLight("#ffffff", "#8a7a80", 2.26), createSun(), createGlow()]
+	const brightness = lamps.map(({ intensity }) => intensity)
+	scene.add(...lamps, blueBoard.group, redBoard.group)
 
 	const meshes: Mesh<BufferGeometry, Material>[] = []
 	scene.traverse((item) => {
 		if (item instanceof Mesh) meshes.push(item)
 	})
+	// Added after the search for parts, because nobody can click on them
+	scene.add(sparks.group)
+	sparks.draw(null)
+
+	const _findPart = (part: string) => meshes.find(({ name }) => name === part)
 
 	return {
 		blueButtons: blueBoard.pushButtons,
@@ -67,6 +84,7 @@ export function createBoardView(canvas: HTMLCanvasElement) {
 				mesh.material.dispose()
 				if (mesh instanceof InstancedMesh) mesh.dispose()
 			}
+			sparks.dispose()
 			renderer.dispose()
 		},
 		draw: (look: Look) => {
@@ -74,10 +92,10 @@ export function createBoardView(canvas: HTMLCanvasElement) {
 			if (!clientHeight || !clientWidth) return
 			renderer.setPixelRatio(Math.min(devicePixelRatio, 2))
 			renderer.setSize(clientWidth, clientHeight, false)
-			camera.aspect = clientWidth / clientHeight
 			// Draws only the part of the zoomed picture that shows, so it stays sharp
 			const { x, y, zoom } = look
 			const [height, width] = [clientHeight, clientWidth]
+			camera.aspect = width / height
 			camera.setViewOffset(width * zoom, height * zoom, width * x, height * y, width, height)
 			const { from, up } = aimCamera(look)
 			const distance = fitDistance(look, camera.aspect, Math.tan(camera.fov * Math.PI / 360) * 0.96)
@@ -98,24 +116,29 @@ export function createBoardView(canvas: HTMLCanvasElement) {
 		highlight: (part: string) => {
 			for (const { material, name } of meshes) {
 				const strength = name === part ? 0.22 : 0
-				const isBulb = blueBoard.lights.find((light) => light.material === material)
+				const isBulb = bulbs.find(([, light]) => light.material === material)
 				if (isBulb || !(material instanceof MeshLambertMaterial)) continue
 				material.emissive.copy(highlight).multiplyScalar(strength)
 			}
 		},
 		// Finds where a part is on the canvas, from 0 to 1 across and down
-		locate: (part: Object3D | string) => {
-			const found = typeof part === "string" ? meshes.find(({ name }) => name === part) : part
-			return measureSpot(found || scene, camera)
-		},
-		redSwitches: redBoard.switches,
-		setLights: (lights: readonly boolean[]) => {
-			for (const [index, { glow, lamp, material }] of blueBoard.lights.entries()) {
-				const strength = lights[index] ? 1 : 0
+		locate: (part: Object3D) => measureSpot(part, camera),
+		processor: _findPart("processor") || scene,
+		resetSwitch: redBoard.resetSwitch,
+		setLights: (lights: Lights) => {
+			for (const [color, { glow, lamp, material }] of bulbs) {
+				const strength = lights[color] ? 1 : 0
 				lamp.intensity = 72 * strength
 				material.emissive.copy(glow).multiplyScalar(0.85 * strength)
 			}
-		}
+		},
+		// Shows what a button changes. The board goes darker, so the lights stand out.
+		showEffect: (effect: Effect | null) => {
+			const strength = effect ? dimmed : 1
+			sparks.draw(effect)
+			for (const [index, lamp] of lamps.entries()) lamp.intensity = Number(brightness[index]) * strength
+		},
+		takeParts: (names: readonly string[]) => names.map(_findPart).filter((part) => part !== undefined)
 	}
 }
 

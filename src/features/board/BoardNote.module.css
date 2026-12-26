@@ -1,0 +1,9 @@
+/* Tall enough for most notes, so the page doesn't move */
+.note {
+	line-height: 1.45;
+	min-height: 88px;
+}
+
+.name {
+	font-weight: var(--weight-bold);
+}

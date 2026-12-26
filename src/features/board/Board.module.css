@@ -1,18 +1,20 @@
 .board {
 	align-items: center;
 	display: grid;
-	gap: var(--space-4);
-	grid-template-columns: 280px minmax(0, 1fr);
-	padding: 44px;
+	gap: var(--space-5) var(--space-7);
+	grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+	padding: var(--space-6);
 }
 
+.show,
 .text {
 	display: grid;
-	gap: 20px;
+	gap: var(--space-4);
+	grid-template-columns: minmax(0, 1fr);
 }
 
 .stage {
-	aspect-ratio: 900 / 650;
+	aspect-ratio: 4 / 3;
 	position: relative;
 	width: 100%;
 }
@@ -35,28 +37,11 @@
 	animation: pulse 1.8s infinite;
 	border: 2px solid var(--text);
 	border-radius: 50%;
-	height: 34px;
-	margin: -17px;
+	height: 26px;
+	margin: -13px;
 	pointer-events: none;
 	position: absolute;
-	width: 34px;
-	z-index: 1;
-}
-
-.tip {
-	background: var(--platinum);
-	border-radius: var(--radius-medium);
-	bottom: -14px;
-	color: var(--espresso);
-	font-weight: var(--weight-strong);
-	left: 50%;
-	line-height: 1.4;
-	max-width: 100%;
-	padding: var(--space-2) var(--space-4);
-	pointer-events: none;
-	position: absolute;
-	transform: translateX(-50%);
-	width: max-content;
+	width: 26px;
 	z-index: 1;
 }
 
@@ -74,13 +59,7 @@
 
 @media (max-width: 1000px) {
 	.board {
-		gap: 60px;
 		grid-template-columns: minmax(0, 1fr);
-		padding: 28px 20px;
-	}
-
-	/* The board comes first, then its buttons */
-	.stage {
-		order: -1;
+		padding: var(--space-5) 20px;
 	}
 }

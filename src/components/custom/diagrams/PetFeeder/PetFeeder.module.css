@@ -1,24 +1,49 @@
-.box,
-.part {
-	fill: none;
-	stroke: var(--text);
-	stroke-width: 1.5px;
+.name {
+	font-weight: var(--weight-bold);
 }
 
-.box {
+.bowl,
+.chip,
+.clock,
+.part,
+.signal,
+.wheel {
+	fill: none;
+	stroke: var(--text);
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	stroke-width: 2.4px;
+}
+
+.clock,
+.wheel {
 	fill: var(--tint);
 }
 
-.food {
-	fill: var(--accent);
+.bowl {
+	fill: var(--platinum);
 }
 
-.name {
-	font-weight: var(--weight-strong);
+.chip {
+	fill: var(--drawing-ink);
+	stroke-width: 2px;
 }
 
 .signal {
-	fill: none;
 	stroke: var(--accent);
-	stroke-width: 1.5px;
+}
+
+.legs {
+	stroke: var(--text);
+	stroke-width: 3px;
+}
+
+.tick {
+	stroke: var(--text);
+	stroke-width: 1.6px;
+}
+
+.kibble {
+	fill: var(--drawing-kibble);
+	stroke: var(--drawing-kibble-edge);
 }

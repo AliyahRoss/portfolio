@@ -10,6 +10,8 @@ import styles from "./ProjectDetails.module.css"
 // Types ***************************************************************************************************************
 // *********************************************************************************************************************
 type ProjectDetailsProps = {
+	/** Takes the place of the drawing. */
+	board?: ReactNode
 	children: ReactNode
 	color: PanelColor
 	drawing: ReactNode
@@ -26,12 +28,14 @@ type ProjectDetailsProps = {
  * @param props - What goes in each part, and the color. The story is the main content.
  * @returns The parts
  */
-export function ProjectDetails({ children, color, drawing, photos, specs }: ProjectDetailsProps) {
+export function ProjectDetails({ board, children, color, drawing, photos, specs }: ProjectDetailsProps) {
 	return (
 		<div className={styles.details}>
-			<Panel color={color}>
-				<div className={styles.drawing}>{drawing}</div>
-			</Panel>
+			{board || (
+				<Panel color={color}>
+					<div className={styles.drawing}>{drawing}</div>
+				</Panel>
+			)}
 			<Columns side={specs}>{children}</Columns>
 			{photos}
 		</div>

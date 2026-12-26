@@ -27,16 +27,41 @@
 	--panel-night: light-dark(var(--night-wine), var(--ink-wine));
 	--panel-wine: var(--dark-wine);
 
+	/* Drawings: extra colors for the pictures on the panels */
+	--drawing-coral: #f4978e;
+	--drawing-green: #8fdcac;
+	--drawing-ink: var(--panel-navy);
+	--drawing-kibble: #ffcf9a;
+	--drawing-kibble-edge: #a5642c;
+	--drawing-quiet: rgb(255 255 255 / 45%);
+	--drawing-yellow: #ffd97a;
+
+	/* The oscilloscope in the I2C drawing */
+	--scope-body: #e9ebf0;
+	--scope-chip: #1d4a6b;
+	--scope-dark: #26313c;
+	--scope-dial: #36434f;
+	--scope-frame: #aab4be;
+	--scope-green: #3f9d66;
+	--scope-grid: #263b49;
+	--scope-grid-middle: #5b7484;
+	--scope-key: #c3cad2;
+	--scope-metal: #d5dade;
+	--scope-ring-blue: #2f86c9;
+	--scope-ring-yellow: #d9a514;
+	--scope-screen: #0b1822;
+	--scope-shadow: #8f9aa5;
+
 	/* Type */
 	--font: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
-	--size-body: 1.0625rem;
-	--size-card: 1.5rem;
-	--size-display: clamp(4.25rem, 12.4vw, 10.25rem);
-	--size-feature: clamp(1.625rem, 2.8vw, 2.125rem);
-	--size-lead: 1.3125rem;
-	--size-section: clamp(2rem, 4.2vw, 3.25rem);
+	--size-body: 1rem;
+	--size-card: 1.1875rem;
+	--size-display: clamp(2.75rem, 3.9vw, 5.25rem);
+	--size-feature: clamp(1.1875rem, 1.3vw, 1.5rem);
+	--size-lead: 1.0625rem;
+	--size-section: clamp(1.5rem, 1.8vw, 2rem);
 	--size-small: 1rem;
-	--size-title: clamp(2.75rem, 7.4vw, 6.5rem);
+	--size-title: clamp(2.25rem, 3.1vw, 4rem);
 	--weight-bold: 700;
 	--weight-medium: 500;
 	--weight-regular: 400;
@@ -49,16 +74,24 @@
 	--space-4: 16px;
 	--space-5: 24px;
 	--space-6: 32px;
-	--space-7: 48px;
-	--space-8: 72px;
-	--space-9: 112px;
+	--space-7: 40px;
+	--space-8: 56px;
+	--space-9: 80px;
 
 	/* Shape */
 	--line: 1.5px;
+	/* The top of a block. Panels mix their own. */
+	--ledge: light-dark(var(--mist), var(--cocoa));
+	/* How much of the top of a block can be seen */
+	--ledge-depth: 18px;
+	/* The empty space on each side of the page: 20% of a computer screen, and almost nothing on a phone */
+	--page-margin: clamp(20px, 45.6vw - 333px, 20vw);
+	/* The top corners of a block are square, because its ledge starts there */
+	--radius-block: 0 0 6px 6px;
 	--radius-large: 14px;
 	--radius-medium: 8px;
 	--touch-target: 44px;
-	--width-page: 1176px;
+	--width-page: 1500px;
 
 	/* Timing */
 	--time-quick: 200ms;
@@ -91,6 +124,14 @@
 	--text: var(--white);
 	--text-muted: #e6e9ef;
 	--tint: rgb(255 255 255 / 13%);
+}
+
+/* Phones keep the larger text, which is easier to read there */
+@media (min-width: 801px) {
+	:root {
+		--size-body: 0.9375rem;
+		--size-small: 0.9375rem;
+	}
 }
 
 [data-theme="light"] {

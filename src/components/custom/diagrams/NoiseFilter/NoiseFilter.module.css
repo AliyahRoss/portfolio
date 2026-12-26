@@ -1,15 +1,47 @@
+.title {
+	font-weight: var(--weight-bold);
+}
+
+.arrow,
 .clean,
+.gap,
 .noisy {
 	fill: none;
+	stroke: var(--text);
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	stroke-width: 2.4px;
+}
+
+.noisy {
+	stroke-width: 1px;
+}
+
+/* A dark edge, so the voice stands out from the noise */
+.gap {
+	stroke: var(--panel-wine);
+	stroke-width: 5px;
 }
 
 .clean {
 	stroke: var(--accent);
-	stroke-width: 2.5px;
 }
 
-.noisy {
-	opacity: 0.75;
+.voice {
+	fill: var(--accent);
+}
+
+.noise {
+	fill: var(--drawing-quiet);
+}
+
+.removed {
+	fill: none;
+	stroke: var(--drawing-quiet);
+	stroke-dasharray: 2 2;
+}
+
+.line {
 	stroke: var(--text);
 	stroke-width: 1.5px;
 }

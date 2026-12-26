@@ -1,7 +1,6 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
-import { cPractice } from "./cPractice"
 import { digitalLogicLabs } from "./digitalLogicLabs"
 import { i2cController } from "./i2cController"
 import { noiseReduction } from "./noiseReduction"
@@ -43,8 +42,7 @@ export const projects: readonly Project[] = [
 	seniorDesign,
 	petFeeder,
 	noiseReduction,
-	digitalLogicLabs,
-	cPractice
+	digitalLogicLabs
 ]
 
 /** The projects with enough to fill their own page. */

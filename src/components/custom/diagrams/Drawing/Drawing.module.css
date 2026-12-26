@@ -1,7 +1,7 @@
 .drawing {
 	display: block;
 	fill: var(--text);
-	font-size: 14px;
+	font-size: 13px;
 	height: auto;
 	width: 100%;
 }

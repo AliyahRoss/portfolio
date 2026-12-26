@@ -1,14 +1,50 @@
-.gate,
-.wire {
+.on,
+.off {
 	fill: none;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.on {
+	stroke: var(--drawing-yellow);
+	stroke-width: 2.6px;
+}
+
+.off {
+	stroke: var(--drawing-quiet);
+	stroke-width: 1.8px;
+}
+
+.joint {
+	fill: var(--drawing-yellow);
+}
+
+.offJoint {
+	fill: var(--text-muted);
+}
+
+.gate,
+.onGate {
+	fill: var(--panel-navy);
 	stroke: var(--text);
-	stroke-width: 1.5px;
+	stroke-linejoin: round;
+	stroke-width: 2.2px;
 }
 
-.wire {
-	stroke: var(--accent);
+.onGate {
+	stroke: var(--drawing-yellow);
 }
 
-.output {
-	fill: var(--accent);
+.kind {
+	font-size: 11px;
+	font-weight: var(--weight-bold);
+}
+
+.bit {
+	fill: var(--drawing-ink);
+	font-weight: var(--weight-bold);
+}
+
+.strong {
+	font-weight: var(--weight-bold);
 }

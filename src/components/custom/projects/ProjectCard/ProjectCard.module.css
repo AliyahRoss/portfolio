@@ -1,10 +1,10 @@
 .card {
 	display: flex;
 	flex-direction: column;
-	gap: 28px;
+	gap: var(--space-5);
 	justify-content: space-between;
-	min-height: 380px;
-	padding: 34px;
+	min-height: 300px;
+	padding: 28px;
 }
 
 .bottom {
@@ -21,7 +21,12 @@
 	stroke: currentcolor;
 	stroke-width: 2.5px;
 	transition: transform var(--time-quick);
-	width: 34px;
+	width: 26px;
+}
+
+.drawing {
+	max-width: max(340px, 22vw);
+	width: 100%;
 }
 
 .card:hover .arrow {

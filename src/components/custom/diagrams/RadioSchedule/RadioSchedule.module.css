@@ -1,17 +1,63 @@
-.beacon {
-	fill: var(--signal);
+.name,
+.baseName {
+	font-weight: var(--weight-bold);
 }
 
-.turn {
+.edge,
+.link,
+.waves {
+	fill: none;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	stroke-width: 2px;
+}
+
+.link {
+	stroke: var(--drawing-quiet);
+	stroke-dasharray: 2 6;
+	stroke-width: 1.5px;
+}
+
+.waves {
+	stroke: var(--text);
+}
+
+.quiet .edge {
+	stroke: var(--drawing-quiet);
+}
+
+.quiet .tip {
+	fill: var(--drawing-quiet);
+}
+
+.quiet .radio {
+	fill: none;
+	stroke: var(--drawing-quiet);
+	stroke-width: 1.8px;
+}
+
+.sending .edge {
+	stroke: var(--text);
+}
+
+.base,
+.all rect {
 	fill: var(--accent);
 }
 
-.name {
-	fill: var(--action-text);
-	font-weight: var(--weight-strong);
+.later rect {
+	fill: var(--tint);
 }
 
-.time {
-	stroke: var(--text);
-	stroke-width: 2px;
+/* Dark text on the bright boxes */
+.all text,
+.baseName,
+.baseText,
+.now text,
+.sending text {
+	fill: var(--drawing-ink);
+}
+
+.baseText {
+	font-size: 12px;
 }

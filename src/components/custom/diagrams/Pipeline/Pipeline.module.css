@@ -1,23 +1,47 @@
-.stage {
+.cycle {
 	fill: var(--tint);
-}
-
-.stage,
-.wire {
 	stroke: var(--text);
 	stroke-width: 1.5px;
 }
 
-.name {
-	font-weight: var(--weight-strong);
+.code {
+	font-family: ui-monospace, Consolas, monospace;
+	font-size: 12.5px;
+	letter-spacing: -0.4px;
 }
 
-.forward {
-	fill: none;
-	stroke: var(--accent);
-	stroke-width: 2px;
+.letter,
+.strong,
+.blue {
+	font-weight: var(--weight-bold);
 }
 
-.arrow {
+.blue {
 	fill: var(--accent);
+}
+
+.plain rect {
+	fill: var(--tint);
+}
+
+.busy rect {
+	fill: var(--text);
+}
+
+.busy text {
+	fill: var(--dark-wine);
+}
+
+.shared rect {
+	fill: var(--accent);
+}
+
+.shared text {
+	fill: var(--drawing-ink);
+}
+
+/* From one blue box to the other */
+.shortcut {
+	stroke: var(--accent);
+	stroke-width: 5px;
 }

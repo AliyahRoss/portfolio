@@ -15,8 +15,15 @@ import { ProjectSections } from "@/components/custom/projects/ProjectSections/Pr
 import { SpecList } from "@/components/custom/projects/SpecList/SpecList"
 import { findNextProject, findProject, projectsWithPages } from "@/content/projects/projects"
 import type { Project } from "@/content/projects/projectType"
+import { Board } from "@/features/board/Board"
 import { site } from "@/shared/site"
 import styles from "./page.module.css"
+
+// *********************************************************************************************************************
+// Constants ***********************************************************************************************************
+// *********************************************************************************************************************
+/** Everything on this page depends on the project, so there's nothing to show before Next.js knows which one it is. */
+export const instant = false
 
 // *********************************************************************************************************************
 // Exports *************************************************************************************************************
@@ -53,7 +60,8 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
 	const project = findProject(slug)
 	if (!project || !project.details) notFound()
 
-	const { photos, sections, specs } = project.details
+	const { boardText, photos, sections, specs } = project.details
+	const board = boardText ? <Board>{boardText}</Board> : undefined
 	const next = findNextProject(slug)
 	const photoGrid = photos.length ? <PhotoGrid photos={photos} /> : undefined
 
@@ -62,6 +70,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
 			<Page>
 				<ProjectHeader name={project.name} summary={project.summary} />
 				<ProjectDetails
+					board={board}
 					color={project.color}
 					drawing={pickDrawing(project)}
 					photos={photoGrid}

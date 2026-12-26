@@ -1,0 +1,96 @@
+.body {
+	fill: var(--scope-body);
+}
+
+.frame {
+	fill: var(--scope-frame);
+}
+
+.dark {
+	fill: var(--scope-dark);
+}
+
+.dial {
+	fill: var(--scope-dial);
+}
+
+.shadow {
+	fill: var(--scope-frame);
+}
+
+.power {
+	fill: var(--scope-green);
+}
+
+.name {
+	fill: var(--scope-dark);
+	font-size: 12px;
+	font-weight: var(--weight-bold);
+}
+
+.divider {
+	stroke: var(--scope-key);
+}
+
+.cable,
+.plug,
+.lock {
+	fill: none;
+	stroke: var(--scope-screen);
+	stroke-width: 5px;
+}
+
+.plug {
+	stroke-linecap: round;
+	stroke-width: 7px;
+}
+
+.lock {
+	stroke: var(--scope-shadow);
+	stroke-width: 4px;
+}
+
+.metal {
+	fill: var(--scope-metal);
+	stroke: var(--scope-shadow);
+	stroke-width: 1.5px;
+}
+
+.blueRing {
+	fill: var(--scope-ring-blue);
+}
+
+.yellowRing {
+	fill: var(--scope-ring-yellow);
+}
+
+.activeKey,
+.key {
+	stroke: var(--scope-key);
+	stroke-linecap: round;
+	stroke-width: 10px;
+}
+
+.activeKey {
+	stroke: var(--scope-green);
+}
+
+/* The lines on the knobs */
+.blue,
+.white,
+.yellow {
+	stroke-linecap: round;
+	stroke-width: 2.4px;
+}
+
+.blue {
+	stroke: var(--maya-blue);
+}
+
+.white {
+	stroke: var(--scope-body);
+}
+
+.yellow {
+	stroke: var(--drawing-yellow);
+}

@@ -43,10 +43,9 @@ const colors = [
 ]
 
 const diagrams = [
-	"i2cTiming",
-	"linkedList",
 	"logicGates",
 	"noiseFilter",
+	"oscilloscope",
 	"petFeeder",
 	"pipeline",
 	"radioSchedule",
@@ -141,7 +140,11 @@ export default function DesignSystemPage() {
 					<PhotoGrid photos={[photos.graduationDiploma]} title="Photo grid" />
 				</Card>
 				<Specimen layout="grid" title="Drawings">
-					{diagrams.map((kind) => <Diagram key={kind} kind={kind} />)}
+					{diagrams.map((kind) => (
+						<Panel color="navy" key={kind}>
+							<div className={styles.drawing}><Diagram kind={kind} /></div>
+						</Panel>
+					))}
 				</Specimen>
 				<Specimen title="Traces and vias">
 					<Wiring height={80} width={270}>

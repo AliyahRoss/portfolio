@@ -16,10 +16,9 @@ export type Area = typeof areas[number]
 
 /** The drawing that goes with a project. */
 export type Diagram =
-	| "i2cTiming"
-	| "linkedList"
 	| "logicGates"
 	| "noiseFilter"
+	| "oscilloscope"
 	| "petFeeder"
 	| "pipeline"
 	| "radioSchedule"
@@ -31,6 +30,8 @@ export type PipelineNotes = Record<
 >
 
 export type Project = {
+	/** The short name, shown after the full one on the home page. */
+	acronym?: string
 	areas: readonly Area[]
 	/** The color of its card. */
 	color: "cerulean" | "espresso" | "navy" | "wine"
@@ -46,6 +47,8 @@ export type Project = {
 }
 
 export type ProjectDetails = {
+	/** What the 3D board is for. Only the operating system has these. */
+	boardText?: string
 	/** What each part of the processor does. Only the processor has these. */
 	pipelineNotes?: PipelineNotes
 	photos: readonly PhotoInfo[]

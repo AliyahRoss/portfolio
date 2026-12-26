@@ -1,8 +1,9 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
-import { Color, Group, PointLight, type InstancedMesh, type MeshLambertMaterial } from "three"
+import { Group } from "three"
 import { boardColors, lightColors } from "./boardColors"
+import { createLight } from "./light"
 import { createPushButton } from "./pushButton"
 import { addLine, addVoxel, createSlab, createVoxelMesh, fillBox, type Spot, type Voxels } from "./voxels"
 
@@ -14,6 +15,9 @@ const blocks = [-41, -27, -13, 2, 16, 30] as const
 
 /** The left side of each button. */
 const buttons = [-7, 6, 14, 21, 29, 36] as const
+
+/** The lights, from left to right. */
+const colors = ["green", "yellow", "orange", "red"] as const
 
 const cornerHoles = [[-40, -32], [-40, 2], [38, -32], [41, 2]] as const
 
@@ -29,19 +33,10 @@ const lightWires: readonly (readonly Spot[])[] = [
 const sideHoles = [[-20, 0, 18, 3], [-33, -33, 3, 10], [25, -33, 3, 10]] as const
 
 // *********************************************************************************************************************
-// Types ***************************************************************************************************************
-// *********************************************************************************************************************
-export type Light = {
-	glow: Color
-	lamp: PointLight
-	material: MeshLambertMaterial
-}
-
-// *********************************************************************************************************************
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
 /**
- * Creates the blue board I wired by hand, with its four lights and six buttons.
+ * Creates the blue board that I soldered by hand, with its four lights and six buttons.
  *
  * @returns The board, its buttons and its lights
  */
@@ -54,11 +49,12 @@ export function createBlueBoard() {
 	solder.position.y = -2.2
 	group.add(face, solder, createSlab("whole", [89, 1, 76], [0, -1.5, 1.5], boardColors.blueEdge))
 
-	const lights = lightColors.map(({ glow, off }, index) => {
+	const lights = colors.map((color, index) => {
 		const x = Number(blocks[index + 2]) + 3
-		const { bulb, light } = createLight(x + 4, off, glow)
-		group.add(bulb, light.lamp, ...createResistor(x))
-		return light
+		const { glow, off } = lightColors[color]
+		const light = createLight(color, glow, createDome(off), [x + 4, 1, 20])
+		group.add(light.bulb, light.lamp, ...createResistor(x))
+		return [color, light] as const
 	})
 	const pushButtons = buttons.map((x) => createPushButton("buttons", [x, 0, 28]))
 	for (const button of pushButtons) group.add(button.group)
@@ -69,6 +65,18 @@ export function createBlueBoard() {
 // *********************************************************************************************************************
 // Internal functions **************************************************************************************************
 // *********************************************************************************************************************
+/**
+ * Creates the round bulb of a light.
+ *
+ * @param color - Its color when it's off
+ * @returns The cubes
+ */
+function createDome(color: string) {
+	const dome: Voxels = new Map()
+	for (const [y, radius] of [2.4, 2.1, 2.1, 2.1, 1.6, 0.8].entries()) fillDisk(dome, y, radius, color)
+	return dome
+}
+
 /**
  * Creates the top of the board: blue, with copper holes and light blue outlines.
  *
@@ -87,25 +95,6 @@ function createFace() {
 
 	for (const spot of findHoles()) addVoxel(face, spot, boardColors.copper)
 	return face
-}
-
-/**
- * Creates one light.
- *
- * @param x - How far across
- * @param off - Its color when it's off
- * @param glow - The light it gives
- * @returns The bulb, and what's needed to switch it
- */
-function createLight(x: number, off: string, glow: string) {
-	const dome: Voxels = new Map()
-	for (const [y, radius] of [2.4, 2.1, 2.1, 2.1, 1.6, 0.8].entries())
-		fillDisk(dome, y, radius, off)
-	const bulb: InstancedMesh<InstancedMesh["geometry"], MeshLambertMaterial> = createVoxelMesh(dome, "leds")
-	const lamp = new PointLight(glow, 0, 26, 1.6)
-	bulb.position.set(x, 1, 20)
-	lamp.position.set(x, 8, 20)
-	return { bulb, light: { glow: new Color(glow), lamp, material: bulb.material } }
 }
 
 /**
