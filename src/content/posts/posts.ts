@@ -9,7 +9,6 @@ import { Outfit } from "@/shared/cats/outfit"
 import Cats from "./cats.mdx"
 import Graduation from "./graduation.mdx"
 import Hobbies from "./hobbies.mdx"
-import Lately from "./lately.mdx"
 
 // *********************************************************************************************************************
 // Types ***************************************************************************************************************
@@ -19,12 +18,12 @@ export type PostPhoto = {
 	alt: string
 	owner?: CatName // The kitty that sits on top of its own photo.
 	position?: string // The side to keep when the photo is cropped. The middle is kept without it.
-	src?: string
+	src: string
 }
 
 export type Post = {
 	Body: MDXContent
-	photos: readonly PostPhoto[] // A photo without a src holds the space until the real one is ready.
+	photos: readonly PostPhoto[]
 	outfit?: Outfit // What the kitties wear around the post, if it's the first one.
 	isWide?: boolean // Takes the full width of the page.
 	title: string
@@ -49,11 +48,11 @@ export const posts: readonly [Post, ...Post[]] = [
 	},
 	{
 		Body: Hobbies,
+		isWide: true,
 		photos: [
 			{ ...photos.clayFlowers, position: "center 30%" },
 			{ ...photos.ceramicPainting, position: "center 80%" }
 		],
 		title: "When I’m not soldering"
-	},
-	{ Body: Lately, photos: [{ alt: "Anything I like" }], title: "Lately" }
+	}
 ]
