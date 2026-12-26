@@ -2,13 +2,12 @@
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
 import type { Metadata } from "next"
+import { SiteFooter } from "@/app/SiteFooter"
 import { ButtonLink } from "@/components/core/Button/ButtonLink"
 import { Heading } from "@/components/core/Heading/Heading"
 import { Trace } from "@/components/custom/circuit/Trace/Trace"
 import { Via } from "@/components/custom/circuit/Via/Via"
 import { Wiring } from "@/components/custom/circuit/Wiring/Wiring"
-import { TitleBlock } from "@/components/custom/layout/TitleBlock/TitleBlock"
-import { site } from "@/shared/site"
 import styles from "./not-found.module.css"
 
 // *********************************************************************************************************************
@@ -40,7 +39,7 @@ export default function NotFoundPage() {
 				<p>This page moved, or I haven’t built it yet.</p>
 				<ButtonLink href="/">Go to the home page</ButtonLink>
 			</main>
-			<TitleBlock details={site} sheet="Not found" />
+			<SiteFooter sheet="Not found" />
 		</>
 	)
 }

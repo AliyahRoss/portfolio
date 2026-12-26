@@ -2,10 +2,10 @@
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
 import type { Metadata } from "next"
+import { SiteFooter } from "@/app/SiteFooter"
 import { Card } from "@/components/core/Card/Card"
 import { Page } from "@/components/custom/layout/Page/Page"
 import { PageHeader } from "@/components/custom/layout/PageHeader/PageHeader"
-import { TitleBlock } from "@/components/custom/layout/TitleBlock/TitleBlock"
 import { ResumeEntry } from "@/components/custom/resume/ResumeEntry/ResumeEntry"
 import { ResumeHeader } from "@/components/custom/resume/ResumeHeader/ResumeHeader"
 import { ResumeSection } from "@/components/custom/resume/ResumeSection/ResumeSection"
@@ -52,7 +52,7 @@ export default function ResumePage() {
 					</div>
 				</Card>
 			</Page>
-			<TitleBlock details={site} sheet="Résumé" />
+			<SiteFooter sheet="Résumé" />
 		</>
 	)
 }

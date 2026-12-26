@@ -3,6 +3,7 @@
 // *********************************************************************************************************************
 import type { Object3D } from "three"
 import { prefersStillness } from "@/shared/motion"
+import { sendSignal } from "@/shared/signals"
 import { slide, zoomAt, type Look } from "./boardCamera"
 import { watchGestures } from "./boardGestures"
 import { boardParts, findPart } from "./boardParts"
@@ -160,6 +161,7 @@ export function startBoard(stage: HTMLElement, { onPart, onUse, onVisible, signa
 	const _pushBlue = (number: number) => {
 		const button = boardButtons[number - 1]
 		if (!button) return
+		sendSignal("boardPress", number)
 		_push(view.blueButtons[number - 1], `Button ${number}`, button.parts, (before) => pressButton(before, number))
 	}
 	const _pushReset = () => _push(view.resetSwitch, "Reset switch", resetParts, reset)

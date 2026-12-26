@@ -1,0 +1,10 @@
+.list {
+	position: relative;
+}
+
+/* In the empty space under the list */
+.moth {
+	position: absolute;
+	right: 0;
+	top: 100%;
+}

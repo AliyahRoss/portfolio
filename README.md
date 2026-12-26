@@ -92,7 +92,7 @@ portfolio/
 │   │   ├── board/            the 3D circuit board: turning, zooming, buttons and lights
 │   │   ├── cats/             my cats, their bowls, toys and fights
 │   │   ├── contact/          the contact form
-│   │   ├── easterEggs/
+│   │   ├── easterEggs/       hidden surprises. The list is in eggs.ts
 │   │   └── live/             today in history, and my newest changes on GitHub
 │   ├── server/               email, GitHub and Wikipedia
 │   ├── shared/               site details and small helpers

@@ -2,17 +2,18 @@
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
 import type { Metadata } from "next"
+import { SiteFooter } from "@/app/SiteFooter"
 import { Heading } from "@/components/core/Heading/Heading"
 import { TextLink } from "@/components/core/TextLink/TextLink"
 import { Page } from "@/components/custom/layout/Page/Page"
-import { TitleBlock } from "@/components/custom/layout/TitleBlock/TitleBlock"
 import { ProjectCard } from "@/components/custom/projects/ProjectCard/ProjectCard"
 import { ProjectList } from "@/components/custom/projects/ProjectList/ProjectList"
 import { ProjectRow } from "@/components/custom/projects/ProjectRow/ProjectRow"
 import { projects } from "@/content/projects/projects"
 import { areas, type Project } from "@/content/projects/projectType"
+import { Moth } from "@/features/easterEggs/Moth"
 import { GitHubUpdates } from "@/features/live/GitHubUpdates"
-import { site } from "@/shared/site"
+import styles from "./page.module.css"
 
 // *********************************************************************************************************************
 // Constants ***********************************************************************************************************
@@ -31,12 +32,15 @@ export default function ProjectsPage() {
 	return (
 		<>
 			<Page>
-				<ProjectList areas={areas} projects={projects.map(toListItem)}>
-					<Heading level={1} size="title">Projects</Heading>
-				</ProjectList>
+				<div className={styles.list}>
+					<ProjectList areas={areas} projects={projects.map(toListItem)}>
+						<Heading level={1} size="title">Projects</Heading>
+					</ProjectList>
+					<div className={styles.moth}><Moth /></div>
+				</div>
 				<GitHubUpdates />
 			</Page>
-			<TitleBlock details={site} sheet="Projects" />
+			<SiteFooter sheet="Projects" />
 		</>
 	)
 }

@@ -1,7 +1,8 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
-import { useState } from "react"
+import { useEffect, useState } from "react"
+import { listenFor, sendSignal } from "@/shared/signals"
 import styles from "./CatFigure.module.css"
 
 // *********************************************************************************************************************
@@ -26,10 +27,20 @@ type CatFigureProps = {
  */
 export function CatFigure({ name, onPet, sound, sprites }: CatFigureProps) {
 	const [pets, setPets] = useState(0)
-	const _pet = () => {
-		setPets(pets + 1)
+	const _answer = () => {
+		setPets((count) => count + 1)
 		onPet()
 	}
+	const _pet = () => {
+		_answer()
+		sendSignal("catPet", name)
+	}
+
+	useEffect(() => {
+		const leaving = new AbortController()
+		listenFor("catCall", _answer, leaving.signal)
+		return () => leaving.abort()
+	})
 
 	return (
 		<div className={styles.frame} data-cat={name} hidden>

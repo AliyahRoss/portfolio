@@ -7,6 +7,7 @@ import { SkipLink } from "@/components/core/SkipLink/SkipLink"
 import { Sheet } from "@/components/custom/layout/Sheet/Sheet"
 import { SiteHeader } from "@/components/custom/layout/SiteHeader/SiteHeader"
 import { CatLayer } from "@/features/cats/CatLayer"
+import { EasterEggs } from "@/features/easterEggs/EasterEggs"
 import { navigation } from "@/shared/navigation"
 import { site } from "@/shared/site"
 import { themeScript } from "@/shared/theme"
@@ -47,6 +48,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 					{children}
 				</Sheet>
 				<CatLayer />
+				<EasterEggs />
 			</body>
 		</html>
 	)

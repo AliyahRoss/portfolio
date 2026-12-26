@@ -15,6 +15,12 @@
 	padding: 28px var(--page-margin) var(--space-6);
 }
 
+.extras {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 var(--space-5);
+}
+
 .notes {
 	color: var(--text-muted);
 }

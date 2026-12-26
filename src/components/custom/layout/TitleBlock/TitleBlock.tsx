@@ -1,6 +1,7 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
+import type { ReactNode } from "react"
 import { Heading } from "@/components/core/Heading/Heading"
 import { BlockSides } from "@/components/core/BlockSides/BlockSides"
 import { ContactLinks } from "@/components/custom/layout/ContactLinks/ContactLinks"
@@ -11,6 +12,8 @@ import styles from "./TitleBlock.module.css"
 // Types ***************************************************************************************************************
 // *********************************************************************************************************************
 type TitleBlockProps = {
+	/** Something small beside the cats' button. */
+	children?: ReactNode
 	details: { email: string, github: string, linkedIn: string, location: string }
 	sheet: string
 	title?: string
@@ -22,10 +25,10 @@ type TitleBlockProps = {
 /**
  * The bottom of every page: contact links and a few notes, like the title block of an engineering drawing.
  *
- * @param props - The contact details, the name of this page and the heading
+ * @param props - The contact details, the name of this page, the heading and an extra
  * @returns The footer
  */
-export function TitleBlock({ details, sheet, title = "Get in touch" }: TitleBlockProps) {
+export function TitleBlock({ children, details, sheet, title = "Get in touch" }: TitleBlockProps) {
 	return (
 		<footer className={styles.footer}>
 			<BlockSides isEndless />
@@ -35,7 +38,10 @@ export function TitleBlock({ details, sheet, title = "Get in touch" }: TitleBloc
 					<ContactLinks details={details} />
 				</div>
 				<div className={styles.notes}>
-					<NapButton />
+					<div className={styles.extras}>
+						<NapButton />
+						{children}
+					</div>
 					<p>Drawing: {sheet}. {details.location}. Cats not drawn to scale.</p>
 				</div>
 			</div>

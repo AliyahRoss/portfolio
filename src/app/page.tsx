@@ -1,6 +1,7 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
+import { SiteFooter } from "@/app/SiteFooter"
 import { ButtonLink } from "@/components/core/Button/ButtonLink"
 import { Photo } from "@/components/core/Photo/Photo"
 import { PhotoChip } from "@/components/custom/circuit/PhotoChip/PhotoChip"
@@ -8,11 +9,11 @@ import { AboutSummary } from "@/components/custom/home/AboutSummary/AboutSummary
 import { Hero } from "@/components/custom/home/Hero/Hero"
 import { ProjectGrid } from "@/components/custom/home/ProjectGrid/ProjectGrid"
 import { ProjectIndex } from "@/components/custom/home/ProjectIndex/ProjectIndex"
-import { TitleBlock } from "@/components/custom/layout/TitleBlock/TitleBlock"
 import { ProjectCard } from "@/components/custom/projects/ProjectCard/ProjectCard"
 import { photos } from "@/content/photos"
 import { catText } from "@/content/placeholder"
 import { projects, projectsWithPages } from "@/content/projects/projects"
+import { TestPoint } from "@/features/easterEggs/TestPoint"
 import { site } from "@/shared/site"
 import styles from "./page.module.css"
 
@@ -30,7 +31,12 @@ const smallProjects = projects.filter(({ details }) => !details)
  * @returns The page
  */
 export default function HomePage() {
-	const portrait = <PhotoChip {...photos.portrait} sizes="(max-width: 800px) 100vw, 26vw" />
+	const portrait = (
+		<PhotoChip {...photos.portrait} sizes="(max-width: 800px) 100vw, 26vw">
+			<TestPoint number={1} />
+			<TestPoint number={2} />
+		</PhotoChip>
+	)
 
 	return (
 		<>
@@ -61,7 +67,7 @@ export default function HomePage() {
 					<p>{catText(5)}</p>
 				</AboutSummary>
 			</main>
-			<TitleBlock details={site} sheet="Home" />
+			<SiteFooter sheet="Home" />
 		</>
 	)
 }

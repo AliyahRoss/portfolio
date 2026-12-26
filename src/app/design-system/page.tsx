@@ -2,6 +2,7 @@
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
 import type { Metadata } from "next"
+import { SiteFooter } from "@/app/SiteFooter"
 import { Button } from "@/components/core/Button/Button"
 import { ButtonLink } from "@/components/core/Button/ButtonLink"
 import { Card } from "@/components/core/Card/Card"
@@ -18,7 +19,6 @@ import { FilterExample } from "@/components/custom/designSystem/FilterExample/Fi
 import { Specimen } from "@/components/custom/designSystem/Specimen/Specimen"
 import { ToastExample } from "@/components/custom/designSystem/ToastExample/ToastExample"
 import { Panel } from "@/components/custom/layout/Panel/Panel"
-import { TitleBlock } from "@/components/custom/layout/TitleBlock/TitleBlock"
 import { PhotoGrid } from "@/components/custom/projects/PhotoGrid/PhotoGrid"
 import { photos } from "@/content/photos"
 import { site } from "@/shared/site"
@@ -157,7 +157,7 @@ export default function DesignSystemPage() {
 					</Wiring>
 				</Specimen>
 			</main>
-			<TitleBlock details={site} sheet="Design system" />
+			<SiteFooter sheet="Design system" />
 		</>
 	)
 }

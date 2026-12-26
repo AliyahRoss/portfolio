@@ -1,0 +1,19 @@
+.moth {
+	transition: opacity 800ms, translate 1s;
+	width: 28px;
+}
+
+.body {
+	stroke: var(--text);
+	stroke-linecap: round;
+	stroke-width: 2;
+}
+
+.wings {
+	fill: var(--text-muted);
+}
+
+[data-found] > .moth {
+	opacity: 0;
+	translate: 110px -170px;
+}

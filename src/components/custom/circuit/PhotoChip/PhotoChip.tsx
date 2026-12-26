@@ -2,6 +2,7 @@
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
 import Image from "next/image"
+import type { ReactNode } from "react"
 import { Trace, type Point } from "@/components/custom/circuit/Trace/Trace"
 import { Wiring } from "@/components/custom/circuit/Wiring/Wiring"
 import styles from "./PhotoChip.module.css"
@@ -28,6 +29,8 @@ const traces = Array.from({ length: 9 }, (_, index): readonly Point[] => {
 // *********************************************************************************************************************
 type PhotoChipProps = {
 	alt: string
+	/** Something small on the board, beside the traces. */
+	children?: ReactNode
 	sizes: string
 	src: string
 }
@@ -39,10 +42,10 @@ type PhotoChipProps = {
  * My photo set into a ceramic computer chip, with traces that leave its gold legs and lead down the page. The traces
  * are as tall as the space that the page leaves below it.
  *
- * @param props - The picture, its description, and how wide it is on each screen
+ * @param props - The picture, its description, how wide it is on each screen, and what goes beside the traces
  * @returns The chip
  */
-export function PhotoChip({ alt, sizes, src }: PhotoChipProps) {
+export function PhotoChip({ alt, children, sizes, src }: PhotoChipProps) {
 	return (
 		<div className={styles.chip}>
 			<div className={styles.traces}>
@@ -60,6 +63,7 @@ export function PhotoChip({ alt, sizes, src }: PhotoChipProps) {
 				src={src}
 			/>
 			<div className={styles.edge} data-perch />
+			<div className={styles.extras}>{children}</div>
 		</div>
 	)
 }

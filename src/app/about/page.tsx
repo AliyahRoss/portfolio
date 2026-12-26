@@ -2,20 +2,19 @@
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
 import type { Metadata } from "next"
+import { SiteFooter } from "@/app/SiteFooter"
 import { Photo } from "@/components/core/Photo/Photo"
 import { Certificate } from "@/components/custom/about/Certificate/Certificate"
 import { Post } from "@/components/custom/about/Post/Post"
 import { Columns } from "@/components/custom/layout/Columns/Columns"
 import { Page } from "@/components/custom/layout/Page/Page"
 import { PageHeader } from "@/components/custom/layout/PageHeader/PageHeader"
-import { TitleBlock } from "@/components/custom/layout/TitleBlock/TitleBlock"
 import { photos } from "@/content/photos"
 import { catText } from "@/content/placeholder"
 import { posts } from "@/content/posts/posts"
 import { certificate } from "@/content/resume"
 import { TodayInHistory } from "@/features/live/TodayInHistory"
 import { joinNames } from "@/shared/classNames"
-import { site } from "@/shared/site"
 import styles from "./page.module.css"
 
 // *********************************************************************************************************************
@@ -65,7 +64,7 @@ export default function AboutPage() {
 				</div>
 				<TodayInHistory />
 			</Page>
-			<TitleBlock details={site} sheet="About" />
+			<SiteFooter sheet="About" />
 		</>
 	)
 }

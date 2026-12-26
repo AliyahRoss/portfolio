@@ -2,12 +2,12 @@
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
 import type { Metadata } from "next"
+import { SiteFooter } from "@/app/SiteFooter"
 import { Card } from "@/components/core/Card/Card"
 import { ContactList } from "@/components/custom/contact/ContactList/ContactList"
 import { Columns } from "@/components/custom/layout/Columns/Columns"
 import { Page } from "@/components/custom/layout/Page/Page"
 import { PageHeader } from "@/components/custom/layout/PageHeader/PageHeader"
-import { TitleBlock } from "@/components/custom/layout/TitleBlock/TitleBlock"
 import { catText } from "@/content/placeholder"
 import { ContactForm } from "@/features/contact/ContactForm"
 import { site } from "@/shared/site"
@@ -45,7 +45,7 @@ export default function ContactPage() {
 					</Card>
 				</Columns>
 			</Page>
-			<TitleBlock details={site} sheet="Contact" title={site.name} />
+			<SiteFooter sheet="Contact" title={site.name} />
 		</>
 	)
 }

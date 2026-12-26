@@ -17,6 +17,15 @@
 	width: 78%;
 }
 
+/* To the right of the traces */
+.extras {
+	display: flex;
+	gap: var(--space-4);
+	position: absolute;
+	right: 6%;
+	top: calc(100% + 20px);
+}
+
 /* From the tips of the legs down to the next part of the page */
 .traces {
 	height: calc(1% + var(--space-below, 0px));

@@ -3,11 +3,11 @@
 // *********************************************************************************************************************
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
+import { SiteFooter } from "@/app/SiteFooter"
 import { TextLink } from "@/components/core/TextLink/TextLink"
 import { Diagram } from "@/components/custom/diagrams/Diagram/Diagram"
 import { PipelineExplorer } from "@/components/custom/diagrams/PipelineExplorer/PipelineExplorer"
 import { Page } from "@/components/custom/layout/Page/Page"
-import { TitleBlock } from "@/components/custom/layout/TitleBlock/TitleBlock"
 import { PhotoGrid } from "@/components/custom/projects/PhotoGrid/PhotoGrid"
 import { ProjectDetails } from "@/components/custom/projects/ProjectDetails/ProjectDetails"
 import { ProjectHeader } from "@/components/custom/projects/ProjectHeader/ProjectHeader"
@@ -16,7 +16,6 @@ import { SpecList } from "@/components/custom/projects/SpecList/SpecList"
 import { findNextProject, findProject, projectsWithPages } from "@/content/projects/projects"
 import type { Project } from "@/content/projects/projectType"
 import { Board } from "@/features/board/Board"
-import { site } from "@/shared/site"
 import styles from "./page.module.css"
 
 // *********************************************************************************************************************
@@ -84,7 +83,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
 					</p>
 				)}
 			</Page>
-			<TitleBlock details={site} sheet={project.name} />
+			<SiteFooter sheet={project.name} />
 		</>
 	)
 }
