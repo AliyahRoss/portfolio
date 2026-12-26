@@ -8,7 +8,7 @@ import styles from "./ScopeScreen.module.css"
 // *********************************************************************************************************************
 const bitWidth = 224 / 12
 /** Seven address bits, the write bit and the acknowledge. */
-const bits = [1, 0, 1, 0, 0, 0, 0, 0, 0]
+const bits = [0, 1, 0, 0, 0, 0, 0, 0, 0]
 const clock = { high: 44, low: 84 }
 const columns = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 const data = { high: 114, low: 154 }
@@ -17,7 +17,7 @@ const lastBit = firstBit + bits.length * bitWidth
 /** What the oscilloscope reads in the signals. */
 const meanings = [
 	{ text: "S", width: 13, x: firstBit - 15 },
-	{ text: "Address 50", width: 7 * bitWidth - 2, x: firstBit },
+	{ text: "Address 20", width: 7 * bitWidth - 2, x: firstBit },
 	{ text: "W", width: bitWidth - 2, x: firstBit + 7 * bitWidth },
 	{ text: "A", width: bitWidth - 2, x: firstBit + 8 * bitWidth },
 	{ text: "P", width: 14, x: lastBit + 1 }

@@ -38,7 +38,7 @@ type DialProps = {
  */
 export function Oscilloscope() {
 	const label = "An oscilloscope with two probes. Its screen shows the clock and the data of one I2C message: start, "
-		+ "address 50, write, acknowledge and stop."
+		+ "address 20, write, acknowledge and stop."
 
 	return (
 		<Drawing height={246} label={label}>
