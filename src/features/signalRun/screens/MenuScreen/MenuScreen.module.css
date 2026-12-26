@@ -1,0 +1,43 @@
+.screen {
+	align-items: flex-end;
+	background: linear-gradient(to top, var(--game-fade), transparent 68%);
+	display: flex;
+	gap: var(--space-5);
+	inset: 0;
+	justify-content: space-between;
+	overflow: auto;
+	padding: clamp(20px, 4.5cqw, 56px);
+	position: absolute;
+}
+
+.main {
+	display: grid;
+	gap: var(--space-4);
+	justify-items: start;
+}
+
+.card {
+	background: var(--game-pill);
+	border-radius: 16px;
+	display: grid;
+	flex: none;
+	gap: var(--space-2);
+	padding: 20px 22px;
+	width: 320px;
+}
+
+@container (max-width: 860px) {
+	.screen {
+		align-items: flex-start;
+		flex-direction: column-reverse;
+		justify-content: flex-start;
+	}
+
+	.card {
+		width: auto;
+	}
+
+	.extra {
+		display: none;
+	}
+}

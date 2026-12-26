@@ -6,3 +6,10 @@
 	padding: var(--space-8) var(--space-4) 0;
 	text-align: center;
 }
+
+.ways {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-3);
+	justify-content: center;
+}

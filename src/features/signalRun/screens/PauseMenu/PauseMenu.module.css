@@ -1,0 +1,18 @@
+.screen {
+	align-content: center;
+	background: var(--game-dim);
+	display: grid;
+	gap: var(--space-5);
+	inset: 0;
+	justify-items: center;
+	overflow: auto;
+	padding: var(--space-5);
+	position: absolute;
+}
+
+.buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-4);
+	justify-content: center;
+}

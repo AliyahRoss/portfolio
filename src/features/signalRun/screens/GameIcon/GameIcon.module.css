@@ -1,0 +1,22 @@
+.bit {
+	fill: currentcolor;
+	height: 18px;
+	width: 14px;
+}
+
+.heart {
+	fill: currentcolor;
+	height: 21px;
+	shape-rendering: crispedges;
+	width: 24px;
+}
+
+.line {
+	fill: none;
+	height: 24px;
+	stroke: currentcolor;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	stroke-width: 2.6px;
+	width: 24px;
+}

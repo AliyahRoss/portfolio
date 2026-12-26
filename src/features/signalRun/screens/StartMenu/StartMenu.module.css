@@ -1,0 +1,31 @@
+.title {
+	font-size: clamp(56px, 11cqw, 132px);
+	font-weight: 800;
+	letter-spacing: -0.05em;
+	line-height: 0.88;
+	max-width: none;
+}
+
+.lead {
+	font-size: 20px;
+	max-width: 30em;
+}
+
+.start {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-4);
+}
+
+@container (max-height: 520px) {
+	.title {
+		font-size: 54px;
+	}
+}
+
+@container (max-height: 340px) {
+	.title {
+		font-size: 38px;
+	}
+}

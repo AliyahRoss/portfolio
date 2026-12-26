@@ -1,0 +1,73 @@
+.tools {
+	bottom: 18px;
+	display: flex;
+	gap: 10px;
+	position: absolute;
+	right: 14px;
+}
+
+.tool {
+	background: var(--game-pill);
+	border: 0;
+	border-radius: var(--radius-large);
+	color: var(--game-waiting);
+	cursor: pointer;
+	font-size: 18px;
+	font-weight: var(--weight-bold);
+	line-height: 1.4;
+	min-height: 60px;
+	min-width: 124px;
+	overflow: hidden;
+	padding: var(--space-2) var(--space-4);
+	position: relative;
+	text-align: left;
+	touch-action: manipulation;
+}
+
+.ready {
+	box-shadow: inset 0 0 0 3px var(--game-yellow);
+	color: var(--text);
+}
+
+.hint {
+	display: block;
+	font-size: 14px;
+	font-weight: var(--weight-strong);
+}
+
+.key {
+	background: var(--text);
+	border-radius: 7px;
+	color: var(--game-ink);
+	display: inline-block;
+	font: inherit;
+	font-weight: var(--weight-bold);
+	margin-right: 6px;
+	min-width: 24px;
+	padding: 1px 7px;
+	text-align: center;
+}
+
+.fill {
+	background: var(--game-yellow);
+	bottom: 0;
+	height: 6px;
+	left: 0;
+	position: absolute;
+}
+
+@container (max-width: 560px) {
+	.tools {
+		left: 14px;
+	}
+
+	.tool {
+		flex: 1;
+	}
+}
+
+@media (pointer: coarse) {
+	.key {
+		display: none;
+	}
+}

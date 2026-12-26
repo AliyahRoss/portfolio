@@ -1,0 +1,34 @@
+.keys,
+.touch {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px 22px;
+}
+
+.key {
+	background: var(--text);
+	border-radius: 7px;
+	color: var(--game-ink);
+	display: inline-grid;
+	font: inherit;
+	font-weight: var(--weight-bold);
+	height: 28px;
+	margin-right: 6px;
+	min-width: 28px;
+	padding: 0 var(--space-2);
+	place-items: center;
+}
+
+.touch {
+	display: none;
+}
+
+@media (pointer: coarse) {
+	.keys {
+		display: none;
+	}
+
+	.touch {
+		display: flex;
+	}
+}

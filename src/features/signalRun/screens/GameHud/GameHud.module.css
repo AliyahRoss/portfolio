@@ -1,0 +1,99 @@
+.row {
+	align-items: flex-start;
+	display: flex;
+	gap: 10px;
+	justify-content: space-between;
+	left: 14px;
+	pointer-events: none;
+	position: absolute;
+	right: 14px;
+	top: 14px;
+	z-index: 1;
+}
+
+.numbers {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2);
+	max-width: 400px;
+}
+
+.buttons {
+	display: flex;
+	gap: var(--space-2);
+}
+
+.buttons button {
+	pointer-events: auto;
+}
+
+.pill {
+	align-items: center;
+	background: var(--game-pill);
+	border-radius: var(--radius-large);
+	display: flex;
+	font-size: 20px;
+	font-variant-numeric: tabular-nums;
+	font-weight: var(--weight-bold);
+	gap: 10px;
+	min-height: 48px;
+	padding: 6px var(--space-4);
+	white-space: nowrap;
+}
+
+.name {
+	color: var(--text-muted);
+	font-size: 15px;
+	font-weight: var(--weight-strong);
+}
+
+.gold {
+	color: var(--game-yellow);
+	display: flex;
+}
+
+.heart {
+	color: var(--game-heart);
+	display: flex;
+}
+
+.gone {
+	color: var(--game-gone);
+}
+
+.bar {
+	background: var(--game-gone);
+	border-radius: 5px;
+	height: 10px;
+	overflow: hidden;
+	width: 64px;
+}
+
+.bar span {
+	background: var(--game-coral);
+	display: block;
+	height: 100%;
+}
+
+/* On a phone, the numbers go below the buttons */
+@container (max-width: 640px) {
+	.row {
+		flex-direction: column-reverse;
+		gap: var(--space-2);
+	}
+
+	.buttons {
+		align-self: flex-end;
+	}
+
+	.pill {
+		font-size: 17px;
+		padding: 6px var(--space-3);
+	}
+}
+
+@container (max-width: 560px) {
+	.name {
+		display: none;
+	}
+}

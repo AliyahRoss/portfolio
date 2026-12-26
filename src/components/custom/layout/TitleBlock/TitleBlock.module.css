@@ -21,6 +21,12 @@
 	gap: 0 var(--space-5);
 }
 
+.games {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 26px;
+}
+
 .notes {
 	color: var(--text-muted);
 }

@@ -5,6 +5,7 @@
 import { TitleBlock } from "@/components/custom/layout/TitleBlock/TitleBlock"
 import { EggName } from "@/features/easterEggs/eggs/eggs"
 import { EggSpot } from "@/features/easterEggs/EggSpot/EggSpot"
+import { miniGames } from "@/shared/site/navigation"
 import { site } from "@/shared/site/site"
 
 // *********************************************************************************************************************
@@ -26,7 +27,7 @@ type SiteFooterProps = {
  */
 export function SiteFooter({ sheet, title }: SiteFooterProps) {
 	return (
-		<TitleBlock details={site} sheet={sheet} title={title}>
+		<TitleBlock details={site} games={miniGames} sheet={sheet} title={title}>
 			<EggSpot name={EggName.binary}>01000001 01010010</EggSpot>
 		</TitleBlock>
 	)

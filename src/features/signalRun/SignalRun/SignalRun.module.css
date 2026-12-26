@@ -1,0 +1,5 @@
+/* It takes the height that's left on the screen. A phone on its side still gets enough to play. */
+.page {
+	min-height: 300px;
+	position: relative;
+}

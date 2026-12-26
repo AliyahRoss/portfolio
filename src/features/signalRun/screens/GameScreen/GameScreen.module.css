@@ -1,0 +1,46 @@
+/* The game always looks the same, so it has its own colors for the roles. */
+.game {
+	--action: var(--game-yellow);
+	--action-text: var(--game-ink);
+	--card: var(--game-pill);
+
+	background: var(--game-sky);
+	color: var(--text);
+	container-type: size;
+	font-weight: var(--weight-strong);
+	inset: 0;
+	line-height: 1.4;
+	overflow: clip;
+	position: absolute;
+	user-select: none;
+}
+
+.picture {
+	display: block;
+	height: 100%;
+	inset: 0;
+	/* It only has the focus so the keys work, and it's as large as the game */
+	outline: none;
+	position: absolute;
+	touch-action: none;
+	width: 100%;
+}
+
+/* A little darker around the edges, like a photo */
+.edges {
+	background: radial-gradient(ellipse at 50% 45%, transparent 55%, var(--game-edge) 100%);
+	inset: 0;
+	pointer-events: none;
+	position: absolute;
+}
+
+.message {
+	font-size: var(--size-feature);
+	left: 50%;
+	max-width: calc(100% - 2 * var(--space-5));
+	position: absolute;
+	text-align: center;
+	top: 50%;
+	transform: translate(-50%, -50%);
+	width: max-content;
+}

@@ -9,6 +9,7 @@ On the site you can:
 - turn, zoom and press the buttons of a 3D model of a board I built
 - read or download my resume
 - get to know me and my three kitties
+- play a 3D game with them
 - send me a message
 
 The code is public, so it's part of the portfolio too. I wanted the site itself to show how I work: organized, tested, and
@@ -37,6 +38,7 @@ portfolio/
 │   │   ├── projects/
 │   │   │   └── [slug]/       one page design, shared by every project
 │   │   ├── resume/
+│   │   ├── signal-run/       the mini game on its own
 │   │   ├── layout.tsx        what every page has: the menu, the kitties and the easter eggs
 │   │   ├── not-found.tsx     the page for addresses that don't exist
 │   │   └── page.tsx          the home page
@@ -46,9 +48,11 @@ portfolio/
 │   │   │   ├── Button/
 │   │   │   ├── Card/
 │   │   │   ├── CardLink/
+│   │   │   ├── Dialog/
 │   │   │   ├── Field/
 │   │   │   ├── FilterBar/
 │   │   │   ├── Heading/
+│   │   │   ├── IconButton/
 │   │   │   ├── Photo/
 │   │   │   ├── SiteLink/
 │   │   │   ├── SkipLink/
@@ -58,7 +62,8 @@ portfolio/
 │   │       ├── about/        Certificate, HistoryCard, Post
 │   │       ├── circuit/      PhotoChip, Trace, Via, Wiring
 │   │       ├── contact/      ContactList
-│   │       ├── designSystem/ ColorSwatch, FilterExample, Specimen, ToastExample
+│   │       ├── designSystem/ ColorSwatch, DialogExample, FilterExample, Specimen,
+│   │       │                 ToastExample
 │   │       ├── diagrams/     Diagram, Drawing, LogicGates, NoiseFilter, Oscilloscope, PetFeeder,
 │   │       │                 Pipeline, PipelineExplorer, RadioSchedule, TaskTimeline
 │   │       ├── home/         AboutSummary, Hero, ProjectGrid, ProjectIndex
@@ -89,21 +94,38 @@ portfolio/
 │   │   │   └── world/        what they know about the page
 │   │   ├── catStudio/        the secret page with my kitties in 3D
 │   │   │   ├── CatStudio/    the kitty with its buttons
-│   │   │   ├── cat/          bodies, heads and collars, made of cubes
-│   │   │   ├── motions/      the 14 poses
+│   │   │   ├── cat/          a kitty that moves, and the ones that sit
 │   │   │   ├── props/        hearts, a moth and a treadmill
 │   │   │   ├── seats/        a chair, a throne and a bed
 │   │   │   └── studio/       the camera, turning and zooming
 │   │   ├── contact/          ContactForm, SentNote
 │   │   ├── easterEggs/       EasterEggs, EggSpot, Moth, TestPoint. The list is in eggs/eggs.ts
-│   │   └── live/             TodayInHistory, GitHubUpdates
+│   │   ├── live/             TodayInHistory, GitHubUpdates
+│   │   └── signalRun/        the mini game on the page that doesn't exist, and on its own
+│   │       ├── GameSwitch/   shows a page, and the game in its place once someone plays
+│   │       ├── PlayButton/   the button that starts it
+│   │       ├── SignalRun/    the game as the main part of a page
+│   │       ├── attacks/      what a kitty does to the spark, one class for each
+│   │       ├── game/         runs the game: time, keys, fingers, words and the best score
+│   │       ├── kitties/      Kaneki, Lady and Muffin, and the boxes they hide in
+│   │       ├── models/       shapes, surfaces, cardboard and circuit parts
+│   │       ├── road/         decides what comes next, and how fast
+│   │       ├── rules/        a run, the spark, the score and the goals
+│   │       ├── scene/        the camera, light, sky, effects and the spark
+│   │       ├── screens/      the menus, numbers and buttons around the picture
+│   │       ├── sound/        effects and a song, made by the browser
+│   │       ├── street/       the board on both sides of the road
+│   │       ├── thingModels/  what each thing on the road looks like
+│   │       └── things/       what happens when the spark touches it
 │   ├── server/
 │   │   ├── contact/          checks a message and emails it to me
 │   │   └── news/             asks GitHub and Wikipedia
 │   ├── shared/               small things that several parts use
-│   │   ├── browser/          mouse and touch, reduced motion, page loading
+│   │   ├── browser/          mouse and touch, what covers the page, reduced motion, page loading
+│   │   ├── catModel/         the bodies, heads and collars of my kitties, made of cubes
+│   │   ├── catMotions/       how they stand, walk, jump, wash and rest
 │   │   ├── cats/             names, sounds, outfits and naps
-│   │   ├── helpers/
+│   │   ├── helpers/          numbers, dice and class names
 │   │   ├── models/           building with cubes, and zooming
 │   │   ├── projects/         the kinds of projects, drawings and colors
 │   │   ├── requests/         what the browser and the server send each other
@@ -119,7 +141,7 @@ Each piece has its own folder with its code, its styles and its tests.
 
 - [Next.js](https://nextjs.org), React and TypeScript
 - CSS Modules and CSS variables
-- [three.js](https://threejs.org) for the 3D board and the 3D kitties
+- [three.js](https://threejs.org) for the 3D board, the 3D kitties and the game
 - [Resend](https://resend.com) for the contact form
 
 ## How it works
@@ -192,7 +214,8 @@ The keys work once the board is selected.
 
 ### The kitties
 
-Kaneki, Lady and Muffin are my real kitties, and they walk around on every page but the secret one.
+Kaneki, Lady and Muffin are my real kitties, and they walk around on every page but the secret one and
+the game.
 
 - **Where they sit:** the tops of cards, photos and the footer. The page marks those with `data-perch`. A few times a second
   the kitties read where everything is, and stay out of the way of text, links and buttons.
@@ -229,6 +252,32 @@ At 11 pictures per second, they look like this:
 Why not live 3D everywhere? It would load three.js on every page and keep the graphics chip busy the whole time, which
 drains phone batteries. Pictures are also easy to place, click and drag. The downside is that the kitties can only do poses
 that I saved.
+
+### Signal Run
+
+An address that doesn't exist leads to a page called "No connection". A button there puts a game in its place: a
+tiny spark races over a giant circuit board, and three giant kitties in cardboard boxes would like to play with it. The
+footer lists it under "Mini games", which leads to its own page, `/signal-run`.
+
+| Do this | What happens |
+|---|---|
+| Left and right, or swipe | Changes lanes |
+| `Space`, or tap | Jumps |
+| Down, or swipe down | Ducks |
+| `Shift`, or the Dash button | Goes right through everything, once there are enough bits |
+| `E`, or the yarn button | Rolls the yarn. All three kitties run after it |
+| `P` or `Escape` | Pauses. `P` goes on, and the pause screen has a way out |
+
+- **Rules and pictures are apart.** A run in [`run.ts`](src/features/signalRun/rules/run.ts) knows nothing about 3D or sound.
+  It says what happens, and the rest of the game shows it. So a test can play it without a screen.
+- **One class for each idea.** Every attack, every kind of obstacle and every kitty has its own class, and only says what
+  makes it special. The rest comes from the class it extends.
+- **Always a way through.** A test plays twelve roads for four minutes each, as a careful player who only sees half a second
+  ahead. It may get hit once at most.
+- **It only loads for people who want it:** once they press Play, or open its page. It stops completely when they leave. The
+  kitties on the page wait meanwhile.
+- **Slow devices** get fewer pixels first, and then no shadows.
+- **No files.** The models, the pictures on them, the sounds and the song all come from code.
 
 ### Visitors who want less
 
@@ -321,4 +370,4 @@ Without a key the site works as usual, and the form says the message couldn't be
 - The tests also check that text is easy to read on every background, in light and dark mode.
 - The coding rules are checked by code, too. For example, `shared` can't import from a feature, and no feature can import
   from another one.
-- Addresses that don't exist lead to a page called "No connection", with a gap in its circuit.
+- The page for addresses that don't exist has a gap in its circuit.
