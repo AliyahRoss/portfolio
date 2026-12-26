@@ -8,7 +8,8 @@
 }
 
 .cloud,
-.thing {
+.thing,
+.toy {
 	background-repeat: no-repeat;
 	left: 0;
 	position: absolute;
@@ -23,6 +24,23 @@
 
 .thing {
 	background-size: 300% 100%;
+}
+
+.toy {
+	background-color: transparent;
+	background-size: 300% 100%;
+	border: 0;
+	border-radius: 50%;
+	cursor: grab;
+	min-height: var(--touch-target);
+	min-width: var(--touch-target);
+	padding: 0;
+	touch-action: none;
+}
+
+.toy:active {
+	cursor: grabbing;
+	z-index: 1;
 }
 
 @media print {

@@ -2,12 +2,17 @@
 // Types ***************************************************************************************************************
 // *********************************************************************************************************************
 export type Act =
+	| "bat"
 	| "belly"
+	| "climb"
+	| "fall"
 	| "fight"
 	| "glare"
+	| "growl"
 	| "held"
 	| "hiss"
 	| "jump"
+	| "land"
 	| "loaf"
 	| "nap"
 	| "run"
@@ -33,6 +38,8 @@ export type Cat = {
 	isFocused: boolean
 	/** There's nowhere to sit, so the cat isn't shown. */
 	isHidden: boolean
+	/** The cat sleeps in the small place that the page has for one cat. */
+	isInNook: boolean
 	jump: Jump | null
 	/** How many times in a row the cat noticed its perch was off the screen. */
 	missed: number
@@ -40,6 +47,8 @@ export type Cat = {
 	order: number
 	/** The page element the cat sits on. */
 	perch: object | null
+	/** How large the cat is, compared to its normal size. It's smaller in a nook. */
+	scale: number
 	/** How far along the perch the cat is, measured from the perch's left end. */
 	spot: number
 	traits: Traits
@@ -59,6 +68,15 @@ export type Jump = {
 	start: number
 }
 
+/** A small place where one cat can sleep, like the space inside a letter. */
+export type Nook = {
+	key: object
+	/** The size of a cat's picture that fits. */
+	size: number
+	x: number
+	y: number
+}
+
 /** The top edge of something a cat can sit on. */
 export type Perch = { key: object, left: number, top: number, width: number }
 
@@ -73,6 +91,39 @@ export type Thing = {
 	/** How far along the perch it is, from 0 to 1. */
 	share: number
 }
+
+/** Something the cats and the visitor can play with. */
+export type Toy = {
+	/** How far it's turned, in degrees. */
+	angle: number
+	/** How quickly it stops rolling. */
+	friction: number
+	/** Where the visitor's hand is, while it holds the toy. */
+	hand: Point | null
+	/** A toy that the visitor just touched is interesting until this time, even if it lies still. */
+	interestingUntil: number
+	/** From the middle of the toy down to the ground, compared to the size of a cat's picture. */
+	lift: number
+	name: string
+	/** The page element it lies on. */
+	perch: object | null
+	/** A ball turns as it moves. */
+	rolls: boolean
+	/** When it was last on the screen. */
+	seenAt: number
+	/** How far along the perch it is. */
+	spot: number
+	state: ToyState
+	/** Its speed, in pixels per second. */
+	vx: number
+	vy: number
+	/** The middle of the toy, and the ground below it. */
+	x: number
+	y: number
+}
+
+/** A toy that isn't on the page yet is away. One that fell off the screen is lost, and drops back in from the top. */
+export type ToyState = "away" | "flying" | "held" | "lost" | "resting"
 
 /** What makes each cat different. */
 export type Traits = {
@@ -96,12 +147,16 @@ export type World = {
 	isStill: boolean
 	isTyping: boolean
 	mouse: Point & { movedAt: number } | null
+	nook: Nook | null
 	now: number
 	perches: readonly Perch[]
 	/** The width and height of a cat's picture. */
 	size: number
 	things: readonly Thing[]
+	toys: readonly Toy[]
 	/** The part of the page on the screen. */
 	view: { bottom: number, top: number }
 	walls: readonly Wall[]
+	/** The width of the page. */
+	width: number
 }

@@ -9,6 +9,7 @@ import styles from "./CatLayer.module.css"
 import { cats, sharedSprites } from "./cats"
 import { loadPictures } from "./loadPictures"
 import { createThings } from "./catThings"
+import { createToys } from "./catToys"
 import { startCats, type CatControls, type CatElements, type LayerElements } from "./startCats"
 
 // *********************************************************************************************************************
@@ -16,7 +17,7 @@ import { startCats, type CatControls, type CatElements, type LayerElements } fro
 // *********************************************************************************************************************
 /**
  * My cats, on top of every page. The pages don't know about them: the cats find places to sit by themselves, and
- * they bring their own bowls.
+ * they bring their own bowls and toys.
  *
  * @returns The layer, which is empty until the cats arrive
  */
@@ -44,6 +45,10 @@ export function CatLayer() {
 		if (controls.current) controls.current.pet(order)
 	}
 
+	const _toss = (order: number) => {
+		if (controls.current) controls.current.toss(order)
+	}
+
 	return (
 		<div aria-label="My cats" className={styles.layer} ref={layer} role="group">
 			{createThings().map(({ name }) => (
@@ -58,6 +63,18 @@ export function CatLayer() {
 			))}
 			{cats.map(({ name, sound, sprites }, order) => (
 				<CatFigure key={name} name={name} onPet={() => _pet(order)} sound={sound} sprites={sprites} />
+			))}
+			{createToys().map(({ name }, order) => (
+				<button
+					aria-label={`Toss the ${name}`}
+					className={styles.toy}
+					data-toy={name}
+					hidden
+					key={name}
+					onClick={() => _toss(order)}
+					style={{ backgroundImage: `url(${sharedSprites.toys})` }}
+					type="button"
+				/>
 			))}
 			<div
 				aria-hidden="true"
@@ -90,5 +107,10 @@ function findElements(layer: HTMLElement): LayerElements | null {
 		if (button && picture) found.push({ button, frame, picture, traits })
 	}
 	if (!cloud) return null
-	return { cats: found, cloud, things: [...layer.querySelectorAll<HTMLElement>("[data-thing]")] }
+	return {
+		cats: found,
+		cloud,
+		things: [...layer.querySelectorAll<HTMLElement>("[data-thing]")],
+		toys: [...layer.querySelectorAll<HTMLElement>("[data-toy]")]
+	}
 }

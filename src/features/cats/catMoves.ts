@@ -8,6 +8,13 @@ import type { Act, Cat, Jump, Perch, Point, Traits, World } from "./catTypes"
 // *********************************************************************************************************************
 // Constants ***********************************************************************************************************
 // *********************************************************************************************************************
+/** How long a cat does something after it lands, unless it's 1.6 seconds. */
+const landingSeconds: Partial<Record<Act, number>> = { land: 0.32, sit: 4 }
+
+/** A cat climbs when it has to go up or down further than this many pixels. No cat can jump that high. */
+const climbHeight = 230
+const climbSpeed = 460
+
 const runSpeed = 430
 const walkSpeed = 130
 
@@ -31,10 +38,12 @@ export function createCat(order: number, traits: Traits): Cat {
 		isChasing: false,
 		isFocused: false,
 		isHidden: true,
+		isInNook: false,
 		jump: null,
 		missed: 0,
 		order,
 		perch: null,
+		scale: 1,
 		spot: 0,
 		traits,
 		x: 0,
@@ -61,12 +70,13 @@ export function goTo(cat: Cat, perch: Perch, x: number, world: World) {
 		return
 	}
 	const act = distance > 230 ? "run" : "walk"
-	startAct(cat, act, world.now, Infinity)
+	// A cat that is already on its way keeps its rhythm
+	if (cat.act !== act) startAct(cat, act, world.now, Infinity)
 	cat.goal = spot
 }
 
 /**
- * Starts a jump.
+ * Starts a jump. If the way up or down is too far for that, the cat climbs with its claws.
  *
  * @param cat - The cat
  * @param perch - The perch to land on
@@ -77,9 +87,12 @@ export function goTo(cat: Cat, perch: Perch, x: number, world: World) {
 export function jumpTo(cat: Cat, perch: Perch, spot: number, from: Point, now: number) {
 	const landing = { x: perch.left + spot, y: perch.top }
 	const distance = measureDistance(from, landing)
-	startAct(cat, "jump", now, Infinity)
+	const isClimb = Math.abs(landing.y - from.y) > climbHeight
+	const act = isClimb ? "climb" : "jump"
+	startAct(cat, act, now, Infinity)
 	cat.direction = landing.x >= from.x ? 1 : -1
 	cat.isHidden = false
+	cat.isInNook = false
 	cat.jump = {
 		duration: limit(distance / 1000, 0.45, 0.95),
 		from: { x: from.x, y: from.y },
@@ -87,6 +100,7 @@ export function jumpTo(cat: Cat, perch: Perch, spot: number, from: Point, now: n
 		next: "sit",
 		start: now
 	}
+	if (isClimb) Object.assign(cat.jump, { duration: limit(distance / climbSpeed, 0.6, 1.9), height: 0 })
 	cat.perch = perch.key
 	cat.spot = spot
 	cat.x = from.x
@@ -101,8 +115,15 @@ export function jumpTo(cat: Cat, perch: Perch, spot: number, from: Point, now: n
  * @param world - The page
  */
 export function move(cat: Cat, elapsed: number, world: World) {
+	grow(cat, elapsed, world)
 	// Whoever holds the cat moves it
 	if (cat.act === "held") return
+	if (cat.act === "land" && world.now >= cat.actEnd) startAct(cat, "glare", world.now, 1.6)
+	if (cat.isInNook && world.nook) {
+		cat.x = world.nook.x
+		cat.y = world.nook.y
+		return
+	}
 	const perch = findPerch(cat, world.perches)
 	if (!perch) {
 		cat.jump = null
@@ -154,14 +175,27 @@ export function startAct(cat: Cat, act: Act, now: number, seconds: number) {
 function fly(cat: Cat, jump: Jump, landing: Point, now: number) {
 	const progress = Math.min(1, (now - jump.start) / jump.duration)
 	// A cat that is let go falls faster and faster
-	const fallen = jump.height ? progress : progress ** 2
+	const isFalling = !jump.height && cat.act !== "climb"
+	const fallen = isFalling ? progress ** 2 : progress
 	cat.x = jump.from.x + (landing.x - jump.from.x) * progress
 	cat.y = jump.from.y + (landing.y - jump.from.y) * fallen - Math.sin(Math.PI * progress) * jump.height
 	if (progress < 1) return
 	cat.jump = null
 	cat.y = landing.y
-	const seconds = jump.next === "sit" ? 4 : 1.6
-	startAct(cat, jump.next, now, seconds)
+	startAct(cat, jump.next, now, landingSeconds[jump.next] || 1.6)
+}
+
+/**
+ * Changes a cat's size little by little, for the moment when it leaves a nook.
+ *
+ * @param cat - The cat
+ * @param elapsed - The time since the last frame
+ * @param world - The page
+ */
+function grow(cat: Cat, elapsed: number, { isStill, nook, size }: World) {
+	const goal = cat.isInNook && nook ? nook.size / size : 1
+	const step = isStill ? 1 : Math.min(1, elapsed * 5)
+	cat.scale += (goal - cat.scale) * step
 }
 
 /**

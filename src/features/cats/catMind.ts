@@ -2,6 +2,7 @@
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
 import { goTo, jumpTo, startAct } from "./catMoves"
+import { play, playAlone, type Game } from "./catPlay"
 import { quarrel, visit } from "./catQuarrels"
 import {
 	calmRoom,
@@ -24,20 +25,30 @@ import type { Cat, Perch, Point, World } from "./catTypes"
 const calmReach = 260
 const calmSeconds = 3.5
 
+/** How long a cat sleeps in the nook, if nobody wakes it up. */
+const nookSeconds = 30
+
 /** How many times in a row a cat can lose sight of its perch before it comes back to the visitor. */
 const patience = 3
 
 // *********************************************************************************************************************
 // Types ***************************************************************************************************************
 // *********************************************************************************************************************
-/** What the cats remember about the cursor. */
+/** What the cats remember about the cursor, the toys and each other. */
 export type Mind = {
 	calmUntil: number
 	chaser: Cat | null
 	chaserUntil: number
+	game: Game | null
 	lastChase: Point
+	/** The nook that a cat already slept in. */
+	lastNook: object | null
 	/** The cats don't fight before this time. */
 	peaceUntil: number
+	/** The cats don't start a new game before this time. */
+	playAfter: number
+	/** Two cats that are about to fight, and since when. */
+	standoff: { cats: readonly [Cat, Cat], start: number } | null
 }
 
 // *********************************************************************************************************************
@@ -50,7 +61,17 @@ export type Mind = {
  */
 export function createMind(): Mind {
 	const lastChase = { x: -Infinity, y: -Infinity }
-	return { calmUntil: 0, chaser: null, chaserUntil: 0, lastChase, peaceUntil: 0 }
+	return {
+		calmUntil: 0,
+		chaser: null,
+		chaserUntil: 0,
+		game: null,
+		lastChase,
+		lastNook: null,
+		peaceUntil: 0,
+		playAfter: 0,
+		standoff: null
+	}
 }
 
 /**
@@ -61,13 +82,17 @@ export function createMind(): Mind {
  * @param random - Gives a number from 0 up to 1, like Math.random
  */
 export function think(mind: Mind, world: World, random: () => number) {
+	fillNook(mind, world, random)
 	if (world.isNapping || world.isStill) {
 		world.fight = null
+		mind.game = null
+		mind.standoff = null
 		settle(world)
 		return
 	}
 	const seen = world.perches.filter((perch) => isInView(perch, world))
 	quarrel(mind, world)
+	play(mind, seen, world, random)
 	chase(mind, seen, world)
 	for (const cat of world.cats) decide(cat, mind, seen, world, random)
 }
@@ -92,6 +117,7 @@ function bringBack(cat: Cat, perch: Perch | undefined, seen: readonly Perch[], w
 	const isAbove = Boolean(perch) && cat.y < world.view.top + 90
 	const edge = isAbove ? world.view.top - 60 : world.view.bottom + 110
 	const isOnScreen = !cat.isHidden && cat.y > world.view.top && cat.y < world.view.bottom
+	// It climbs in from the edge, or jumps if that's not far
 	const from = isOnScreen ? cat : { x: place.perch.left + place.spot + (cat.order - 1) * 60, y: edge }
 	jumpTo(cat, place.perch, place.spot, from, world.now)
 }
@@ -105,10 +131,14 @@ function bringBack(cat: Cat, perch: Perch | undefined, seen: readonly Perch[], w
  * @param world - The page
  */
 function chase(mind: Mind, seen: readonly Perch[], world: World) {
-	const { cats, isTyping, mouse, now, size } = world
-	if (!mouse || isTyping || now - mouse.movedAt > 1.6) return
+	const { isTyping, mouse, now, size, toys } = world
+	const cats = world.cats.filter((cat) => !mind.game || cat !== mind.game.cat)
+	// The others would only be in the way of the cat that plays with the visitor
+	const isWithToy = Boolean(toys.find((toy) => toy.state === "held" || now < toy.interestingUntil))
+	if (!mouse || isTyping || isWithToy || now - mouse.movedAt > 1.6) return
 	const touched = findCatUnder(mouse, world)
-	if (touched && touched.goal !== null) startAct(touched, "sit", now, 4)
+	const isPlaying = mind.game !== null && mind.game.cat === touched
+	if (touched && touched.goal !== null && !isPlaying) startAct(touched, "sit", now, 4)
 	if (touched) return
 	if (now < mind.calmUntil && measureDistance(mouse, mind.lastChase) < calmReach) return
 	const perch = nearestPerch(mouse, seen)
@@ -127,7 +157,7 @@ function chase(mind: Mind, seen: readonly Perch[], world: World) {
 }
 
 /**
- * Picks what a cat does when nothing is going on. Once in a while it goes to see another cat.
+ * Picks what a cat does when nothing is going on. Once in a while it plays, or goes to see another cat.
  *
  * @param cat - The cat
  * @param mind - What the cats remember
@@ -144,7 +174,8 @@ function chooseAct(cat: Cat, mind: Mind, world: World, random: () => number) {
 	else if (isSocial && visit(cat, world)) return
 	else if (isQuiet && roll < 0.45) startAct(cat, "nap", now, 9)
 	else if (roll < 0.35) startAct(cat, "wash", now, 4.5)
-	else if (roll < 0.7) startAct(cat, "loaf", now, 4.5)
+	else if (roll < 0.6) startAct(cat, "loaf", now, 4.5)
+	else if (playAlone(cat, mind, world)) return
 	else startAct(cat, "stretch", now, 1.8)
 }
 
@@ -158,18 +189,39 @@ function chooseAct(cat: Cat, mind: Mind, world: World, random: () => number) {
  * @param random - Gives a number from 0 up to 1
  */
 function decide(cat: Cat, mind: Mind, seen: readonly Perch[], world: World, random: () => number) {
-	if (cat.jump || cat.act === "fight" || cat.act === "held") return
+	if (cat.jump || cat.act === "fight" || cat.act === "held" || cat.act === "land") return
+	if (cat.isInNook && isNookQuiet(cat, world)) return
+	cat.isInNook = false
 	const perch = findPerch(cat, world.perches)
 	if (!perch || !isInView(perch, world)) {
 		bringBack(cat, perch, seen, world)
 		return
 	}
 	cat.missed = 0
+	const isPlaying = mind.game !== null && mind.game.cat === cat
 	if (cat.goal !== null) return
 	if (cat.act !== "belly" && !isRestful(cat, perch, cat.spot, world)) moveAside(cat, perch, seen, world)
 	// Only the nap button and reduced motion make an act last forever, so this cat was just woken up.
 	else if (cat.actEnd === Infinity) startAct(cat, "stretch", world.now, 1.8)
-	else if (world.now >= cat.actEnd && !cat.isFocused) chooseAct(cat, mind, world, random)
+	else if (world.now >= cat.actEnd && !cat.isFocused && !isPlaying) chooseAct(cat, mind, world, random)
+}
+
+/**
+ * Puts a random cat to sleep in the nook when a page with one opens.
+ *
+ * @param mind - What the cats remember
+ * @param world - The page
+ * @param random - Gives a number from 0 up to 1
+ */
+function fillNook(mind: Mind, { cats, nook, now, size, view }: World, random: () => number) {
+	if (!nook || nook.key === mind.lastNook) return
+	mind.lastNook = nook.key
+	const free = cats.filter((cat) => cat.act !== "held")
+	const cat = free[Math.floor(random() * free.length)]
+	if (!cat || nook.y < view.top || nook.y > view.bottom) return
+	startAct(cat, "nap", now, nookSeconds)
+	const place = { isInNook: true, perch: null, scale: nook.size / size, x: nook.x, y: nook.y }
+	Object.assign(cat, { ...place, isHidden: false, jump: null })
 }
 
 /**
@@ -218,6 +270,18 @@ function hide(cat: Cat) {
 }
 
 /**
+ * Checks whether the cat in the nook can keep sleeping. Petting it wakes it up.
+ *
+ * @param cat - The cat
+ * @param world - The page
+ * @returns Whether it stays
+ */
+function isNookQuiet({ actEnd }: Cat, { nook, now, view }: World) {
+	const isSeen = nook !== null && nook.y > view.top && nook.y < view.bottom
+	return isSeen && now < actEnd && actEnd !== Infinity
+}
+
+/**
  * Moves a cat that ended up in front of something, for example because the page changed.
  *
  * @param cat - The cat
@@ -238,12 +302,21 @@ function moveAside(cat: Cat, perch: Perch, seen: readonly Perch[], world: World)
  * @param world - The page
  */
 function settle(world: World) {
-	const { cats, isNapping, isStill, now, perches } = world
+	const { cats, isNapping, isStill, nook, now, perches } = world
 	const act = isNapping ? "nap" : "sit"
 	for (const cat of cats) {
 		const isBusy = Boolean(cat.jump) && !isStill
 		const isReacting = cat.act !== "fight" && isUpset(cat) && now < cat.actEnd
 		if (isBusy || isReacting) continue
+		if (cat.isInNook && nook && cat.act === "nap") {
+			cat.actEnd = Infinity
+			continue
+		}
+		if (cat.isInNook && nook) {
+			startAct(cat, "nap", now, Infinity)
+			continue
+		}
+		cat.isInNook = false
 		const perch = findPerch(cat, perches)
 		cat.goal = null
 		cat.jump = null

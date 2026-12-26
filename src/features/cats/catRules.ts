@@ -20,7 +20,7 @@ const chaseReach = 520
 const nearbySteps = [0, 0.5, -0.5, 1, -1, 1.5, -1.5, 2, -2, 3, -3, 4, -4]
 
 /** What a cat does when it has no time for the cursor. */
-const upsetActs: readonly Act[] = ["belly", "fight", "glare", "held", "hiss", "sulk"]
+const upsetActs: readonly Act[] = ["belly", "fall", "fight", "glare", "growl", "held", "hiss", "land", "sulk"]
 
 // *********************************************************************************************************************
 // Exports *************************************************************************************************************
@@ -34,7 +34,7 @@ const upsetActs: readonly Act[] = ["belly", "fight", "glare", "held", "hiss", "s
  */
 export function chooseChaser(mouse: Point, cats: readonly Cat[]): Cat | undefined {
 	return cats
-		.filter((cat) => !isUpset(cat) && !cat.isFocused && !cat.isHidden)
+		.filter((cat) => !isUpset(cat) && !cat.isFocused && !cat.isHidden && !cat.isInNook)
 		.sort((a, b) => measureDistance(a, mouse) - measureDistance(b, mouse))[0]
 }
 

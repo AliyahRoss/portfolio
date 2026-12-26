@@ -34,6 +34,10 @@ export function CatFigure({ name, onPet, sound, sprites }: CatFigureProps) {
 	return (
 		<div className={styles.frame} data-cat={name} hidden>
 			<div className={styles.picture} data-picture style={{ backgroundImage: `url(${sprites})` }} />
+			<div aria-hidden="true" className={styles.mood}>
+				<span className={styles.growl}>Grrrr</span>
+				<span className={styles.hiss}>HSSSS!</span>
+			</div>
 			<button aria-label={`Pet ${name}`} className={styles.button} onClick={_pet} type="button" />
 			<div aria-live="polite">
 				{pets > 0 && <p className={styles.sound} key={pets}>{sound}</p>}

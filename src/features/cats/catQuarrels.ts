@@ -10,10 +10,11 @@ import type { Act, Cat, World } from "./catTypes"
 // Constants ***********************************************************************************************************
 // *********************************************************************************************************************
 const fightSeconds = 2.6
-const hissSeconds = 1.2
+const growlSeconds = 1.5
+const hissSeconds = 1.4
 
 /** Cats that do this don't fight. A cat that was just put down stares at the visitor first. */
-const peacefulActs: readonly Act[] = ["belly", "glare", "held"]
+const peacefulActs: readonly Act[] = ["belly", "glare", "held", "land"]
 
 /** How long the cats leave each other alone after a fight. */
 const peaceSeconds = 25
@@ -25,8 +26,8 @@ const tooClose = 0.72
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
 /**
- * Makes cats that are too close to each other angry. First they hiss, then they fight. Lady doesn't need a reason: she
- * hisses at everyone who comes near her, even if they're only walking by.
+ * Makes cats that are too close to each other angry. They growl, then they hiss, and then they fight. Lady doesn't need
+ * a reason: she hisses at everyone who comes near her, even if they're only walking by.
  *
  * @param mind - What the cats remember
  * @param world - The page
@@ -36,18 +37,11 @@ export function quarrel(mind: Mind, world: World) {
 	if (fight && now >= fight.end) endFight(fight.cats, mind, world)
 	if (fight || now < mind.peaceUntil) return
 	const pair = findAngryPair(world)
+	const isPassingBy = pair && pair.find((cat) => cat.goal !== null)
+	if (!pair || isPassingBy) mind.standoff = null
 	if (!pair) return
-	const grumpy = pair.filter((cat) => cat.traits.isGrumpy)
-	const hissing = grumpy.length ? grumpy : pair
-	const calm = hissing.filter((cat) => cat.act !== "hiss")
-	for (const cat of calm) {
-		const other = cat === pair[0] ? pair[1] : pair[0]
-		startAct(cat, "hiss", now, hissSeconds)
-		cat.direction = other.x < cat.x ? -1 : 1
-	}
-	const isPassingBy = pair.find((cat) => cat.goal !== null)
-	const isWarning = hissing.find((cat) => now < cat.actEnd)
-	if (!isPassingBy && !isWarning) startFight(pair, world)
+	if (isPassingBy) hissAtVisitor(pair, now)
+	else standOff(pair, mind, world)
 }
 
 /**
@@ -89,11 +83,22 @@ function endFight(pair: readonly [Cat, Cat], mind: Mind, world: World) {
 	const spot = perch && findSpot(loser, perch, loser.spot + side * size * 1.2, calmRoom, world)
 	world.fight = null
 	mind.peaceUntil = now + peaceSeconds
+	mind.standoff = null
 	startAct(loser, "sulk", now, 3)
 	startAct(winner, "glare", now, 1.6)
 	if (!perch || typeof spot !== "number") return
 	jumpTo(loser, perch, spot, loser, now)
 	if (loser.jump) loser.jump.next = "glare"
+}
+
+/**
+ * Turns two cats toward each other.
+ *
+ * @param pair - The cats
+ */
+function faceEachOther([first, second]: readonly [Cat, Cat]) {
+	first.direction = second.x < first.x ? -1 : 1
+	second.direction = first.direction === 1 ? -1 : 1
 }
 
 /**
@@ -114,6 +119,42 @@ function findAngryPair({ cats, size }: World): readonly [Cat, Cat] | undefined {
 		if (other) return [cat, other]
 	}
 	return undefined
+}
+
+/**
+ * Lets a grumpy cat hiss at one that only walks by.
+ *
+ * @param pair - The cats
+ * @param now - The time
+ */
+function hissAtVisitor(pair: readonly [Cat, Cat], now: number) {
+	const grumpy = pair.find((cat) => cat.traits.isGrumpy && cat.act !== "hiss")
+	if (!grumpy) return
+	const other = grumpy === pair[0] ? pair[1] : pair[0]
+	startAct(grumpy, "hiss", now, hissSeconds)
+	grumpy.direction = other.x < grumpy.x ? -1 : 1
+}
+
+/**
+ * Shows that a fight is coming. Both cats face each other and growl, then they arch their backs and hiss.
+ *
+ * @param pair - The cats
+ * @param mind - What the cats remember
+ * @param world - The page
+ */
+function standOff(pair: readonly [Cat, Cat], mind: Mind, world: World) {
+	const { now } = world
+	const isNew = !mind.standoff || !pair.includes(mind.standoff.cats[0]) || !pair.includes(mind.standoff.cats[1])
+	if (isNew) mind.standoff = { cats: pair, start: now }
+	const passed = mind.standoff ? now - mind.standoff.start : 0
+	const act = passed < growlSeconds ? "growl" : "hiss"
+	if (passed >= growlSeconds + hissSeconds) {
+		startFight(pair, world)
+		return
+	}
+	faceEachOther(pair)
+	// Each act lasts a little longer than it's needed, so that nothing else comes in between
+	for (const cat of pair) if (cat.act !== act) startAct(cat, act, now, growlSeconds + 0.5)
 }
 
 /**

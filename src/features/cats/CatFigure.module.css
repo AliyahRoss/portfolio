@@ -4,10 +4,22 @@
 	top: 0;
 }
 
+/* The shadow under a cat that stands on something */
+.frame[data-standing]::before {
+	background: radial-gradient(closest-side, rgb(0 0 0 / 45%), transparent);
+	content: "";
+	height: 9%;
+	left: 25%;
+	position: absolute;
+	top: 60%;
+	width: 50%;
+}
+
 .picture {
 	background-repeat: no-repeat;
-	background-size: 800% 700%;
+	background-size: 800% 900%;
 	height: 100%;
+	position: relative;
 	width: 100%;
 }
 
@@ -68,6 +80,72 @@
 .heart:nth-of-type(3) {
 	animation-delay: 340ms;
 	left: 62%;
+}
+
+/* A cat that is about to fight shakes with anger and says so */
+.mood {
+	background: var(--signal);
+	border-radius: var(--radius-large);
+	color: var(--page);
+	display: none;
+	font-size: var(--size-small);
+	font-weight: var(--weight-bold);
+	left: 50%;
+	line-height: 1;
+	padding: var(--space-2) var(--space-3);
+	position: absolute;
+	top: 0;
+	translate: -50% 0;
+	white-space: nowrap;
+}
+
+/* Leans away from the other cat, so that the two don't overlap */
+.frame[data-facing="right"] .mood {
+	left: 32%;
+}
+
+.frame[data-facing="left"] .mood {
+	left: 68%;
+}
+
+.frame[data-mood="growl"] .mood,
+.frame[data-mood="hiss"] .mood {
+	animation: grow 200ms ease-out;
+	display: block;
+}
+
+.frame[data-mood="growl"] .hiss,
+.frame[data-mood="hiss"] .growl {
+	display: none;
+}
+
+.frame[data-mood="growl"] .picture {
+	animation: shake 180ms linear infinite;
+}
+
+.frame[data-mood="hiss"] .picture {
+	animation: shake 90ms linear infinite;
+}
+
+@keyframes grow {
+	0% {
+		transform: scale(0.4);
+	}
+
+	70% {
+		transform: scale(1.12);
+	}
+}
+
+@keyframes shake {
+	0%,
+	100% {
+		transform: translateX(-1.5px);
+	}
+
+	50% {
+		transform: translateX(1.5px);
+	}
 }
 
 @keyframes float {

@@ -24,4 +24,4 @@ export const cats = [
 ] as const
 
 /** The pictures that all cats share. */
-export const sharedSprites = { fight: "/cats/fight.webp", things: "/cats/things.webp" }
+export const sharedSprites = { fight: "/cats/fight.webp", things: "/cats/things.webp", toys: "/cats/toys.webp" }

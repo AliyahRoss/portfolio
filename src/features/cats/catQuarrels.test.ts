@@ -9,15 +9,18 @@ import { createWorld } from "./testWorld"
 // *********************************************************************************************************************
 // Tests ***************************************************************************************************************
 // *********************************************************************************************************************
-test("two cats that sit too close hiss first, then fight, and one of them leaves", () => {
+test("two cats that sit too close growl, then hiss, then fight, and one of them leaves", () => {
 	const world = createWorld({})
 	const mind = createMind()
 	const [kaneki, lady, muffin] = world.cats
 	muffin.spot = kaneki.spot + 100
 	quarrel(mind, world)
-	expect([kaneki.act, lady.act, muffin.act]).toEqual(["hiss", "sit", "hiss"])
+	expect([kaneki.act, lady.act, muffin.act]).toEqual(["growl", "sit", "growl"])
 	expect([kaneki.direction, muffin.direction]).toEqual([1, -1])
-	world.now += 1.3
+	world.now += 1.6
+	quarrel(mind, world)
+	expect([kaneki.act, muffin.act]).toEqual(["hiss", "hiss"])
+	world.now += 1.4
 	quarrel(mind, world)
 	expect([kaneki.act, muffin.act]).toEqual(["fight", "fight"])
 	world.now += 3
@@ -40,6 +43,19 @@ test("Lady hisses at a cat that walks by, but nobody else minds", () => {
 	kaneki.spot = muffin.spot - 100
 	quarrel(createMind(), world)
 	expect(muffin.act).toBe("sit")
+})
+
+test("a cat that is taken away in time doesn't fight", () => {
+	const world = createWorld({})
+	const mind = createMind()
+	const [kaneki, , muffin] = world.cats
+	muffin.spot = kaneki.spot + 100
+	quarrel(mind, world)
+	muffin.spot = kaneki.spot + 600
+	world.now += 3
+	quarrel(mind, world)
+	expect(mind.standoff).toBeNull()
+	expect(world.fight).toBeNull()
 })
 
 test("Lady stays after a fight", () => {

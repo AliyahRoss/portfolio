@@ -6,7 +6,7 @@ import type { Cat, World } from "./catTypes"
 // *********************************************************************************************************************
 // Types ***************************************************************************************************************
 // *********************************************************************************************************************
-/** A picture on the sprite sheet, which has 8 columns and 7 rows. */
+/** A picture on the sprite sheet, which has 8 columns and 9 rows. */
 export type Pose = { column: number, isFlipped: boolean, row: number }
 
 // *********************************************************************************************************************
@@ -46,15 +46,20 @@ function findPicture(cat: Cat, world: World): readonly [row: number, column: num
 	const stretchColumn = isStretched ? 5 : 4
 	const glareColumn = time < 0.9 ? 2 : 3
 	const swatColumn = Math.floor(time * 7) % 2 ? 5 : 7
-	const hissColumn = time < 0.6 ? 4 : swatColumn
+	const hissPicture = time < 0.7 ? [7, 7] as const : [6, swatColumn] as const
 	switch (cat.act) {
+		case "bat": return [5, Math.floor(time * 8) % 4]
 		case "belly": return [4, 2 + Math.floor(time * 5) % 4]
+		case "climb": return [8, Math.floor(time * 7) % 4]
+		case "fall": return [7, findTurn(cat, time)]
 		// The cloud covers fighting cats
 		case "fight": return [6, 4]
 		case "glare": return [6, glareColumn]
+		case "growl": return [7, 6]
 		case "held": return [6, Math.floor(time * 4) % 2]
-		case "hiss": return [6, hissColumn]
+		case "hiss": return hissPicture
 		case "jump": return [2, jumpColumn]
+		case "land": return [7, 5]
 		case "loaf": return [4, loafBlink]
 		case "nap": return [4, 6 + Math.floor(time * 0.9) % 2]
 		case "run": return [2, Math.floor(time * 17) % 8]
@@ -87,4 +92,19 @@ function findGaze(cat: Cat, { isStill, mouse, now, size }: World) {
 	if (across > 60) return 3
 	const middle = down > 60 ? 7 : 2
 	return middle
+}
+
+/**
+ * Finds how far a falling cat has turned over. It paddles on its back first, then twists until its feet point down.
+ *
+ * @param cat - The cat
+ * @param time - How long it has been falling
+ * @returns The column: 0 and 1 are upside down, 2 and 3 turn, and 4 reaches for the ground
+ */
+function findTurn({ jump }: Cat, time: number) {
+	const progress = jump ? time / jump.duration : 1
+	if (progress < 0.56) return Math.floor(time * 10) % 2
+	if (progress < 0.68) return 2
+	if (progress < 0.8) return 3
+	return 4
 }

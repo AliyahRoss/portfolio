@@ -10,12 +10,17 @@ import { createWorld } from "./testWorld"
 // Tests ***************************************************************************************************************
 // *********************************************************************************************************************
 const acts: Act[] = [
+	"bat",
 	"belly",
+	"climb",
+	"fall",
 	"fight",
 	"glare",
+	"growl",
 	"held",
 	"hiss",
 	"jump",
+	"land",
 	"loaf",
 	"nap",
 	"run",
@@ -33,7 +38,7 @@ test.each(acts)("%s always stays inside the sprite sheet", (act) => {
 	Object.assign(cat, { act, actStart: 10 })
 	for (let now = 10; now < 20; now += 0.05) {
 		const { column, row } = choosePose(cat, { ...world, now })
-		expect([0, 1, 2, 3, 4, 5, 6]).toContain(row)
+		expect([0, 1, 2, 3, 4, 5, 6, 7, 8]).toContain(row)
 		expect([0, 1, 2, 3, 4, 5, 6, 7]).toContain(column)
 	}
 })

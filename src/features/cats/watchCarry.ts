@@ -1,14 +1,14 @@
 // *********************************************************************************************************************
 // Constants ***********************************************************************************************************
 // *********************************************************************************************************************
-/** A press that moves further than this many pixels picks the cat up. */
+/** A press that moves further than this many pixels picks something up. */
 const steadyHand = 6
 
 // *********************************************************************************************************************
 // Types ***************************************************************************************************************
 // *********************************************************************************************************************
 type CarryActions = {
-	/** The cat is in someone's hand, which moved. */
+	/** It's in someone's hand, which moved. */
 	onCarry: (x: number, y: number) => void
 	onDrop: () => void
 }
@@ -17,10 +17,10 @@ type CarryActions = {
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
 /**
- * Lets people pick a cat up by dragging it. A click without a drag still pets it.
+ * Lets people pick up a cat or a toy by dragging it. A click without a drag still does its own thing.
  *
- * @param button - The button on top of the cat
- * @param actions - What to do when it's carried and dropped
+ * @param button - The button to drag
+ * @param actions - What to do when it's carried and let go
  * @param signal - Stops watching
  */
 export function watchCarry(button: HTMLElement, { onCarry, onDrop }: CarryActions, signal: AbortSignal) {
@@ -47,7 +47,7 @@ export function watchCarry(button: HTMLElement, { onCarry, onDrop }: CarryAction
 	button.addEventListener("pointerdown", _onDown, { signal })
 	button.addEventListener("pointermove", _onMove, { signal })
 	button.addEventListener("pointerup", _onUp, { signal })
-	// The browser also sends a click after a drag, and nobody pets a cat by dropping it
+	// The browser also sends a click after a drag, which would pet a cat that was just dropped
 	button.addEventListener("click", (event) => {
 		if (isCarried && event.detail) event.stopImmediatePropagation()
 	}, { signal })

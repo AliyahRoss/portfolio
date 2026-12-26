@@ -29,12 +29,15 @@ export function createWorld(changes: Partial<TestWorld>): TestWorld {
 		isStill: false,
 		isTyping: false,
 		mouse: null,
+		nook: null,
 		now: 10,
 		perches: [shelf],
 		size: 200,
 		things: [],
+		toys: [],
 		view: { bottom: 900, top: 0 },
 		walls: [],
+		width: 1200,
 		...changes
 	}
 }

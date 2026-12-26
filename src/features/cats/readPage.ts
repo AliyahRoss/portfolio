@@ -1,13 +1,20 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
-import type { Perch, Wall, World } from "./catTypes"
+import type { Nook, Perch, Wall, World } from "./catTypes"
 
 // *********************************************************************************************************************
 // Constants ***********************************************************************************************************
 // *********************************************************************************************************************
-const largeCat = 190
-const smallCat = 150
+/** Where cats put their feet on a ledge: this much of its depth behind the front edge. */
+const footing = 0.4
+
+const largeCat = 150
+
+/** A sleeping cat takes up this much of the width of its picture. */
+const napWidth = 0.4
+
+const smallCat = 130
 const smallScreen = 700
 
 // *********************************************************************************************************************
@@ -15,21 +22,36 @@ const smallScreen = 700
 // *********************************************************************************************************************
 /**
  * Measures the page for the cats: where they can sit, and what they must not cover.
- * Anything with a data-perch attribute is a place to sit.
+ * Anything with a data-perch attribute is the top of something to sit on, and data-nook marks a small place where one
+ * cat can sleep.
  *
  * @param layer - The layer the cats are in, which covers the whole page
  * @returns The measurements, from the top left of the page
  */
-export function readPage(layer: HTMLElement): Pick<World, "perches" | "size" | "view" | "walls"> {
+export function readPage(layer: HTMLElement): Pick<World, "nook" | "perches" | "size" | "view" | "walls" | "width"> {
 	const page = layer.getBoundingClientRect()
 	const size = page.width < smallScreen ? smallCat : largeCat
 	const view = { bottom: Math.min(page.height, innerHeight - page.top), top: Math.max(0, -page.top) }
-	return { perches: findPerches(page), size, view, walls: findWalls(layer, page) }
+	const walls = findWalls(layer, page)
+	return { nook: findNook(page), perches: findPerches(page), size, view, walls, width: page.width }
 }
 
 // *********************************************************************************************************************
 // Internal functions **************************************************************************************************
 // *********************************************************************************************************************
+/**
+ * Finds the small place where one cat can sleep.
+ *
+ * @param page - The position of the page
+ * @returns The nook, if the page has one
+ */
+function findNook(page: DOMRect): Nook | null {
+	const key = document.querySelector("[data-nook]")
+	if (!key) return null
+	const { left, top, width } = key.getBoundingClientRect()
+	return { key, size: width / napWidth, x: left - page.left + width / 2, y: top - page.top }
+}
+
 /**
  * Finds every place a cat can sit. Hidden and very narrow ones don't count.
  *
@@ -39,8 +61,8 @@ export function readPage(layer: HTMLElement): Pick<World, "perches" | "size" | "
 function findPerches(page: DOMRect): Perch[] {
 	return [...document.querySelectorAll("[data-perch]")]
 		.map((key) => {
-			const { left, top, width } = key.getBoundingClientRect()
-			return { key, left: left - page.left, top: top - page.top, width }
+			const { bottom, height, left, width } = key.getBoundingClientRect()
+			return { key, left: left - page.left, top: bottom - page.top - height * footing, width }
 		})
 		.filter(({ width }) => width > 60)
 }
@@ -67,7 +89,8 @@ function findWalls(layer: HTMLElement, page: DOMRect) {
 	}
 
 	for (const element of document.querySelectorAll("a, button, canvas, img, input, textarea, [role='img']"))
-		if (!layer.contains(element) && !element.matches("[data-see-through]")) _add(element.getClientRects(), element.matches("canvas, img, [role='img']"))
+		if (!layer.contains(element) && !element.matches("[data-see-through]"))
+			_add(element.getClientRects(), element.matches("canvas, img, [role='img']"))
 
 	const range = document.createRange()
 	const texts = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)

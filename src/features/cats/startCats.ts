@@ -10,7 +10,8 @@ import { createCat, move, pet } from "./catMoves"
 import { choosePose } from "./catPoses"
 import { feet } from "./catRules"
 import { createThings, placeThings, type NamedThing } from "./catThings"
-import type { Cat, Fight, Traits, World } from "./catTypes"
+import { createToys, letGo, moveToy, placeToys, tossToy, toyScale } from "./catToys"
+import type { Cat, Fight, Toy, Traits, World } from "./catTypes"
 import { readPage } from "./readPage"
 import { watchCarry } from "./watchCarry"
 
@@ -39,6 +40,8 @@ export type LayerElements = {
 	cloud: HTMLElement
 	/** The litter box and the bowls, in the order of createThings. */
 	things: readonly HTMLElement[]
+	/** The toys, in the order of createToys. */
+	toys: readonly HTMLElement[]
 }
 
 export type CatControls = {
@@ -46,6 +49,8 @@ export type CatControls = {
 	pet: (order: number) => void
 	/** Stops everything. */
 	stop: () => void
+	/** Tosses a toy up by its number. */
+	toss: (order: number) => void
 }
 
 // *********************************************************************************************************************
@@ -55,7 +60,7 @@ export type CatControls = {
  * Brings the cats to life. This connects their behavior to the real page and draws every frame.
  *
  * @param layer - The layer the cats are in, which covers the whole page
- * @param elements - The elements for the cats and their things
+ * @param elements - The elements for the cats, their things and their toys
  * @returns The controls
  */
 export function startCats(layer: HTMLElement, elements: LayerElements): CatControls {
@@ -63,6 +68,7 @@ export function startCats(layer: HTMLElement, elements: LayerElements): CatContr
 	const listening = new AbortController()
 	const mind = createMind()
 	const things = createThings()
+	const toys = createToys()
 	const world: World = {
 		cats,
 		fight: null,
@@ -72,6 +78,7 @@ export function startCats(layer: HTMLElement, elements: LayerElements): CatContr
 		mouse: null,
 		now: 0,
 		things,
+		toys,
 		...readPage(layer)
 	}
 	let frame = 0
@@ -93,6 +100,7 @@ export function startCats(layer: HTMLElement, elements: LayerElements): CatContr
 			for (const [order, { button }] of elements.cats.entries())
 				Object.assign(cats[order] || {}, { isFocused: button.matches(":focus-visible") })
 			placeThings(things, world, Math.random)
+			placeToys(toys, world, Math.random)
 			think(mind, world, Math.random)
 		}
 		for (const [order, cat] of cats.entries()) {
@@ -104,24 +112,44 @@ export function startCats(layer: HTMLElement, elements: LayerElements): CatContr
 			const element = elements.things[column]
 			if (element) showThing(thing, element, column, world)
 		}
+		for (const [column, toy] of toys.entries()) {
+			const element = elements.toys[column]
+			moveToy(toy, elapsed, world)
+			if (element) showToy(toy, element, column, world)
+		}
 		showFight(world.fight, elements.cloud, world)
 		frame = requestAnimationFrame(_draw)
 	}
 
+	const _findOnPage = (clientX: number, clientY: number) => {
+		const page = layer.getBoundingClientRect()
+		return { x: clientX - page.left, y: clientY - page.top }
+	}
+
 	const _followMouse = ({ clientX, clientY, pointerType }: PointerEvent) => {
 		if (pointerType === "touch") return
-		const page = layer.getBoundingClientRect()
-		world.mouse = { movedAt: world.now, x: clientX - page.left, y: clientY - page.top }
+		world.mouse = { ..._findOnPage(clientX, clientY), movedAt: world.now }
 	}
 
 	for (const [order, { button }] of elements.cats.entries()) {
 		const cat = cats[order]
 		if (cat) watchCarry(button, {
-			onCarry: (clientX, clientY) => {
-				const page = layer.getBoundingClientRect()
-				carry(cat, { x: clientX - page.left, y: clientY - page.top }, world)
-			},
+			onCarry: (clientX, clientY) => carry(cat, _findOnPage(clientX, clientY), world),
 			onDrop: () => drop(cat, mind, world)
+		}, listening.signal)
+	}
+	for (const [order, element] of elements.toys.entries()) {
+		const toy = toys[order]
+		if (toy) watchCarry(element, {
+			onCarry: (clientX, clientY) => {
+				Object.assign(toy, { hand: _findOnPage(clientX, clientY), perch: null, state: "held" })
+			},
+			onDrop: () => {
+				// The closest cat gets to play, which may be another one than before
+				mind.game = null
+				mind.playAfter = 0
+				letGo(toy, world.now)
+			}
 		}, listening.signal)
 	}
 	addEventListener("pointermove", _followMouse, { passive: true, signal: listening.signal })
@@ -135,6 +163,12 @@ export function startCats(layer: HTMLElement, elements: LayerElements): CatContr
 		stop: () => {
 			cancelAnimationFrame(frame)
 			listening.abort()
+		},
+		toss: (order) => {
+			const toy = toys[order]
+			mind.game = null
+			mind.playAfter = 0
+			if (toy) tossToy(toy, world, Math.random)
 		}
 	}
 }
@@ -142,6 +176,20 @@ export function startCats(layer: HTMLElement, elements: LayerElements): CatContr
 // *********************************************************************************************************************
 // Internal functions **************************************************************************************************
 // *********************************************************************************************************************
+/**
+ * Finds how far a climbing cat leans. Its head points up on the way down too, because cats climb down backward.
+ *
+ * @param cat - The cat
+ * @returns The angle in degrees
+ */
+function findLean({ act, jump, x, y }: Cat) {
+	if (act !== "climb" || !jump) return 0
+	const across = x - jump.from.x
+	const down = y - jump.from.y
+	if (!down) return 0
+	return limit(Math.atan(-across / down) * 180 / Math.PI, -50, 50)
+}
+
 /**
  * Shows a cat in its place, with the right picture.
  *
@@ -152,22 +200,29 @@ export function startCats(layer: HTMLElement, elements: LayerElements): CatContr
 function show(cat: Cat, { button, frame, picture }: CatElements, world: World) {
 	const { column, isFlipped, row } = choosePose(cat, world)
 	const isFighting = cat.act === "fight"
+	const facing = cat.direction < 0 ? "left" : "right"
 	const isHeld = cat.act === "held"
 	const isMoving = Boolean(cat.jump) || cat.goal !== null || isFighting
 	const layer = isHeld ? "1" : "auto"
 	const opacity = isFighting ? "0" : "1"
 	const pointerEvents = isMoving ? "none" : "auto"
 	const mirror = isFlipped ? "-1 1" : "none"
-	const left = (cat.x - world.size / 2).toFixed(1)
-	const top = (cat.y - world.size * feet).toFixed(1)
+	const size = world.size * cat.scale
+	const left = (cat.x - size / 2).toFixed(1)
+	const top = (cat.y - size * feet).toFixed(1)
+	const isStanding = !cat.jump && !isHeld && !cat.isInNook
 	frame.hidden = cat.isHidden
+	frame.dataset.facing = facing
+	frame.dataset.mood = cat.act
 	frame.toggleAttribute("data-held", isHeld)
-	frame.style.height = `${world.size}px`
+	frame.toggleAttribute("data-standing", isStanding)
+	frame.style.height = `${size}px`
 	frame.style.opacity = opacity
 	frame.style.translate = `${left}px ${top}px`
-	frame.style.width = `${world.size}px`
+	frame.style.width = `${size}px`
 	frame.style.zIndex = layer
-	picture.style.backgroundPosition = `${column / 7 * 100}% ${row / 6 * 100}%`
+	picture.style.backgroundPosition = `${column / 7 * 100}% ${row / 8 * 100}%`
+	picture.style.rotate = `${findLean(cat).toFixed(1)}deg`
 	picture.style.scale = mirror
 	// A moving cat lets clicks through to the page behind it.
 	button.style.pointerEvents = pointerEvents
@@ -217,4 +272,30 @@ function showThing(thing: NamedThing, element: HTMLElement, column: number, worl
 	element.style.height = `${width}px`
 	element.style.translate = `${x.toFixed(1)}px ${y.toFixed(1)}px`
 	element.style.width = `${width}px`
+}
+
+/**
+ * Shows a toy where it is right now.
+ *
+ * @param toy - The toy
+ * @param element - Its button
+ * @param column - Which picture it is
+ * @param world - The page
+ */
+function showToy(toy: Toy, element: HTMLElement, column: number, { size }: World) {
+	const isMoving = toy.state === "flying" || Math.abs(toy.vx) > 0
+	const pointerEvents = isMoving && toy.state !== "held" ? "none" : "auto"
+	const width = size * toyScale
+	const x = toy.x - width / 2
+	const y = toy.y - toy.lift * size - width / 2
+	const mirror = !toy.rolls && toy.vx < 0 ? "-1 1" : "none"
+	element.hidden = toy.state === "away" || toy.state === "lost"
+	element.style.backgroundPosition = `${column * 50}% 0`
+	element.style.height = `${width}px`
+	element.style.pointerEvents = pointerEvents
+	element.style.rotate = `${toy.angle.toFixed(1)}deg`
+	element.style.translate = `${x.toFixed(1)}px ${y.toFixed(1)}px`
+	element.style.width = `${width}px`
+	// A toy that stopped keeps facing the way it went
+	if (toy.vx) element.style.scale = mirror
 }

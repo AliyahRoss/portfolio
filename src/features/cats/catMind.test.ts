@@ -64,7 +64,7 @@ describe("the page", () => {
 		expect(world.cats[0].perch).toBe(shelf.key)
 		think(mind, world, half)
 		think(mind, world, half)
-		for (const cat of world.cats) expect(cat).toMatchObject({ act: "jump", perch: lower.key })
+		for (const cat of world.cats) expect(cat).toMatchObject({ act: "climb", perch: lower.key })
 	})
 
 	test("hides cats that have nowhere to sit, and shows them again on the next page", () => {
@@ -80,6 +80,29 @@ describe("the page", () => {
 		const { cats } = createWorld({ cats: [createCat(0, traits), createCat(1, traits), createCat(2, traits)] })
 		think(createMind(), createWorld({ cats }), half)
 		expect(new Set(cats.map((cat) => cat.spot)).size).toBe(3)
+	})
+})
+
+describe("the nook", () => {
+	const nook = { key: {}, size: 100, x: 250, y: 180 }
+
+	test("has one sleeping cat in it when the page opens, which leaves later", () => {
+		const world = createWorld({ nook })
+		const mind = createMind()
+		think(mind, world, half)
+		const [kaneki, lady, muffin] = world.cats
+		expect(lady).toMatchObject({ act: "nap", isInNook: true, scale: 0.5, x: 250, y: 180 })
+		expect([kaneki.isInNook, muffin.isInNook]).toEqual([false, false])
+		think(mind, { ...world, now: 41 }, half)
+		think(mind, { ...world, now: 42 }, half)
+		think(mind, { ...world, now: 43 }, half)
+		expect(lady).toMatchObject({ act: "climb", isInNook: false, perch: shelf.key })
+	})
+
+	test("isn't left by a cat that sleeps, even when the cursor is near", () => {
+		const world = createWorld({ mouse: { movedAt: 10, x: 330, y: 200 }, nook })
+		think(createMind(), world, half)
+		expect(world.cats[1].isInNook).toBe(true)
 	})
 })
 

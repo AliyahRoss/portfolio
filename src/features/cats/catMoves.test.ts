@@ -55,6 +55,19 @@ test("a jump rises, then lands exactly on the perch", () => {
 	expect(cat).toMatchObject({ act: "sit", jump: null, perch: high.key, x: 700, y: 300 })
 })
 
+test("a cat climbs when no cat could jump that high", () => {
+	const high = { ...shelf, key: {}, top: 100 }
+	const world = createWorld({ perches: [shelf, high] })
+	const [cat] = world.cats
+	goTo(cat, high, 300, world)
+	expect(cat.act).toBe("climb")
+	play(cat, world, 0.4)
+	expect(cat.y).toBeLessThan(500)
+	expect(cat.y).toBeGreaterThan(100)
+	play(cat, world, 2)
+	expect(cat).toMatchObject({ act: "sit", jump: null, perch: high.key, y: 100 })
+})
+
 test("a cat whose perch disappears during a jump doesn't get stuck in the air", () => {
 	const high = { ...shelf, key: {}, top: 300 }
 	const world = createWorld({ perches: [shelf, high] })

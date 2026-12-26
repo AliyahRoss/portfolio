@@ -13,6 +13,9 @@ import type { Cat, Perch, Point, World } from "./catTypes"
 /** Cats can be put down much closer to each other than they like. */
 const dropRoom = 0.4
 
+/** A fall from less than this, compared to the size of a cat's picture, is too short to turn over. */
+const flipHeight = 0.5
+
 /** After a drop the cats care more about each other than about the cursor. */
 const distractedSeconds = 6
 
@@ -29,6 +32,7 @@ const distractedSeconds = 6
 export function carry(cat: Cat, hand: Point, { now, size }: World) {
 	if (cat.act !== "held") startAct(cat, "held", now, Infinity)
 	cat.isChasing = false
+	cat.isInNook = false
 	cat.jump = null
 	cat.perch = null
 	cat.x = hand.x
@@ -36,7 +40,8 @@ export function carry(cat: Cat, hand: Point, { now, size }: World) {
 }
 
 /**
- * Lets go of a cat. It falls onto the closest perch, and then it stares at whoever did this.
+ * Lets go of a cat. It falls upside down, turns over in the air and lands on its feet on the closest perch.
+ * Then it stares at whoever did this.
  *
  * @param cat - The cat
  * @param mind - What the cats remember
@@ -51,11 +56,15 @@ export function drop(cat: Cat, mind: Mind, world: World) {
 	startAct(cat, "glare", now, 1.6)
 	if (!place) return
 	const { perch, spot } = place
+	const height = perch.top - cat.y
+	const { direction } = cat
 	jumpTo(cat, perch, spot, cat, now)
+	if (height > world.size * flipHeight) cat.act = "fall"
+	cat.direction = direction
 	if (cat.jump) Object.assign(cat.jump, {
-		duration: limit(Math.abs(perch.top - cat.y) / 900, 0.12, 0.6),
+		duration: limit(Math.sqrt(Math.abs(height) / 750), 0.15, 1),
 		height: 0,
-		next: "glare"
+		next: "land"
 	})
 	if (!isStill) return
 	cat.jump = null
