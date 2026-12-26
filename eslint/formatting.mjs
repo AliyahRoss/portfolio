@@ -1,6 +1,6 @@
 import stylistic from "@stylistic/eslint-plugin"
 
-/** How code looks: tabs, double quotes, no semicolons. */
+// How code looks: tabs, double quotes, no semicolons.
 export const formatting = {
 	plugins: { "@stylistic": stylistic },
 	rules: {

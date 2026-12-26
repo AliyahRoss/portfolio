@@ -1,16 +1,27 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
+
 import { globSync, readFileSync } from "node:fs"
 import { describe, expect, test } from "vitest"
+import { PanelColor } from "@/shared/projects/projectKinds"
+import { Theme } from "@/shared/theme/theme"
 
 // *********************************************************************************************************************
 // Constants ***********************************************************************************************************
 // *********************************************************************************************************************
+
 const componentFiles = globSync("src/components/**/*.tsx")
 const componentStyles = globSync("src/components/**/*.module.css")
 const coreStyles = globSync("src/components/core/**/*.module.css")
 
+const css = readFileSync("src/styles/tokens.css", "utf8")
+const panelStart = css.lastIndexOf("[data-panel] {")
+const panelTokens = readTokens(css.slice(panelStart))
+const tokens = readTokens(css.slice(0, panelStart))
+
+const modes = Object.values(Theme)
+const panelColors = Object.values(PanelColor)
 // Text colors, and every background each one sits on
 const textPairs = [
 	["text", "page"],
@@ -26,24 +37,22 @@ const textPairs = [
 	["action-text", "signal"]
 ] as const
 
-const css = readFileSync("src/styles/tokens.css", "utf8")
-const panelStart = css.lastIndexOf("[data-panel] {")
-const panelColors = ["cerulean", "espresso", "navy", "night", "wine"]
-const tokens = readTokens(css.slice(0, panelStart))
-const panelTokens = readTokens(css.slice(panelStart))
-
 // *********************************************************************************************************************
 // Tests ***************************************************************************************************************
 // *********************************************************************************************************************
+
 describe("colors", () => {
 	test.each(textPairs)("%s is easy to read on %s in both modes", (text, background) => {
-		for (const mode of ["light", "dark"] as const)
+		for (let i = 0, len = modes.length; i < len; i++) {
+			const mode = modes[i]
 			expect(contrast(resolve(text, mode), resolve(background, mode)), mode).toBeGreaterThanOrEqual(4.5)
+		}
 	})
 
 	// Drawings need less contrast than text
 	test.each(panelColors)("everything is easy to see on the %s panel", (color) => {
-		for (const mode of ["light", "dark"] as const) {
+		for (let i = 0, len = modes.length; i < len; i++) {
+			const mode = modes[i]
 			const panel = resolve(`panel-${color}`, mode)
 			expect(contrast(resolvePanel("accent"), panel), mode).toBeGreaterThanOrEqual(3)
 			expect(contrast(resolvePanel("text"), panel), mode).toBeGreaterThanOrEqual(4.5)
@@ -69,6 +78,7 @@ describe("component styles", () => {
 // *********************************************************************************************************************
 // Internal functions **************************************************************************************************
 // *********************************************************************************************************************
+
 /**
  * Measures how easily two colors can be told apart, from 1 to 21. Body text needs at least 4.5.
  *
@@ -82,8 +92,6 @@ function contrast(first: string, second: string) {
 }
 
 /**
- * Measures how bright a color looks.
- *
  * @param hex - The color, like #72231e
  * @returns The brightness, from 0 to 1
  */
@@ -97,8 +105,6 @@ function luminance(hex: string) {
 }
 
 /**
- * Reads every variable in a piece of CSS.
- *
  * @param text - The CSS
  * @returns The value of each variable, by name
  */
@@ -107,17 +113,15 @@ function readTokens(text: string) {
 }
 
 /**
- * Follows a variable to its final hex color.
- *
  * @param name - The variable name, without the dashes
  * @param mode - Light or dark
  * @returns The hex color
  */
-function resolve(name: string, mode: "dark" | "light"): string {
+function resolve(name: string, mode: Theme): string {
 	const value = tokens.get(name)
 	if (!value) throw new Error(`There is no color named ${name}.`)
 	const pair = value.match(/^light-dark\((.+), (.+)\)$/)
-	const index = mode === "light" ? 1 : 2
+	const index = mode === Theme.light ? 1 : 2
 	const picked = pair ? String(pair[index]) : value
 	const variable = picked.match(/^var\(--(.+)\)$/)
 	if (variable) return resolve(String(variable[1]), mode)
@@ -125,13 +129,11 @@ function resolve(name: string, mode: "dark" | "light"): string {
 }
 
 /**
- * Finds the color that something gets inside a panel.
- *
  * @param name - The variable name, without the dashes
  * @returns The hex color
  */
 function resolvePanel(name: string) {
 	const value = String(panelTokens.get(name))
-	if (value === "var(--white)") return resolve("white", "dark")
+	if (value === "var(--white)") return resolve("white", Theme.dark)
 	return value
 }

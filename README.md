@@ -91,14 +91,14 @@ portfolio/
 │   │   ├── posts/            one file per post
 │   │   └── projects/         one file per project
 │   ├── features/             larger interactive parts, each on its own
-│   │   ├── board/            the 3D circuit board: turning, zooming, buttons and lights
-│   │   ├── cats/             my kitties, their pictures, clothes, bowls, toys, games and fights
-│   │   ├── catStudio/        my kitties in 3D: turning, zooming, poses and petting
-│   │   ├── contact/          the contact form
-│   │   ├── easterEggs/       hidden surprises. The list is in eggs.ts
+│   │   ├── board/            the 3D circuit board: parts, program, view
+│   │   ├── cats/             my kitties: cat, mind, pictures, stage, things, world
+│   │   ├── catStudio/        my kitties in 3D: cat, motions, props, seats, studio
+│   │   ├── contact/          ContactForm, SentNote
+│   │   ├── easterEggs/       hidden surprises. The list is in eggs/eggs.ts
 │   │   └── live/             today in history, and my newest changes on GitHub
-│   ├── server/               email, GitHub and Wikipedia
-│   ├── shared/               site details and small helpers
+│   ├── server/               contact, news
+│   ├── shared/               browser, cats, helpers, models, projects, requests, site, theme
 │   └── styles/               colors, type and spacing
 └── tests/                    tests for the project as a whole
 ```

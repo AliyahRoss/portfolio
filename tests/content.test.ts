@@ -1,23 +1,26 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
+
 import { existsSync, globSync, readFileSync, statSync } from "node:fs"
 import { describe, expect, test } from "vitest"
 import { photos } from "@/content/photos"
-import { areas } from "@/content/projects/projectType"
 import { findNextProject, findProject, mainProjects, projects, projectsWithPages } from "@/content/projects/projects"
-import { resumeFile } from "@/shared/resumeFile"
-import { findHiddenData } from "../scripts/cleanPhoto.ts"
+import { resumeFile } from "@/shared/site/resumeFile"
+import { findHiddenData } from "../scripts/photos/cleanPhoto.ts"
+import { Area } from "@/shared/projects/projectKinds"
 
 // *********************************************************************************************************************
 // Constants ***********************************************************************************************************
 // *********************************************************************************************************************
+
 const images = globSync("{public,src}/**/*.{avif,gif,jpeg,jpg,png,webp}")
 const largestFile = 700 * 1024
 
 // *********************************************************************************************************************
 // Tests ***************************************************************************************************************
 // *********************************************************************************************************************
+
 describe("projects", () => {
 	test("each have their own address", () => {
 		expect(new Set(projects.map((project) => project.slug)).size).toBe(projects.length)
@@ -32,13 +35,14 @@ describe("projects", () => {
 	})
 
 	test("the ones on the home page have a drawing and their own page", () => {
-		for (const project of mainProjects) {
+		for (let i = 0, len = mainProjects.length; i < len; i++) {
+			const project = mainProjects[i]
 			expect(project.details, project.name).toBeDefined()
 			expect(project.diagram, project.name).toBeDefined()
 		}
 	})
 
-	test.each(areas)("the %s filter always finds something", (area) => {
+	test.each(Object.values(Area))("the %s filter always finds something", (area) => {
 		expect(projects.filter((project) => project.areas.includes(area))).not.toHaveLength(0)
 	})
 
@@ -79,14 +83,15 @@ test("the resume to download is one page and doesn't say which computer made it"
 // *********************************************************************************************************************
 // Internal functions **************************************************************************************************
 // *********************************************************************************************************************
+
 /**
- * Collects every photo the content uses.
- *
  * @returns My photos and the photos of each project
  */
 function allPhotos() {
 	const found = [...Object.values(photos)].map(({ alt, src }) => ({ alt: String(alt), src: String(src) }))
-	for (const { details } of projects)
+	for (let i = 0, len = projects.length; i < len; i++) {
+		const { details } = projects[i]
 		if (details) found.push(...details.photos)
+	}
 	return found
 }
