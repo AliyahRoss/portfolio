@@ -18,8 +18,8 @@ export const photos = {
 		alt: "Smiling in a blue cap and gown, holding a University of Texas at Arlington diploma cover",
 		src: "/photos/graduation-diploma.jpg"
 	},
-	kaneki: { alt: "Kaneki, a fluffy brown tabby, looking down at the camera", src: "/photos/kaneki.jpg" },
-	lady: { alt: "Lady, a brown tabby with big round eyes, lying on her blankets", src: "/photos/lady.jpg" },
+	kaneki: { alt: "Kaneki, a fluffy brown tabby, in the sunlight by a window", src: "/photos/kaneki-window.jpg" },
+	lady: { alt: "Lady, a brown tabby, curled up on a blue blanket and glaring", src: "/photos/lady-blanket.jpg" },
 	muffin: { alt: "Muffin, a small tabby with orange patches, sitting on a blanket", src: "/photos/muffin.jpg" },
 	portrait: {
 		alt: "My photo set into a white and gold computer chip. I have curly dark red hair and tortoiseshell glasses",

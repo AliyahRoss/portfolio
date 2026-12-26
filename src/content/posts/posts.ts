@@ -18,6 +18,7 @@ import Lately from "./lately.mdx"
 export type PostPhoto = {
 	alt: string
 	owner?: CatName // The kitty that sits on top of its own photo.
+	position?: string // The side to keep when the photo is cropped. The middle is kept without it.
 	src?: string
 }
 
@@ -40,7 +41,7 @@ export const posts: readonly [Post, ...Post[]] = [
 		Body: Cats,
 		isWide: true,
 		photos: [
-			{ ...photos.kaneki, owner: CatName.kaneki },
+			{ ...photos.kaneki, owner: CatName.kaneki, position: "left" },
 			{ ...photos.lady, owner: CatName.lady },
 			{ ...photos.muffin, owner: CatName.muffin }
 		],

@@ -17,7 +17,7 @@ type PostProps = {
 	children: ReactNode
 	isFirstOnPage?: boolean // The first photo can be seen right away, so it shouldn't wait to load.
 	// A photo with an owner is that kitty's own place to sit.
-	photos: readonly { alt: string, owner?: CatName, src?: string }[]
+	photos: readonly { alt: string, owner?: CatName, position?: string, src?: string }[]
 	title: string
 }
 
@@ -37,12 +37,13 @@ export function Post({ children, isFirstOnPage = false, photos, title }: PostPro
 	return (
 		<article className={styles.post}>
 			<div className={styles.photos}>
-				{photos.map(({ alt, owner, src }, index) => (
+				{photos.map(({ alt, owner, position, src }, index) => (
 					<div data-owner={owner} key={alt}>
 						<Photo
 							alt={alt}
 							isBlock
 							isFirstOnPage={isFirstOnPage && index === 0}
+							position={position}
 							ratio={ratio}
 							sizes="760px"
 							src={src}
