@@ -35,7 +35,7 @@ const [newest, ...others] = posts
 export default function AboutPage() {
 	const side = (
 		<div className={styles.side}>
-			<Photo {...photos.graduationCap} ratio="4 / 5" sizes="(max-width: 800px) 100vw, 440px" />
+			<Photo {...photos.graduationCap} isBlock ratio="4 / 5" sizes="(max-width: 800px) 100vw, 440px" />
 			<Certificate {...certificate} />
 		</div>
 	)

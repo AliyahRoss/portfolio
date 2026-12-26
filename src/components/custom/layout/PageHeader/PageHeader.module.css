@@ -7,12 +7,12 @@
 }
 
 .title {
-	flex: 999 1 min(100%, 540px);
+	flex: 999 1 min(100%, 440px);
 	max-width: 920px;
 }
 
 .introduction {
-	flex: 1 1 min(100%, 300px);
+	flex: 1 1 min(100%, 260px);
 	font-size: var(--size-lead);
 	line-height: 1.45;
 	max-width: 420px;

@@ -1,7 +1,7 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
-import Link from "next/link"
+import { NewTabLink } from "@/components/core/NewTabLink/NewTabLink"
 import { NavLink } from "@/components/custom/layout/NavLink/NavLink"
 import { ThemeToggle } from "@/components/custom/layout/ThemeToggle/ThemeToggle"
 import styles from "./SiteHeader.module.css"
@@ -26,7 +26,7 @@ type SiteHeaderProps = {
 export function SiteHeader({ name, pages }: SiteHeaderProps) {
 	return (
 		<header className={styles.header}>
-			<Link className={styles.name} href="/">{name}</Link>
+			<NewTabLink className={styles.name} href="/">{name}</NewTabLink>
 			<nav aria-label="Main" className={styles.menu}>
 				{pages.map((page) => <NavLink key={page.href} {...page} />)}
 			</nav>

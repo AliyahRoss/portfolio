@@ -29,8 +29,8 @@ export function Post({ children, photos, title }: PostProps) {
 
 	return (
 		<article className={styles.post}>
-			<div className={styles.photos} data-perch>
-				{photos.map(({ alt, src }) => <Photo alt={alt} key={alt} ratio={ratio} sizes="760px" src={src} />)}
+			<div className={styles.photos}>
+				{photos.map(({ alt, src }) => <Photo alt={alt} isBlock key={alt} ratio={ratio} sizes="760px" src={src} />)}
 			</div>
 			<Heading level={2} size="feature">{title}</Heading>
 			{children}

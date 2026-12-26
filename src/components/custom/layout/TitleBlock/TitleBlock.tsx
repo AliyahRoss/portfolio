@@ -2,6 +2,7 @@
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
 import { Heading } from "@/components/core/Heading/Heading"
+import { Ledge } from "@/components/core/Ledge/Ledge"
 import { ContactLinks } from "@/components/custom/layout/ContactLinks/ContactLinks"
 import { NapButton } from "@/components/custom/layout/NapButton/NapButton"
 import styles from "./TitleBlock.module.css"
@@ -26,7 +27,8 @@ type TitleBlockProps = {
  */
 export function TitleBlock({ details, sheet, title = "Get in touch" }: TitleBlockProps) {
 	return (
-		<footer className={styles.footer} data-perch>
+		<footer className={styles.footer}>
+			<Ledge />
 			<div className={styles.content}>
 				<div>
 					<Heading level={2} size="feature">{title}</Heading>

@@ -1,14 +1,14 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
-import Link from "next/link"
 import type { ComponentProps } from "react"
+import { NewTabLink } from "@/components/core/NewTabLink/NewTabLink"
 import { buttonClass, type ButtonLook } from "./buttonClass"
 
 // *********************************************************************************************************************
 // Types ***************************************************************************************************************
 // *********************************************************************************************************************
-type ButtonLinkProps = ButtonLook & Omit<ComponentProps<typeof Link>, "className" | "style">
+type ButtonLinkProps = ButtonLook & Omit<ComponentProps<typeof NewTabLink>, "className" | "style">
 
 // *********************************************************************************************************************
 // Exports *************************************************************************************************************
@@ -20,5 +20,5 @@ type ButtonLinkProps = ButtonLook & Omit<ComponentProps<typeof Link>, "className
  * @returns The link
  */
 export function ButtonLink({ size, variant, ...rest }: ButtonLinkProps) {
-	return <Link className={buttonClass({ size, variant })} {...rest} />
+	return <NewTabLink className={buttonClass({ size, variant })} {...rest} />
 }

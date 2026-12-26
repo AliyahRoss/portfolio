@@ -1,15 +1,15 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
-import Link from "next/link"
 import type { ComponentProps } from "react"
+import { NewTabLink } from "@/components/core/NewTabLink/NewTabLink"
 import { joinNames } from "@/shared/classNames"
 import styles from "./TextLink.module.css"
 
 // *********************************************************************************************************************
 // Types ***************************************************************************************************************
 // *********************************************************************************************************************
-type TextLinkProps = Omit<ComponentProps<typeof Link>, "className" | "style"> & {
+type TextLinkProps = Omit<ComponentProps<typeof NewTabLink>, "className" | "style"> & {
 	isStandalone?: boolean
 }
 
@@ -24,5 +24,5 @@ type TextLinkProps = Omit<ComponentProps<typeof Link>, "className" | "style"> & 
  */
 export function TextLink({ isStandalone = false, ...rest }: TextLinkProps) {
 	const className = joinNames(styles.link, isStandalone && styles.standalone)
-	return <Link className={className} {...rest} />
+	return <NewTabLink className={className} {...rest} />
 }

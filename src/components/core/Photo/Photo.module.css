@@ -1,6 +1,18 @@
+.photo {
+	position: relative;
+	width: 100%;
+}
+
+.block {
+	border-radius: var(--radius-block);
+}
+
+.flat {
+	border-radius: var(--radius-large);
+}
+
 .frame,
 .placeholder {
-	border-radius: var(--radius-large);
 	overflow: hidden;
 	position: relative;
 	width: 100%;

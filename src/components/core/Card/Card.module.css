@@ -1,6 +1,6 @@
 .card {
 	background: var(--card);
-	border-radius: var(--radius-large);
+	border-radius: var(--radius-block);
 	min-width: 0;
 	position: relative;
 }

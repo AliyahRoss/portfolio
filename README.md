@@ -69,6 +69,8 @@ portfolio/
 │   │   │   ├── Field/
 │   │   │   ├── FilterBar/
 │   │   │   ├── Heading/
+│   │   │   ├── Ledge/
+│   │   │   ├── NewTabLink/
 │   │   │   ├── Photo/
 │   │   │   ├── SkipLink/
 │   │   │   ├── TextLink/
@@ -78,7 +80,7 @@ portfolio/
 │   │       ├── circuit/      PhotoChip, Trace, Via, Wiring
 │   │       ├── contact/      ContactList
 │   │       ├── designSystem/ ColorSwatch, FilterExample, Specimen, ToastExample
-│   │       ├── diagrams/     Diagram, Drawing, I2cTiming, LinkedList, LogicGates, NoiseFilter, PetFeeder, Pipeline, PipelineExplorer, RadioSchedule, TaskTimeline
+│   │       ├── diagrams/     Diagram, Drawing, LogicGates, NoiseFilter, Oscilloscope, PetFeeder, Pipeline, PipelineExplorer, RadioSchedule, TaskTimeline
 │   │       ├── home/         AboutSummary, Hero, ProjectGrid, ProjectIndex
 │   │       ├── layout/       Columns, ContactLinks, NapButton, NavLink, Page, PageHeader, Panel, Sheet, SiteHeader, ThemeToggle, TitleBlock
 │   │       ├── projects/     PhotoGrid, ProjectCard, ProjectDetails, ProjectHeader, ProjectList, ProjectRow, ProjectSections, SpecList
@@ -87,8 +89,8 @@ portfolio/
 │   │   ├── posts/            one file per post
 │   │   └── projects/         one file per project
 │   ├── features/             larger interactive parts, each on its own
-│   │   ├── board/            the 3D circuit board: turning, zooming, part notes
-│   │   ├── cats/             my cats, their bowls and their fights
+│   │   ├── board/            the 3D circuit board: turning, zooming, buttons and lights
+│   │   ├── cats/             my cats, their bowls, toys and fights
 │   │   ├── contact/          the contact form
 │   │   └── easterEggs/
 │   ├── server/               email, GitHub and Wikipedia

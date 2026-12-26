@@ -1,8 +1,44 @@
+.toDark,
+.toLight {
+	align-items: center;
+	display: inline-flex;
+	justify-content: flex-end;
+	min-width: var(--touch-target);
+}
+
 .toLight,
 :global([data-theme="dark"]) .toDark {
 	display: none;
 }
 
 :global([data-theme="dark"]) .toLight {
-	display: inline;
+	display: inline-flex;
+}
+
+.icon {
+	animation: rise 350ms ease-out;
+	fill: none;
+	height: 22px;
+	stroke: currentcolor;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	stroke-width: 2px;
+	width: 22px;
+}
+
+/* Only screen readers need the words */
+.label {
+	clip-path: inset(50%);
+	height: 1px;
+	overflow: hidden;
+	position: absolute;
+	white-space: nowrap;
+	width: 1px;
+}
+
+@keyframes rise {
+	0% {
+		opacity: 0;
+		transform: rotate(-60deg) scale(0.5);
+	}
 }

@@ -10,26 +10,34 @@ import styles from "./Hero.module.css"
 // *********************************************************************************************************************
 type HeroProps = {
 	children: ReactNode
-	name: string
 	photo: ReactNode
+	/** Finishes the sentence that the title starts. */
+	subtitle: string
+	/** Starts with a C, which has room for a cat. */
+	title: string
 }
 
 // *********************************************************************************************************************
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
 /**
- * The top of the home page: my name on the left and my photo on the right.
+ * The top of the home page: what I do on the left and my photo on the right.
  *
- * @param props - My name, the photo, and what goes under the name
+ * @param props - The title, the photo, and what goes under the title
  * @returns The hero
  */
-export function Hero({ children, name, photo }: HeroProps) {
+export function Hero({ children, photo, subtitle, title }: HeroProps) {
 	return (
 		<div className={styles.hero}>
 			<div className={styles.text}>
-				<div className={styles.name}>
-					<Heading level={1} size="display">{name}</Heading>
-				</div>
+				<Heading level={1} size="display">
+					<span className={styles.title}>
+						{title}
+						<span className={styles.nook} data-nook />
+					</span>
+					{" "}
+					<span className={styles.subtitle}>{subtitle}</span>
+				</Heading>
 				{children}
 			</div>
 			<div className={styles.photo}>{photo}</div>

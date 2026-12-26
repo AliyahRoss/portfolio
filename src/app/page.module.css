@@ -1,10 +1,10 @@
 .page {
 	display: grid;
-	gap: 130px;
+	gap: var(--space-9);
 	grid-template-columns: minmax(0, 1fr);
 	justify-self: center;
-	max-width: calc(var(--width-page) + 2 * var(--space-6));
-	padding: 52px var(--space-6) 0;
+	max-width: calc(var(--width-page) + 2 * var(--page-margin));
+	padding: 36px var(--page-margin) 0;
 	width: 100%;
 }
 
@@ -23,6 +23,6 @@
 @media (max-width: 800px) {
 	.page {
 		gap: 100px;
-		padding: var(--space-4) 20px 0;
+		padding-top: var(--space-4);
 	}
 }

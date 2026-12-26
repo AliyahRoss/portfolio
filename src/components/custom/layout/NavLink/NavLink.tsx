@@ -3,8 +3,8 @@
 // *********************************************************************************************************************
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
-import Link from "next/link"
 import { usePathname } from "next/navigation"
+import { NewTabLink } from "@/components/core/NewTabLink/NewTabLink"
 import styles from "./NavLink.module.css"
 
 // *********************************************************************************************************************
@@ -25,7 +25,8 @@ type NavLinkProps = {
  * @returns The link
  */
 export function NavLink({ href, label }: NavLinkProps) {
-	return <Link aria-current={currentState(href, usePathname())} className={styles.link} href={href}>{label}</Link>
+	const current = currentState(href, usePathname())
+	return <NewTabLink aria-current={current} className={styles.link} href={href}>{label}</NewTabLink>
 }
 
 // *********************************************************************************************************************

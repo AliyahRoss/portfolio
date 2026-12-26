@@ -4,8 +4,8 @@
 	flex-wrap: wrap;
 	gap: var(--space-1) 28px;
 	justify-self: center;
-	max-width: calc(var(--width-page) + 2 * var(--space-6));
-	padding: 20px var(--space-6);
+	max-width: calc(var(--width-page) + 2 * var(--page-margin));
+	padding: 20px var(--page-margin);
 	width: 100%;
 }
 
@@ -27,7 +27,7 @@
 
 @media (max-width: 800px) {
 	.header {
-		padding: var(--space-3) 20px;
+		padding-block: var(--space-3);
 	}
 
 	.menu {

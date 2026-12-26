@@ -2,6 +2,7 @@
 // Imports *************************************************************************************************************
 // *********************************************************************************************************************
 import type { ReactNode } from "react"
+import { Ledge } from "@/components/core/Ledge/Ledge"
 import { joinNames } from "@/shared/classNames"
 import styles from "./Card.module.css"
 
@@ -18,11 +19,16 @@ type CardProps = {
 // Exports *************************************************************************************************************
 // *********************************************************************************************************************
 /**
- * A box that groups related things. Its top edge is marked as a perch, a place to sit.
+ * A box that groups related things. It looks like a solid block, with a ledge on top.
  *
  * @param props - The content, how much space goes around it, and which HTML element to use
  * @returns The card
  */
 export function Card({ as: Tag = "div", children, padding = "medium" }: CardProps) {
-	return <Tag className={joinNames(styles.card, styles[padding])} data-perch>{children}</Tag>
+	return (
+		<Tag className={joinNames(styles.card, styles[padding])}>
+			<Ledge />
+			{children}
+		</Tag>
+	)
 }
