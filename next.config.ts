@@ -8,6 +8,7 @@ const ownAddresses = Object.values(networkInterfaces()).flat().map((network) => 
 const nextConfig: NextConfig = {
 	allowedDevOrigins: ownAddresses,
 	cacheComponents: true,
+	images: { qualities: [75, 90] },
 	partialPrefetching: true,
 	poweredByHeader: false
 }

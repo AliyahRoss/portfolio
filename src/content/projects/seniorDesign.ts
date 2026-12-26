@@ -18,7 +18,22 @@ export const seniorDesign: Project = {
 	diagram: DiagramKind.radioSchedule,
 
 	details: {
-		photos: [],
+		photos: [
+			{
+				alt: "Five people smiling around a pair of wooden legs with small sensors, in front of a poster",
+				caption: "Our team, with the wooden legs we used for testing. They squat the same way every time, "
+					+ "so the data stayed consistent.",
+				link: { href: "https://www.instagram.com/p/DblebrDj8QI/?img_index=4", label: "See UTA’s post on Instagram" },
+				ratio: "1284 / 844",
+				src: "/photos/senior-design-group.jpg"
+			},
+			{
+				alt: "A workbench by a window, covered in cables, connectors, tools and a soldering iron",
+				caption: "The workbench. I blurred our notes to keep the details of the project private.",
+				ratio: "3 / 4",
+				src: "/photos/senior-design-workbench.jpg"
+			}
+		],
 		sections: [
 			{
 				text: "I was the technical lead for the hardware. I worked on the devices, the firmware they "

@@ -16,6 +16,7 @@ type PhotoProps = {
 	isBlock?: boolean // Makes the photo look like a solid block that stands on the page.
 	isFirstOnPage?: boolean
 	position?: string
+	quality?: number // How little it's compressed, up to 100. Each number has to be in next.config.ts.
 	ratio: string
 	sizes?: string
 	src?: StaticImageData | string
@@ -36,6 +37,7 @@ export function Photo({
 	isBlock = false,
 	isFirstOnPage = false,
 	position = "center",
+	quality = 75,
 	ratio,
 	sizes = "100vw",
 	src
@@ -48,6 +50,7 @@ export function Photo({
 			className={styles.image}
 			fill
 			preload={isFirstOnPage}
+			quality={quality}
 			sizes={sizes}
 			src={src}
 			style={{ objectPosition: position }}

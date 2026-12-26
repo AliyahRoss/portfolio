@@ -37,5 +37,6 @@ export type ProjectDetails = {
 export type ProjectPhoto = PhotoInfo & {
 	caption: string
 	isWide?: boolean // Whether it takes a whole row, for main photos and small text.
+	link?: { href: string, label: string } // Shown after the caption.
 	ratio: `${number} / ${number}` // The photo's own width and height, so nothing is cropped.
 }
