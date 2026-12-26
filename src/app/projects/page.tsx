@@ -11,6 +11,7 @@ import { ProjectList } from "@/components/custom/projects/ProjectList/ProjectLis
 import { ProjectRow } from "@/components/custom/projects/ProjectRow/ProjectRow"
 import { projects } from "@/content/projects/projects"
 import { areas, type Project } from "@/content/projects/projectType"
+import { GitHubUpdates } from "@/features/live/GitHubUpdates"
 import { site } from "@/shared/site"
 
 // *********************************************************************************************************************
@@ -33,6 +34,7 @@ export default function ProjectsPage() {
 				<ProjectList areas={areas} projects={projects.map(toListItem)}>
 					<Heading level={1} size="title">Projects</Heading>
 				</ProjectList>
+				<GitHubUpdates />
 			</Page>
 			<TitleBlock details={site} sheet="Projects" />
 		</>

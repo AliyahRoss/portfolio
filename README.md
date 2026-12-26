@@ -76,14 +76,14 @@ portfolio/
 │   │   │   ├── TextLink/
 │   │   │   └── Toast/
 │   │   └── custom/           pieces made for this site, built from core
-│   │       ├── about/        Certificate, Post
+│   │       ├── about/        Certificate, HistoryCard, Post
 │   │       ├── circuit/      PhotoChip, Trace, Via, Wiring
 │   │       ├── contact/      ContactList
 │   │       ├── designSystem/ ColorSwatch, FilterExample, Specimen, ToastExample
 │   │       ├── diagrams/     Diagram, Drawing, LogicGates, NoiseFilter, Oscilloscope, PetFeeder, Pipeline, PipelineExplorer, RadioSchedule, TaskTimeline
 │   │       ├── home/         AboutSummary, Hero, ProjectGrid, ProjectIndex
 │   │       ├── layout/       Columns, ContactLinks, NapButton, NavLink, Page, PageHeader, Panel, Sheet, SiteHeader, ThemeToggle, TitleBlock
-│   │       ├── projects/     PhotoGrid, ProjectCard, ProjectDetails, ProjectHeader, ProjectList, ProjectRow, ProjectSections, SpecList
+│   │       ├── projects/     PhotoGrid, ProjectCard, ProjectDetails, ProjectHeader, ProjectList, ProjectRow, ProjectSections, RepoList, SpecList
 │   │       └── resume/       ResumeEntry, ResumeHeader, ResumeSection, SkillList
 │   ├── content/
 │   │   ├── posts/            one file per post
@@ -92,7 +92,8 @@ portfolio/
 │   │   ├── board/            the 3D circuit board: turning, zooming, buttons and lights
 │   │   ├── cats/             my cats, their bowls, toys and fights
 │   │   ├── contact/          the contact form
-│   │   └── easterEggs/
+│   │   ├── easterEggs/
+│   │   └── live/             today in history, and my newest changes on GitHub
 │   ├── server/               email, GitHub and Wikipedia
 │   ├── shared/               site details and small helpers
 │   └── styles/               colors, type and spacing
