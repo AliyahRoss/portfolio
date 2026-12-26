@@ -27,9 +27,14 @@ describe("a spot", () => {
 		expect(isClear(shelf, 700, world)).toBe(true)
 	})
 
+	test("is not clear with text behind the ears", () => {
+		const behindEars = { ...text, bottom: 400, top: 380 }
+		expect(isClear(shelf, 500, createWorld({ walls: [behindEars] }))).toBe(false)
+	})
+
 	test("stays clear when the text is below the perch or far above it", () => {
 		const below = { ...text, bottom: 540, top: 510 }
-		const above = { ...text, bottom: 400, top: 380 }
+		const above = { ...text, bottom: 380, top: 360 }
 		expect(isClear(shelf, 500, createWorld({ walls: [above, below] }))).toBe(true)
 	})
 

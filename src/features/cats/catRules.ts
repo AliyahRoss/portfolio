@@ -93,7 +93,7 @@ export function isClear(perch: Perch, spot: number, { size, walls }: World) {
 	const middle = perch.left + spot
 	const left = middle - size * 0.25
 	const right = middle + size * 0.25
-	const top = perch.top - size * 0.44
+	const top = perch.top - size * 0.55
 	const bottom = perch.top - 2
 	return !walls.find((wall) => wall.left < right && wall.right > left && wall.top < bottom && wall.bottom > top)
 }

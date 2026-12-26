@@ -12,7 +12,7 @@
 }
 
 .introduction {
-	flex: 1 1 min(100%, 260px);
+	flex: 1 1 min(100%, 340px);
 	font-size: var(--size-lead);
 	line-height: 1.45;
 	max-width: 420px;
