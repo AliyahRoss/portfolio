@@ -20,7 +20,20 @@ export const operatingSystem: Project = {
 
 	details: {
 		boardText: "I built this board to prove that the operating system works on real hardware.",
-		photos: [],
+		photos: [
+			{
+				alt: "My hand holding a blue circuit board with a green, a yellow, an orange and a red light",
+				caption: "The board early on, with its lights in place and no buttons yet.",
+				ratio: "3 / 4",
+				src: "/photos/rtos-board.jpg"
+			},
+			{
+				alt: "A red LaunchPad connected by colorful wires to a breadboard with a blue and a green light on",
+				caption: "The same kind of LaunchPad, wired to lights and buttons on a breadboard.",
+				ratio: "3 / 4",
+				src: "/photos/launchpad-breadboard.jpg"
+			}
+		],
 		sections: [
 			{
 				text: "This project started from a framework we got in class, and I wrote the parts that "

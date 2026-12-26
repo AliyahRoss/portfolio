@@ -18,7 +18,14 @@ export const digitalLogicLabs: Project = {
 	diagram: DiagramKind.logicGates,
 
 	details: {
-		photos: [],
+		photos: [
+			{
+				alt: "A large breadboard with logic chips, small switches, colorful wires and glowing green lights",
+				caption: "Logic chips on a breadboard, with switches going in and lights coming out.",
+				ratio: "3 / 4",
+				src: "/photos/logic-breadboard.jpg"
+			}
+		],
 		sections: [
 			{
 				text: "These labs start with single logic gates and work up to circuits that keep time. I built "

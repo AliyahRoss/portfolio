@@ -18,7 +18,35 @@ export const i2cController: Project = {
 	diagram: DiagramKind.oscilloscope,
 
 	details: {
-		photos: [],
+		photos: [
+			{
+				alt: "An oscilloscope with a steady yellow clock signal above a green data signal",
+				caption: "The clock and the data on an oscilloscope. The clock runs at 100 kHz.",
+				isWide: true,
+				ratio: "4 / 3",
+				src: "/photos/i2c-oscilloscope.jpg"
+			},
+			{
+				alt: "An oscilloscope screen with a yellow clock signal that starts, runs and stops above a green data signal",
+				caption: "A whole message, from start to stop.",
+				ratio: "4 / 3",
+				src: "/photos/i2c-message.jpg"
+			},
+			{
+				alt: "A close-up of an oscilloscope screen with a yellow data signal above a green clock signal",
+				caption: "In the middle of debugging: the address goes out, but no chip answers.",
+				ratio: "1175 / 1505",
+				src: "/photos/i2c-debugging.jpg"
+			},
+			{
+				alt: "Vivado’s logic analyzer showing the clock, the data and the controller’s steps as colored waveforms",
+				caption: "The view from inside the FPGA, with Vivado’s ILA. Below the clock and the data are the bit counter "
+					+ "and the state of the controller.",
+				isWide: true,
+				ratio: "1557 / 755",
+				src: "/photos/i2c-logic-analyzer.jpg"
+			}
+		],
 		sections: [
 			{
 				text: "I2C is a simple way for chips to talk over two wires: one for the clock and one for "

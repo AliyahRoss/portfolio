@@ -68,7 +68,10 @@ function PhotoSamples() {
 				<ToastExample />
 			</Specimen>
 			<Card>
-				<PhotoGrid photos={[photos.graduationDiploma]} title="Photo grid" />
+				<PhotoGrid
+					photos={[{ ...photos.graduationDiploma, caption: "Each photo has a caption.", ratio: "4 / 3" }]}
+					title="Photo grid"
+				/>
 			</Card>
 		</>
 	)

@@ -3,8 +3,23 @@
 	gap: var(--space-4);
 }
 
+.caption {
+	color: var(--text-muted);
+	margin-top: var(--space-2);
+}
+
 .grid {
+	align-items: start;
 	display: grid;
 	gap: var(--space-4);
 	grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+}
+
+.item,
+.wide {
+	margin: 0;
+}
+
+.wide {
+	grid-column: 1 / -1;
 }

@@ -3,8 +3,10 @@
 // *********************************************************************************************************************
 
 import { existsSync, globSync, readFileSync, statSync } from "node:fs"
+import sharp from "sharp"
 import { describe, expect, test } from "vitest"
 import { photos } from "@/content/photos"
+import type { ProjectPhoto } from "@/content/projects/projectType"
 import { findNextProject, findProject, mainProjects, projects, projectsWithPages } from "@/content/projects/projects"
 import { resumeFile } from "@/shared/site/resumeFile"
 import { findHiddenData } from "../scripts/photos/cleanPhoto.ts"
@@ -68,6 +70,12 @@ describe("photos", () => {
 		expect(alt).not.toBe("")
 	})
 
+	test.each(projectPhotos())("$src keeps its own shape", async ({ ratio, src }) => {
+		const { height, width } = await sharp(`public${src}`).metadata()
+		const [across, down] = ratio.split(" / ").map(Number)
+		expect(across / down).toBeCloseTo(width / height, 2)
+	})
+
 	test.each(images)("%s has no hidden data and isn't too big", async (path) => {
 		expect(await findHiddenData(readFileSync(path))).toEqual([])
 		expect(statSync(path).size).toBeLessThan(largestFile)
@@ -88,7 +96,15 @@ test("the resume to download is one page and doesn't say which computer made it"
  * @returns My photos and the photos of each project
  */
 function allPhotos() {
-	const found = [...Object.values(photos)].map(({ alt, src }) => ({ alt: String(alt), src: String(src) }))
+	const mine = Object.values(photos).map(({ alt, src }) => ({ alt: String(alt), src: String(src) }))
+	return [...mine, ...projectPhotos()]
+}
+
+/**
+ * @returns The photos of each project
+ */
+function projectPhotos() {
+	const found: ProjectPhoto[] = []
 	for (let i = 0, len = projects.length; i < len; i++) {
 		const { details } = projects[i]
 		if (details) found.push(...details.photos)

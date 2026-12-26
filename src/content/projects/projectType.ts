@@ -29,7 +29,13 @@ export type Project = {
 export type ProjectDetails = {
 	boardText?: string // What the 3D board is for. Only the operating system has these.
 	pipelineNotes?: PipelineNotes // What each part of the processor does. Only the processor has these.
-	photos: readonly PhotoInfo[]
+	photos: readonly ProjectPhoto[]
 	sections: readonly { text: string, title: string }[]
 	specs: readonly { label: string, value: string }[]
+}
+
+export type ProjectPhoto = PhotoInfo & {
+	caption: string
+	isWide?: boolean // Whether it takes a whole row, for main photos and small text.
+	ratio: `${number} / ${number}` // The photo's own width and height, so nothing is cropped.
 }
