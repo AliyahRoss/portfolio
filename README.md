@@ -1,6 +1,18 @@
 # Aliyah Ross
 
-My portfolio. I'm a computer engineer focused on FPGA design, embedded systems and hardware testing.
+This is the code of my portfolio, the website where I show my work. I'm a computer engineer focused on FPGA design,
+embedded systems and hardware testing.
+
+On the site you can:
+
+- read about my projects, with a drawing for each one
+- turn, zoom and press the buttons of a 3D model of a board I built
+- read or download my resume
+- get to know me and my three kitties
+- send me a message
+
+The code is public, so it's part of the portfolio too. I wanted the site itself to show how I work: organized, tested, and
+with a bit of fun hidden inside.
 
 **Status:** being built. Some texts and photos are still placeholders.
 
@@ -136,10 +148,33 @@ The browser and the server check a message with the same code, because anyone ca
 turns away messages from other websites, messages sent within three seconds, and any that fill in a box people can't see. If
 something goes wrong, the text stays in the form.
 
+### Voxels
+
+A voxel is a pixel in 3D: a small cube with one color. The 3D board and my kitties are built from thousands of them, a bit
+like building blocks. These are Kaneki, Lady and Muffin on their own seats:
+
+![Kaneki on a folding chair, Lady on a burning throne and Muffin in a green bed, all made of small cubes, turning from side to side](docs/voxel-kitties.webp)
+
+And this is the board, with about 13,000 cubes:
+
+<img alt="A red LaunchPad on a blue board with lights, six buttons and wires, made of small cubes" src="public/board.webp" width="600">
+
+- **No 3D files.** The models aren't downloaded. Code puts every cube in its place, with helpers such as `addVoxel`,
+  `fillBox` and `addLine` in [`voxels.ts`](src/shared/models/voxels.ts).
+- **A model is a list.** Each entry is a place and a color. Adding a cube where there already is one replaces it, so stripes
+  and patches are painted right over the fur.
+- **Hidden cubes are left out.** A cube with others on every side can't be seen, so it's never drawn.
+- **One drawing per part.** All the cubes of a part go to the graphics chip together, which keeps it fast.
+- **Tiny color differences.** Each cube is a little lighter or darker than the next, so surfaces don't look flat. On the
+  kitties, cubes in corners are darker too, which makes the shapes easier to see.
+- **Joints.** For walking and jumping, a kitty is split into parts that bend at the hips, knees, neck and tail.
+
+The kitties that walk around on the pages are made of the same cubes, but saved as [a flipbook](#the-flipbook).
+
 ### The 3D board
 
-The page of my operating system, `/projects/real-time-operating-system`, has a model of the board I built. It's made of
-cubes, and its lights follow a small copy of what my real program does: how long each task sleeps, and who waits for whom.
+The page of my operating system, `/projects/real-time-operating-system`, has a model of the board I built. Its
+lights follow a small copy of what my real program does: how long each task sleeps, and who waits for whom.
 
 A picture holds its place until someone scrolls near it. Only then does three.js load, and browsers without 3D keep the
 picture.
