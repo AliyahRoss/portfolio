@@ -1,0 +1,30 @@
+.section {
+	display: grid;
+	gap: 42px;
+}
+
+.event {
+	align-items: baseline;
+	display: grid;
+	gap: var(--space-3) var(--space-8);
+	grid-template-columns: auto minmax(0, 1fr);
+}
+
+.text {
+	font-size: var(--size-lead);
+	max-width: 62ch;
+}
+
+.year {
+	color: var(--heading);
+	font-size: var(--size-title);
+	font-weight: var(--weight-bold);
+	letter-spacing: -0.05em;
+	line-height: 1;
+}
+
+@media (max-width: 600px) {
+	.event {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}

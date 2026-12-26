@@ -13,6 +13,7 @@ import { photos } from "@/content/photos"
 import { catText } from "@/content/placeholder"
 import { posts } from "@/content/posts/posts"
 import { certificate } from "@/content/resume"
+import { TodayInHistory } from "@/features/live/TodayInHistory"
 import { joinNames } from "@/shared/classNames"
 import { site } from "@/shared/site"
 import styles from "./page.module.css"
@@ -62,6 +63,7 @@ export default function AboutPage() {
 						</div>
 					))}
 				</div>
+				<TodayInHistory />
 			</Page>
 			<TitleBlock details={site} sheet="About" />
 		</>
