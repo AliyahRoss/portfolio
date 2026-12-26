@@ -9,6 +9,7 @@ import { Card } from "@/components/core/Card/Card"
 import { CardPadding } from "@/components/core/Card/cardPadding"
 import { Field } from "@/components/core/Field/Field"
 import { TextLink } from "@/components/core/TextLink/TextLink"
+import { DialogExample } from "@/components/custom/designSystem/DialogExample/DialogExample"
 import { FilterExample } from "@/components/custom/designSystem/FilterExample/FilterExample"
 import { Specimen } from "@/components/custom/designSystem/Specimen/Specimen"
 import { SpecimenLayout } from "@/components/custom/designSystem/Specimen/specimenLayout"
@@ -28,6 +29,9 @@ export function ControlSamples() {
 			<LinkSamples />
 			<CardSamples />
 			<FieldSamples />
+			<Specimen title="Popup">
+				<DialogExample />
+			</Specimen>
 		</>
 	)
 }

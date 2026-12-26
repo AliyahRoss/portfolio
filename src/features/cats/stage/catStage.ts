@@ -13,6 +13,7 @@ import type { Thing } from "@/features/cats/things/thing"
 import type { Toy } from "@/features/cats/things/toy"
 import { newWorld, type World } from "@/features/cats/world/world"
 import { prefersStillness } from "@/shared/browser/motion"
+import { isCovered } from "@/shared/browser/pageCover"
 import { isNapping } from "@/shared/cats/catNap"
 import type { Outfit } from "@/shared/cats/outfit"
 import { newCatPicture, type CatPicture } from "./catPicture"
@@ -102,6 +103,11 @@ export class CatStage {
 		const { elements, world } = this
 		const elapsed = Math.min(longestFrame, (time - this.lastFrame) / 1000)
 		this.lastFrame = time
+		// Nobody sees the cats behind a popup or a game, so they wait
+		if (isCovered()) {
+			this.askForFrame()
+			return
+		}
 		world.now += elapsed
 		// On a new page the cats don't wait
 		if (world.now >= this.nextThought || location.pathname !== this.pathname) this.think()

@@ -1,0 +1,42 @@
+.dialog {
+	/* How much room the close button needs on the right side. What's inside can use it. */
+	--corner-room: 62px;
+
+	background: var(--page);
+	border: 0;
+	border-radius: var(--radius-large);
+	color: var(--text);
+	height: calc(100dvh - 2 * var(--space-6));
+	max-height: none;
+	max-width: none;
+	overflow: hidden;
+	padding: 0;
+	width: calc(100vw - 2 * var(--space-6));
+}
+
+.dialog::backdrop {
+	background: var(--backdrop);
+}
+
+.corner {
+	position: absolute;
+	right: 14px;
+	top: 14px;
+}
+
+.cross {
+	fill: none;
+	height: 24px;
+	stroke: currentcolor;
+	stroke-linecap: round;
+	stroke-width: 2.6px;
+	width: 24px;
+}
+
+@media (max-width: 800px), (max-height: 500px) {
+	.dialog {
+		border-radius: 0;
+		height: 100dvh;
+		width: 100vw;
+	}
+}

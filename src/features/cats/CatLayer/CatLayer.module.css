@@ -43,6 +43,11 @@
 	z-index: 1;
 }
 
+/* A game has its own kitties */
+:root[data-game] .layer {
+	visibility: hidden;
+}
+
 @media print {
 	.layer {
 		display: none;

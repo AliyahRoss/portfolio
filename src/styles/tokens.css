@@ -36,6 +36,21 @@
 	--drawing-quiet: rgb(255 255 255 / 45%);
 	--drawing-yellow: #ffd97a;
 
+	/* The game on the page that doesn't exist */
+	--game-coral: #ff8a7e;
+	--game-danger: #ff3b2e;
+	--game-dim: rgb(12 14 30 / 60%);
+	--game-edge: rgb(4 6 20 / 42%);
+	--game-fade: rgb(12 14 30 / 88%);
+	--game-gone: #6d5560;
+	--game-heart: #ff6d92;
+	--game-ink: #3a1410;
+	--game-outline: #2a0e14;
+	--game-pill: rgb(20 10 16 / 78%);
+	--game-sky: #12263f;
+	--game-waiting: #cbbcc1;
+	--game-yellow: #ffd23c;
+
 	/* The oscilloscope in the I2C drawing */
 	--scope-body: #e9ebf0;
 	--scope-chip: #1d4a6b;
@@ -105,6 +120,7 @@
 	--accent: light-dark(var(--cerulean), var(--maya-blue));
 	--action: light-dark(var(--dark-wine), var(--maya-blue));
 	--action-text: light-dark(var(--white), var(--night-wine));
+	--backdrop: rgb(0 0 0 / 60%);
 	--card: light-dark(var(--white), var(--deep-wine));
 	--divider: light-dark(var(--mist), var(--cocoa));
 	--field-edge: light-dark(var(--burnt-rose), var(--blush));

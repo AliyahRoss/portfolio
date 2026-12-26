@@ -34,6 +34,11 @@ body {
 	transition: background-color var(--time-quick), color var(--time-quick);
 }
 
+/* The page doesn't scroll behind an open popup */
+html:has(dialog[open]) {
+	overflow: hidden;
+}
+
 p {
 	max-width: 62ch;
 }
