@@ -22,9 +22,12 @@ import "@/styles/base.css"
 const archivo = Archivo({ subsets: ["latin"], variable: "--font-archivo" })
 
 export const metadata: Metadata = {
+	alternates: { canonical: "./" }, // Each page's own address, so search engines don't list a copy of it.
 	description: site.description,
-	robots: { follow: false, index: false },
-	title: { default: site.name, template: `%s | ${site.name}` }
+	metadataBase: new URL(site.address),
+	openGraph: { siteName: site.name, type: "website" },
+	title: { default: site.name, template: `%s | ${site.name}` },
+	twitter: { card: "summary_large_image" }
 }
 
 // *********************************************************************************************************************

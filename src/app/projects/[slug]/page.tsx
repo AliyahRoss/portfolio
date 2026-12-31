@@ -37,7 +37,7 @@ export const instant = false
 export async function generateMetadata({ params }: PageProps<"/projects/[slug]">): Promise<Metadata> {
 	const project = findProject((await params).slug)
 	if (!project) return {}
-	return { title: project.name }
+	return { description: project.summary, title: project.name }
 }
 
 /**

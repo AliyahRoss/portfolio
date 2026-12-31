@@ -13,6 +13,8 @@ export const site = {
 	description: `Computer engineer focused on ${focus}.`,
 	focus,
 
+	address: "https://aliyah.engineer", // Where the site lives. Search engines and shared links need the full address.
+
 	email: "aliyahlinaross@gmail.com",
 	github: "https://github.com/AliyahRoss",
 	linkedIn: "https://www.linkedin.com/in/aliyah-ross-565b16305/",
