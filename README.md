@@ -39,9 +39,13 @@ portfolio/
 │   │   │   └── [slug]/       one page design, shared by every project
 │   │   ├── resume/
 │   │   ├── signal-run/       the mini game on its own
+│   │   ├── icon.png          Kaneki, for the browser's tab
 │   │   ├── layout.tsx        what every page has: the menu, the kitties and the easter eggs
 │   │   ├── not-found.tsx     the page for addresses that don't exist
-│   │   └── page.tsx          the home page
+│   │   ├── opengraph-image.png  the picture that shows when someone shares a link
+│   │   ├── page.tsx          the home page
+│   │   ├── robots.ts         what search engines may read
+│   │   └── sitemap.ts        the pages they should know about
 │   ├── components/
 │   │   ├── core/             building blocks that would work on any site
 │   │   │   ├── BlockSides/
@@ -278,6 +282,12 @@ footer lists it under "Mini games", which leads to its own page, `/signal-run`.
   kitties on the page wait meanwhile.
 - **Slow devices** get fewer pixels first, and then no shadows.
 - **No files.** The models, the pictures on them, the sounds and the song all come from code.
+
+### Security
+
+- Every page tells the browser to load scripts, styles and pictures only from my own site, and other websites can't show my
+  pages inside theirs. The rules are in [`next.config.ts`](next.config.ts).
+- The site never asks for the camera, the microphone or a location, so those are turned off.
 
 ### Visitors who want less
 
