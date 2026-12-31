@@ -46,7 +46,8 @@ export function PipelineExplorer({ notes }: PipelineExplorerProps) {
 
 	return (
 		<div className={styles.explorer}>
-			<div className={styles.scroller}>
+			{/* On a phone the drawing is wider than the screen. Focus lets a keyboard scroll it. */}
+			<div aria-label="Drawing of the processor" className={styles.scroller} role="group" tabIndex={0}>
 				<PipelineMap selected={selected} />
 			</div>
 			<FilterBar label="Parts of the processor" onChange={setSelected} options={parts} selected={selected} />

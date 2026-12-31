@@ -47,7 +47,7 @@ function WalkingCats() {
 	const { layer, pet, toss } = useCatStage()
 
 	return (
-		<div aria-label="My kitties" className={styles.layer} ref={layer} role="group">
+		<div aria-label="My kitties" className={styles.layer} ref={layer} role="region">
 			{createThings().map(({ name }) => (
 				<div
 					aria-hidden="true"
