@@ -23,7 +23,6 @@ const jumpSeconds = { least: 0.45, most: 0.95 } // The shortest and the longest 
 const runDistance = 230
 const leastDistance = 26
 
-const growSpeed = 5 // How quickly a cat gets back to its normal size when it leaves a nook.
 const speeds = { climb: 460, jump: 1000, run: 430, walk: 130 } // How fast cats are, in pixels per second.
 
 // *********************************************************************************************************************
@@ -74,7 +73,6 @@ export function jumpTo(cat: Cat, perch: Perch, spot: number, from: Point, now: n
 	// A cat that comes onto the page is already dressed for it
 	if (cat.isHidden) cat.outfit = perch.outfit
 	cat.isHidden = false
-	cat.isInNook = false
 	cat.isPlaced = false
 	cat.jump = isClimb ? planClimb(from, distance, now) : planJump(from, distance, now)
 	cat.perch = perch.key
@@ -91,15 +89,9 @@ export function jumpTo(cat: Cat, perch: Perch, spot: number, from: Point, now: n
  * @param world - The page
  */
 export function move(cat: Cat, elapsed: number, world: World) {
-	grow(cat, elapsed, world)
 	// Whoever holds the cat moves it
 	if (cat.act === Act.held) return
 	if (cat.act === Act.land && world.now >= cat.actEnd) startAct(cat, Act.glare, world.now, actSeconds[Act.glare])
-	if (cat.isInNook && world.nook) {
-		cat.x = world.nook.x
-		cat.y = world.nook.y
-		return
-	}
 	const perch = findPerch(cat, world.perches)
 	if (!perch) {
 		cat.jump = null
@@ -159,19 +151,6 @@ function fly(cat: Cat, jump: Jump, landing: Point, now: number) {
 	cat.jump = null
 	cat.y = landing.y
 	startAct(cat, jump.next, now, actSeconds[jump.next])
-}
-
-/**
- * Changes a cat's size little by little, for the moment when it leaves a nook.
- *
- * @param cat - The cat
- * @param elapsed - The time since the last frame
- * @param world - The page
- */
-function grow(cat: Cat, elapsed: number, { isStill, nook, size }: World) {
-	const goal = cat.isInNook && nook ? nook.size / size : 1
-	const step = isStill ? 1 : Math.min(1, elapsed * growSpeed)
-	cat.scale += (goal - cat.scale) * step
 }
 
 /**

@@ -19,16 +19,7 @@
 /* One word on each line */
 .title {
 	display: block;
-	position: relative;
 	width: min-content;
-}
-
-/* The bottom of the space inside the C, where a cat sleeps when the page opens */
-.nook {
-	left: 0.16em;
-	position: absolute;
-	top: 0.665em;
-	width: 0.42em;
 }
 
 .subtitle {

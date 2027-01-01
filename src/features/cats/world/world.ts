@@ -26,27 +26,6 @@ export function newFight(cats: CatPair, start: number, end: number) {
 	return new Fight(cats, start, end)
 }
 
-// A small place where one cat can sleep, like the space inside a letter.
-export class Nook {
-	constructor(
-		readonly key: object,
-		readonly size: number, // The size of a cat's picture that fits.
-		readonly x: number,
-		readonly y: number
-	) {}
-}
-
-/**
- * @param key - The page element
- * @param size - The size of a cat's picture that fits
- * @param x - Its middle, from the left of the page
- * @param y - Its bottom, from the top of the page
- * @returns The nook
- */
-export function newNook(key: object, size: number, x: number, y: number) {
-	return new Nook(key, size, x, y)
-}
-
 // The top edge of something a cat can sit on.
 export class Perch {
 	outfit = Outfit.none // What cats wear or feel here.
@@ -82,7 +61,6 @@ export function newPlace(perch: Perch, spot: number) {
 
 // What the cats know about the page.
 export class World {
-	nook: Nook | null = null
 	perches: readonly Perch[] = []
 	size = 0 // The width and height of a cat's picture.
 	view = { bottom: 0, top: 0 } // The part of the page on the screen.

@@ -203,7 +203,7 @@ function isFree(cat: Cat, { game }: Mind, seen: readonly Perch[]) {
 	const perch = seen.find(({ key }) => key === cat.perch)
 	const isSettled = perch !== undefined && perch.outfit === cat.outfit && !cat.jump && cat.goal === null
 	const isBusy = isUpset(cat) || privateActs.includes(cat.act) || (game !== null && game.cat === cat)
-	return isSettled && !isBusy && !cat.isFocused && !cat.isHidden && !cat.isInNook && !findHome(cat, seen)
+	return isSettled && !isBusy && !cat.isFocused && !cat.isHidden && !findHome(cat, seen)
 }
 
 /**

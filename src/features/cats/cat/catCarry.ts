@@ -35,7 +35,6 @@ const distractedSeconds = 6 // After a drop the cats care more about each other 
 export function carry(cat: Cat, hand: Point, { now, size }: World) {
 	if (cat.act !== Act.held) startAct(cat, Act.held, now, Infinity)
 	cat.isChasing = false
-	cat.isInNook = false
 	cat.jump = null
 	cat.perch = null
 	cat.x = hand.x

@@ -15,7 +15,7 @@ type HeroProps = {
 	children: ReactNode
 	photo: ReactNode
 	subtitle: string // Finishes the sentence that the title starts.
-	title: string // Starts with a C, which has room for a cat.
+	title: string
 }
 
 // *********************************************************************************************************************
@@ -31,10 +31,7 @@ export function Hero({ children, photo, subtitle, title }: HeroProps) {
 		<div className={styles.hero}>
 			<div className={styles.text}>
 				<Heading level={1} size={HeadingSize.display}>
-					<span className={styles.title}>
-						{title}
-						<span className={styles.nook} data-nook />
-					</span>
+					<span className={styles.title}>{title}</span>
 					{" "}
 					<span className={styles.subtitle}>{subtitle}</span>
 				</Heading>
