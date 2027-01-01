@@ -15,7 +15,7 @@ On the site you can:
 The code is public, so it's part of the portfolio too. I wanted the site itself to show how I work: organized, tested, and
 with a bit of fun hidden inside.
 
-**Status:** almost ready to go online.
+**Status:** online at [aliyah.engineer](https://aliyah.engineer).
 
 ## Structure
 
