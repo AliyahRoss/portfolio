@@ -47,12 +47,12 @@ export function drawCat(cat: Cat, elements: CatElements, drawing: CatPicture, wo
 	const isFighting = cat.act === Act.fight
 	const isHeld = cat.act === Act.held
 	const isMoving = Boolean(cat.jump) || cat.goal !== null || isFighting
-	const isStanding = !cat.jump && !isHeld && !cat.isInNook
+	const isStanding = !cat.jump && !isHeld
 	const facing = cat.direction === Direction.left ? "left" : "right"
 	const layer = isHeld ? "1" : "auto"
 	const opacity = isFighting ? "0" : "1"
 	const pointerEvents = isMoving ? "none" : "auto"
-	const size = world.size * cat.scale
+	const { size } = world
 	frame.hidden = cat.isHidden || !isDrawn
 	frame.dataset.facing = facing
 	frame.dataset.mood = cat.act

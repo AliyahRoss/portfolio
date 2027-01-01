@@ -333,7 +333,6 @@ each with its own seat: Kaneki has a chair, Lady a burning throne and Muffin a b
 
 And some that depend on the page:
 
-- **Home:** one kitty may be napping in a tiny spot in the headline.
 - **Project cards and drawings:** they put on glasses and read a book.
 - **About:** they wear a gown and a cap around my graduation. If one goes straight from there to a project, it throws
   its cap first. Each one also likes to sit on its own photo.

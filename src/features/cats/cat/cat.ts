@@ -86,13 +86,11 @@ export class Cat {
 	jump: Jump | null = null
 
 	goal: number | null = null // Where on the perch the cat is walking to.
-	isInNook = false // The cat sleeps in the small place that the page has for one cat.
 	isPlaced = false // Someone put the cat here, so it stays, even in front of text.
 	missed = 0 // How many times in a row the cat noticed its perch was off the screen.
 	perch: object | null = null // The page element the cat sits on.
 	spot = 0 // How far along the perch the cat is, measured from the perch's left end.
 
-	scale = 1 // How large the cat is, compared to its normal size. It's smaller in a nook.
 	x = 0
 	y = 0
 

@@ -62,9 +62,6 @@ export class Mind {
 
 	peaceUntil = 0 // The cats don't fight before this time.
 	standoff: Standoff | null = null // Two cats that are about to fight.
-
-	lastNook: object | null = null // The nook that a cat already slept in.
-
 }
 
 /**

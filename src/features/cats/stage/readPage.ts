@@ -3,7 +3,7 @@
 // *********************************************************************************************************************
 
 import { cats } from "@/features/cats/cat/cats"
-import { newNook, newPerch, type Perch, type Wall, type World } from "@/features/cats/world/world"
+import { newPerch, type Perch, type Wall, type World } from "@/features/cats/world/world"
 import { Outfit } from "@/shared/cats/outfit"
 
 // *********************************************************************************************************************
@@ -16,7 +16,6 @@ const wallMargin = 4 // Cats stay this many pixels away from the sides of a text
 
 // How large the picture of a cat is on small and on large screens, in pixels.
 const catSizes = { large: 150, small: 130 }
-const napWidth = 0.4 // A sleeping cat takes up this much of the width of its picture.
 const smallScreen = 700 // Screens narrower than this many pixels are small.
 
 const names: readonly string[] = cats.map(({ name }) => name)
@@ -27,15 +26,14 @@ const names: readonly string[] = cats.map(({ name }) => name)
 
 /**
  * Measures the page for the cats: where they can sit, and what they must not cover.
- * Anything with a data-perch attribute is the top of something to sit on, and data-nook marks a small place where one
- * cat can sleep. Around a perch, data-outfit says what cats wear there, and data-owner says whose place it is.
+ * Anything with a data-perch attribute is the top of something to sit on. Around a perch, data-outfit says what cats
+ * wear there, and data-owner says whose place it is.
  *
  * @param layer - The layer the cats are in, which covers the whole page
  * @param world - Where to write the measurements, from the top left of the page
  */
 export function measurePage(layer: HTMLElement, world: World) {
 	const page = layer.getBoundingClientRect()
-	world.nook = findNook(page)
 	world.perches = findPerches(page)
 	world.size = page.width < smallScreen ? catSizes.small : catSizes.large
 	world.view = { bottom: Math.min(page.height, innerHeight - page.top), top: Math.max(0, -page.top) }
@@ -46,17 +44,6 @@ export function measurePage(layer: HTMLElement, world: World) {
 // *********************************************************************************************************************
 // Internal functions **************************************************************************************************
 // *********************************************************************************************************************
-
-/**
- * @param page - The position of the page
- * @returns The nook, if the page has one
- */
-function findNook(page: DOMRect) {
-	const key = document.querySelector("[data-nook]")
-	if (!key) return null
-	const { left, top, width } = key.getBoundingClientRect()
-	return newNook(key, width / napWidth, left - page.left + width / 2, top - page.top)
-}
 
 /**
  * Finds every place a cat can sit. Hidden and very narrow ones don't count. The top of a block leans to the right, so

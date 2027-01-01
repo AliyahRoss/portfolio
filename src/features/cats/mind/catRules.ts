@@ -73,7 +73,7 @@ const upsetActs: readonly Act[] = [
  */
 export function chooseChaser(mouse: Point, cats: readonly Cat[]): Cat | undefined {
 	return cats
-		.filter((cat) => !isUpset(cat) && !cat.isFocused && !cat.isFriendly && !cat.isHidden && !cat.isInNook)
+		.filter((cat) => !isUpset(cat) && !cat.isFocused && !cat.isFriendly && !cat.isHidden)
 		.sort((a, b) => measureDistance(a, mouse) - measureDistance(b, mouse))[0]
 }
 

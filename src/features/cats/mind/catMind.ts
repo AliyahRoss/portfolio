@@ -35,7 +35,6 @@ import type { Mind } from "./mind"
 
 // How likely each thing is that a bored cat does, from 0 to 1. The rest is for playing and stretching.
 const chances = { loaf: 0.6, nap: 0.45, pose: 0.8, visit: 0.92, wash: 0.35 }
-const nookSeconds = 30 // How long a cat sleeps in the nook, if nobody wakes it up.
 // A cat sits for at least this many seconds. The rest of it is luck.
 const sitSeconds = { least: 3, luck: 4, posing: 4 }
 
@@ -69,7 +68,6 @@ const toyReach = 0.18 // How much room a toy needs, compared to the size of a ca
  * @param random - Gives a number from 0 up to 1, like Math.random
  */
 export function think(mind: Mind, world: World, random: () => number) {
-	fillNook(mind, world, random)
 	if (world.isNapping || world.isStill) {
 		world.fight = null
 		mind.game = null
@@ -188,8 +186,6 @@ function chooseAct(cat: Cat, isStaying: boolean, mind: Mind, world: World, rando
  */
 function decide(cat: Cat, mind: Mind, seen: readonly Perch[], world: World, random: () => number) {
 	if (cat.jump || cat.act === Act.fight || cat.act === Act.held || cat.act === Act.land) return
-	if (cat.isInNook && isNookQuiet(cat, world)) return
-	cat.isInNook = false
 	const perch = findPerch(cat, world.perches)
 	const isSeen = perch && (isInView(perch, world) || (cat.isPlaced && isOnScreen(perch, world)))
 	if (!perch || !isSeen) {
@@ -211,29 +207,6 @@ function decide(cat: Cat, mind: Mind, seen: readonly Perch[], world: World, rand
 	// Only the nap button and reduced motion make an act last forever, so this cat was just woken up.
 	else if (cat.actEnd === Infinity) startAct(cat, Act.stretch, world.now, actSeconds[Act.stretch])
 	else if (world.now >= cat.actEnd && !cat.isFocused && !isPlaying) chooseAct(cat, isStaying, mind, world, random)
-}
-
-/**
- * Puts a random cat to sleep in the nook when a page with one opens.
- *
- * @param mind - What the cats remember
- * @param world - The page
- * @param random - Gives a number from 0 up to 1
- */
-function fillNook(mind: Mind, { cats, nook, now, size, view }: World, random: () => number) {
-	if (!nook || nook.key === mind.lastNook) return
-	mind.lastNook = nook.key
-	const free = cats.filter((cat) => cat.act !== Act.held)
-	const cat = free[Math.floor(random() * free.length)]
-	if (!cat || nook.y < view.top || nook.y > view.bottom) return
-	startAct(cat, Act.nap, now, nookSeconds)
-	cat.isHidden = false
-	cat.isInNook = true
-	cat.jump = null
-	cat.perch = null
-	cat.scale = nook.size / size
-	cat.x = nook.x
-	cat.y = nook.y
 }
 
 /**
@@ -295,18 +268,6 @@ function hide(cat: Cat) {
 }
 
 /**
- * Checks whether the cat in the nook can keep sleeping. Petting it wakes it up.
- *
- * @param cat - The cat
- * @param world - The page
- * @returns Whether it stays
- */
-function isNookQuiet({ actEnd }: Cat, { nook, now, view }: World) {
-	const isSeen = nook !== null && nook.y > view.top && nook.y < view.bottom
-	return isSeen && now < actEnd && actEnd !== Infinity
-}
-
-/**
  * Checks that a perch is on the screen, even if a cat on it would stick out at the top.
  *
  * @param perch - The perch
@@ -338,22 +299,13 @@ function moveAside(cat: Cat, perch: Perch, seen: readonly Perch[], world: World)
  * @param world - The page
  */
 function settle(world: World) {
-	const { cats, isNapping, isStill, nook, now, perches } = world
+	const { cats, isNapping, isStill, now, perches } = world
 	const act = isNapping ? Act.nap : Act.sit
 	for (let i = 0, len = cats.length; i < len; i++) {
 		const cat = cats[i]
 		const isBusy = Boolean(cat.jump) && !isStill
 		const isReacting = cat.act !== Act.fight && isUpset(cat) && now < cat.actEnd
 		if (isBusy || isReacting) continue
-		if (cat.isInNook && nook && cat.act === Act.nap) {
-			cat.actEnd = Infinity
-			continue
-		}
-		if (cat.isInNook && nook) {
-			startAct(cat, Act.nap, now, Infinity)
-			continue
-		}
-		cat.isInNook = false
 		const perch = findPerch(cat, perches)
 		cat.goal = null
 		cat.jump = null
